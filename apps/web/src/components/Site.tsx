@@ -47,7 +47,6 @@ export function SiteFooter() {
           <span>{COMPANY.legalName}</span>
           <span>Mã số thuế: {COMPANY.taxCode}</span>
           <span>Địa chỉ: {COMPANY.address}</span>
-          <span>Người đại diện: {COMPANY.representative}</span>
           <span>Email: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></span>
           {COMPANY.phone && <span>Điện thoại: <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`}>{COMPANY.phone}</a></span>}
         </div>

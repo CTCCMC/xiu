@@ -9,7 +9,6 @@ export const COMPANY = {
   /** Ngày hoạt động trên đăng ký doanh nghiệp. */
   registeredOn: '06/02/2026',
   address: '27C Quốc Hương, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam',
-  representative: 'Phan Quốc Cường',
   email: 'hello@getxiu.com',
   /** Not set yet. A line with no number is left out, never shown empty. */
   phone: '' as string,

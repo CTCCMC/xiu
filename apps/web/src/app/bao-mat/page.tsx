@@ -4,18 +4,6 @@ import { COMPANY } from '@/lib/company';
 
 export const metadata: Metadata = { title: 'Chính sách bảo mật · Xiu' };
 
-/** Every outside service that receives a user's data, and what for. Keep in step with the code. */
-const PROCESSORS = [
-  ['Supabase', 'Lưu tài khoản, tiến độ học, bài đăng, ảnh và bản ghi âm'],
-  ['Vercel', 'Chạy trang web getxiu.com'],
-  ['payOS', 'Nhận thanh toán trên web (QR ngân hàng, ví, thẻ)'],
-  ['Apple App Store, Google Play, RevenueCat', 'Nhận và quản lý thanh toán trong ứng dụng'],
-  ['Google AdMob', 'Hiện quảng cáo trong ứng dụng cho tài khoản miễn phí'],
-  ['Expo', 'Gửi thông báo nhắc học đến điện thoại'],
-  ['Anthropic', 'Kiểm duyệt nội dung đăng lên và các tính năng gợi ý bằng AI'],
-  ['OpenAI', 'Chuyển giọng nói thành chữ trong bản ghi âm và video bạn đăng'],
-] as const;
-
 export default function PrivacyPage() {
   return (
     <LegalPage
@@ -52,12 +40,8 @@ export default function PrivacyPage() {
         <li>Email, bản ghi âm, lịch sử thanh toán và tiến độ chi tiết thì chỉ bạn và đội ngũ vận hành Xiu nhìn thấy, khi cần để hỗ trợ bạn.</li>
       </ul>
 
-      <h2>4. Bên xử lý dữ liệu thay chúng tôi</h2>
-      <p>Chúng tôi dùng các dịch vụ dưới đây và chỉ gửi cho họ phần dữ liệu cần cho việc của họ. Máy chủ của một số dịch vụ đặt ngoài Việt Nam, nên dữ liệu của bạn có thể được chuyển ra nước ngoài để xử lý.</p>
-      <table>
-        <thead><tr><th>Dịch vụ</th><th>Dùng để</th></tr></thead>
-        <tbody>{PROCESSORS.map(([n, w]) => <tr key={n}><td>{n}</td><td>{w}</td></tr>)}</tbody>
-      </table>
+      <h2>4. Chia sẻ dữ liệu</h2>
+      <p>Chúng tôi dùng một số nhà cung cấp dịch vụ cho việc lưu trữ, vận hành hệ thống, thanh toán, thông báo, quảng cáo trong ứng dụng và các tính năng AI. Mỗi bên chỉ nhận phần dữ liệu cần cho việc của mình và phải bảo vệ dữ liệu đó. Máy chủ của một số nhà cung cấp đặt ngoài Việt Nam, nên dữ liệu của bạn có thể được xử lý ở nước ngoài.</p>
       <p>Chúng tôi chỉ cung cấp dữ liệu cho cơ quan nhà nước khi pháp luật yêu cầu.</p>
 
       <h2>5. Lưu trữ và bảo vệ</h2>

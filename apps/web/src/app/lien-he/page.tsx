@@ -19,7 +19,6 @@ export default function ContactPage() {
           <tr><th>Mã số thuế</th><td>{COMPANY.taxCode}</td></tr>
           <tr><th>Ngày hoạt động</th><td>{COMPANY.registeredOn}</td></tr>
           <tr><th>Địa chỉ</th><td>{COMPANY.address}</td></tr>
-          <tr><th>Người đại diện</th><td>{COMPANY.representative}</td></tr>
         </tbody>
       </table>
     </LegalPage>
