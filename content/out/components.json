@@ -1,0 +1,2459 @@
+[
+ {
+  "glyph": "口",
+  "name": "cái miệng",
+  "hanviet": "khẩu",
+  "meaning": "miệng / lượng từ cho những thứ có miệng (người, động vật nuôi, đại bác, giếng, v.v.) / lượng từ cho vết cắn hoặc ngụm",
+  "uses": 35,
+  "examples": "中事亮只叫可号司",
+  "status": "draft"
+ },
+ {
+  "glyph": "一",
+  "name": "nét ngang",
+  "hanviet": "nhất",
+  "meaning": "một / đơn / một cái (mạo từ)",
+  "uses": 31,
+  "examples": "七三上下不两事二",
+  "status": "draft"
+ },
+ {
+  "glyph": "亻",
+  "name": "người đứng",
+  "hanviet": "nhân",
+  "meaning": "bộ \"nhân\" trong chữ Hán (bộ Khang Hy số 9)",
+  "uses": 15,
+  "examples": "什他们件休住作你",
+  "status": "draft"
+ },
+ {
+  "glyph": "讠",
+  "name": "lời nói",
+  "hanviet": "",
+  "meaning": "bộ \"ngôn\" trong chữ Hán (bộ Khang Hy số 149) / xem thêm 言字旁[yan2 zi4 pang2]",
+  "uses": 15,
+  "examples": "认识话语说请读课",
+  "status": "draft"
+ },
+ {
+  "glyph": "木",
+  "name": "cái cây",
+  "hanviet": "mộc",
+  "meaning": "họ [Mu4] / (dạng kết hợp) cây / (dạng kết hợp) gỗ",
+  "uses": 14,
+  "examples": "休床本机条杯果校",
+  "status": "draft"
+ },
+ {
+  "glyph": "土",
+  "name": "đất",
+  "hanviet": "thổ",
+  "meaning": "nhóm dân tộc Thổ / họ [Tu3] / đất",
+  "uses": 12,
+  "examples": "先去在坐块生里周",
+  "status": "draft"
+ },
+ {
+  "glyph": "人",
+  "name": "người",
+  "hanviet": "nhân",
+  "meaning": "người; mọi người",
+  "uses": 11,
+  "examples": "个今以会大火茶认",
+  "status": "draft"
+ },
+ {
+  "glyph": "日",
+  "name": "mặt trời",
+  "hanviet": "nhật",
+  "meaning": "viết tắt của 日本[Ri4 ben3], Nhật Bản / mặt trời / ngày",
+  "uses": 11,
+  "examples": "早时明星昨是晚白",
+  "status": "draft"
+ },
+ {
+  "glyph": "女",
+  "name": "người phụ nữ",
+  "hanviet": "nữ",
+  "meaning": "nữ / phụ nữ / con gái",
+  "uses": 10,
+  "examples": "奶她好妈妹姐要妻",
+  "status": "draft"
+ },
+ {
+  "glyph": "辶",
+  "name": "con đường",
+  "hanviet": "sước",
+  "meaning": "bước đi (phần bên của chữ tách)",
+  "uses": 10,
+  "examples": "边还这道过运近进",
+  "status": "draft"
+ },
+ {
+  "glyph": "丿",
+  "name": "nét phẩy",
+  "hanviet": "phẩy",
+  "meaning": "bộ trong chữ Hán (bộ Khang Hy số 4), còn gọi là 撇[pie3]",
+  "uses": 9,
+  "examples": "么九儿几千午少系",
+  "status": "draft"
+ },
+ {
+  "glyph": "亠",
+  "name": "cái nắp",
+  "hanviet": "đầu",
+  "meaning": "bộ \"đầu\" trong chữ Hán (bộ Khang Hy số 8)",
+  "uses": 9,
+  "examples": "亮六商市文脑衣高",
+  "status": "draft"
+ },
+ {
+  "glyph": "田",
+  "name": "thửa ruộng",
+  "hanviet": "điền",
+  "meaning": "họ [Tian2] / cánh đồng / nông trại",
+  "uses": 9,
+  "examples": "果男里备思画留累",
+  "status": "draft"
+ },
+ {
+  "glyph": "丷",
+  "name": "hai giọt",
+  "hanviet": "",
+  "meaning": "thành phần \"tám\" trong chữ Hán / một trong những chữ được dùng trong hệ thống chữ viết cổ kwukyel của Hàn Quốc",
+  "uses": 8,
+  "examples": "关前半商弟来火米",
+  "status": "draft"
+ },
+ {
+  "glyph": "月",
+  "name": "mặt trăng",
+  "hanviet": "nguyệt",
+  "meaning": "mặt trăng / tháng / hàng tháng",
+  "uses": 8,
+  "examples": "明有朋朋服期望阴",
+  "status": "draft"
+ },
+ {
+  "glyph": "冂",
+  "name": "khung cửa",
+  "hanviet": "quynh",
+  "meaning": "bộ trong chữ Hán (bộ Khang Hy số 13), xuất hiện trong 用[yong4], 同[tong2], 網|网[wang3],..., gọi là 同字框[tong2 zi4 kuang4]",
+  "uses": 7,
+  "examples": "两口月见周网肉",
+  "status": "draft"
+ },
+ {
+  "glyph": "又",
+  "name": "bàn tay",
+  "hanviet": "hựu",
+  "meaning": "(một lần) nữa / cũng / vừa... vừa...",
+  "uses": 7,
+  "examples": "友对服欢汉鸡丈",
+  "status": "draft"
+ },
+ {
+  "glyph": "宀",
+  "name": "mái nhà",
+  "hanviet": "miên",
+  "meaning": "bộ \"mái nhà\" (bộ Khang Hy số 40), xuất hiện trong 家, 定, 安 vv, gọi là 寶蓋|宝盖[bao3 gai4]",
+  "uses": 7,
+  "examples": "字它宜客家完室",
+  "status": "draft"
+ },
+ {
+  "glyph": "心",
+  "name": "trái tim",
+  "hanviet": "tâm",
+  "meaning": "tim / tâm / trái tim",
+  "uses": 7,
+  "examples": "怎息您想忘思意",
+  "status": "draft"
+ },
+ {
+  "glyph": "氵",
+  "name": "ba giọt nước",
+  "hanviet": "thuỷ",
+  "meaning": "bộ \"thuỷ\" trong chữ Hán (bộ Khang Hy số 85), xuất hiện trong 沒|没[mei2], 法[fa3], 流[liu2] v.v. / xem thêm 三點水|三点水[san1 dian3 shui3]",
+  "uses": 7,
+  "examples": "汉没漂泳洗游酒",
+  "status": "draft"
+ },
+ {
+  "glyph": "王",
+  "name": "ông vua",
+  "hanviet": "vương",
+  "meaning": "họ [Wang2] / vua hoặc quốc vương / tốt nhất hoặc mạnh nhất loại đó",
+  "uses": 7,
+  "examples": "玩现班班往望球",
+  "status": "draft"
+ },
+ {
+  "glyph": "八",
+  "name": "chia đôi",
+  "hanviet": "bát",
+  "meaning": "tám; 8",
+  "uses": 6,
+  "examples": "公六兴分只小",
+  "status": "draft"
+ },
+ {
+  "glyph": "匕",
+  "name": "cái thìa",
+  "hanviet": "chuỷ",
+  "meaning": "dao găm / cái muôi / loại thìa cổ",
+  "uses": 6,
+  "examples": "它老能能比比",
+  "status": "draft"
+ },
+ {
+  "glyph": "十",
+  "name": "chữ thập",
+  "hanviet": "thập",
+  "meaning": "mười / 10",
+  "uses": 6,
+  "examples": "什千卖早车妻",
+  "status": "draft"
+ },
+ {
+  "glyph": "目",
+  "name": "con mắt",
+  "hanviet": "mục",
+  "meaning": "mắt / (văn học) nhìn; quan sát / mắt lưới; ô lưới",
+  "uses": 6,
+  "examples": "看睡眼着睛自",
+  "status": "draft"
+ },
+ {
+  "glyph": "⺮",
+  "name": "lá tre",
+  "hanviet": "",
+  "meaning": "bộ \"trúc\" trong chữ Hán (bộ Khang Hy số 118)",
+  "uses": 5,
+  "examples": "第笑笔等篮",
+  "status": "draft"
+ },
+ {
+  "glyph": "丨",
+  "name": "nét sổ",
+  "hanviet": "cổn",
+  "meaning": "nét sổ (trong chữ Hán), gọi là 豎筆|竖笔[shu4 bi3]",
+  "uses": 5,
+  "examples": "个中书十门",
+  "status": "draft"
+ },
+ {
+  "glyph": "乂",
+  "name": "dấu chéo",
+  "hanviet": "nghệ",
+  "meaning": "điều chỉnh / quản lý / kiểm soát",
+  "uses": 5,
+  "examples": "文交希网网",
+  "status": "draft"
+ },
+ {
+  "glyph": "乚",
+  "name": "cái móc",
+  "hanviet": "",
+  "meaning": "thành phần trong chữ Hán",
+  "uses": 5,
+  "examples": "七也儿电己",
+  "status": "draft"
+ },
+ {
+  "glyph": "二",
+  "name": "số hai",
+  "hanviet": "nhị",
+  "meaning": "hai / 2 / (tiếng Bắc Kinh) ngu ngốc",
+  "uses": 5,
+  "examples": "三五些元月",
+  "status": "draft"
+ },
+ {
+  "glyph": "冖",
+  "name": "tấm khăn trùm",
+  "hanviet": "mịch",
+  "meaning": "bộ \"mịch\" trong chữ Hán (bộ Khang Hy số 14), xuất hiện trong 軍|军[jun1], 冠[guan1] v.v., còn gọi là 禿寶蓋|秃宝盖[tu1 bao3 gai4] hoặc 平寶蓋|平宝盖[ping2 bao3 gai4]",
+  "uses": 5,
+  "examples": "亮写学爱觉",
+  "status": "draft"
+ },
+ {
+  "glyph": "囗",
+  "name": "bức tường bao",
+  "hanviet": "vi",
+  "meaning": "khu vực bao quanh",
+  "uses": 5,
+  "examples": "四回国西因",
+  "status": "draft"
+ },
+ {
+  "glyph": "夕",
+  "name": "chiều tà",
+  "hanviet": "tịch",
+  "meaning": "chạng vạng / buổi tối / đọc ở Đài Loan: [xi4]",
+  "uses": 5,
+  "examples": "名外多多岁",
+  "status": "draft"
+ },
+ {
+  "glyph": "大",
+  "name": "người dang tay",
+  "hanviet": "đại",
+  "meaning": "to; lớn; vĩ đại / lớn tuổi hơn / người lớn nhất (như trong 大姐[da4 jie3])",
+  "uses": 5,
+  "examples": "天太因夫头",
+  "status": "draft"
+ },
+ {
+  "glyph": "忄",
+  "name": "trái tim đứng",
+  "hanviet": "tâm",
+  "meaning": "bộ Khang Hy số 61 (心) khi là thành tố đứng dọc",
+  "uses": 5,
+  "examples": "忙快情慢懂",
+  "status": "draft"
+ },
+ {
+  "glyph": "纟",
+  "name": "sợi tơ",
+  "hanviet": "mịch",
+  "meaning": "bộ \"mịch\" trong chữ Hán (bộ Khang Hy số 120), xuất hiện trong 紅|红[hong2], 綠|绿[lu:4], 累[lei4] vv / cũng đọc là [mi4]",
+  "uses": 5,
+  "examples": "给红绍经绿",
+  "status": "draft"
+ },
+ {
+  "glyph": "艹",
+  "name": "ngọn cỏ",
+  "hanviet": "thảo",
+  "meaning": "bộ thảo 草字頭兒|草字头儿[cao3 zi4 tou2 r5]",
+  "uses": 5,
+  "examples": "苹茶菜花药",
+  "status": "draft"
+ },
+ {
+  "glyph": "足",
+  "name": "bàn chân",
+  "hanviet": "túc",
+  "meaning": "(dạng kết hợp) bàn chân; chân / đủ; dồi dào / đầy đủ; hoàn toàn",
+  "uses": 5,
+  "examples": "跑跟路跳踢",
+  "status": "draft"
+ },
+ {
+  "glyph": "丶",
+  "name": "giọt mực",
+  "hanviet": "chủ",
+  "meaning": "bộ \"chấm\" trong chữ Hán (bộ Khang Hy số 3), còn gọi là 點|点[dian3]",
+  "uses": 4,
+  "examples": "太为为门",
+  "status": "draft"
+ },
+ {
+  "glyph": "亅",
+  "name": "lưỡi câu",
+  "hanviet": "quyết",
+  "meaning": "bộ \"nét sổ móc\" trong chữ Hán (bộ Khang Hy số 6), còn gọi là 豎鉤|竖钩[shu4gou1]",
+  "uses": 4,
+  "examples": "了事小水",
+  "status": "draft"
+ },
+ {
+  "glyph": "儿",
+  "name": "đôi chân",
+  "hanviet": "nhi",
+  "meaning": "đứa trẻ / con trai",
+  "uses": 4,
+  "examples": "元先四见",
+  "status": "draft"
+ },
+ {
+  "glyph": "冫",
+  "name": "hai giọt băng",
+  "hanviet": "băng",
+  "meaning": "bộ \"băng\" trong chữ Hán (bộ Khang Hy số 15), xuất hiện trong 冰[bing1], 次[ci4] v.v., được biết đến như 兩點水|两点水[liang3 dian3 shui3]",
+  "uses": 4,
+  "examples": "习冷准次",
+  "status": "draft"
+ },
+ {
+  "glyph": "刂",
+  "name": "con dao đứng",
+  "hanviet": "đao",
+  "meaning": "bộ Khang Hy số 18 (刀[dao1]) khi là thành tố đứng, được gọi là 立刀旁[li4 dao1 pang2] hoặc 側刀旁|侧刀旁[ce4 dao1 pang2]",
+  "uses": 4,
+  "examples": "到师班别",
+  "status": "draft"
+ },
+ {
+  "glyph": "力",
+  "name": "cánh tay gồng",
+  "hanviet": "lực",
+  "meaning": "họ [Li4] / sức mạnh / lực",
+  "uses": 4,
+  "examples": "男边为动",
+  "status": "draft"
+ },
+ {
+  "glyph": "厶",
+  "name": "cái kén",
+  "hanviet": "khư",
+  "meaning": "",
+  "uses": 4,
+  "examples": "么公去能",
+  "status": "draft"
+ },
+ {
+  "glyph": "子",
+  "name": "đứa trẻ",
+  "hanviet": "tử",
+  "meaning": "(hậu tố danh từ)",
+  "uses": 4,
+  "examples": "好字学孩",
+  "status": "draft"
+ },
+ {
+  "glyph": "寸",
+  "name": "cổ tay",
+  "hanviet": "thốn",
+  "meaning": "một đơn vị đo chiều dài / inch / ngón cái",
+  "uses": 4,
+  "examples": "对得时过",
+  "status": "draft"
+ },
+ {
+  "glyph": "斤",
+  "name": "cái rìu",
+  "hanviet": "cân",
+  "meaning": "cân / (Trung Quốc) đơn vị đo lường bằng 500 g / (Đài Loan) đơn vị đo lường bằng 600 g",
+  "uses": 4,
+  "examples": "听新所近",
+  "status": "draft"
+ },
+ {
+  "glyph": "灬",
+  "name": "bếp lửa",
+  "hanviet": "hoả",
+  "meaning": "bộ \"hỏa\" trong chữ Hán (bộ Khang Hy số 86), xuất hiện trong 熙, 然, 熊, v.v.",
+  "uses": 4,
+  "examples": "点热然黑",
+  "status": "draft"
+ },
+ {
+  "glyph": "钅",
+  "name": "kim loại",
+  "hanviet": "kim",
+  "meaning": "kim loại; vàng; cũng như 金[jin1] / bộ Khang Hy số 167",
+  "uses": 4,
+  "examples": "钟钱铁错",
+  "status": "draft"
+ },
+ {
+  "glyph": "阝",
+  "name": "cái tai",
+  "hanviet": "phụ",
+  "meaning": "gò đất; địa hình; cũng như 阜[fu4] / bộ Khang Hy số 170, nằm phía bên trái của ký tự",
+  "uses": 4,
+  "examples": "那都院阴",
+  "status": "draft"
+ },
+ {
+  "glyph": "青",
+  "name": "màu xanh non",
+  "hanviet": "thanh",
+  "meaning": "viết tắt của 青海[Qing1 hai3], tỉnh Thanh Hải / màu xanh lá / xanh dương",
+  "uses": 4,
+  "examples": "请情晴睛",
+  "status": "draft"
+ },
+ {
+  "glyph": "⺍",
+  "name": "ba đốm",
+  "hanviet": "",
+  "meaning": "",
+  "uses": 3,
+  "examples": "兴学觉",
+  "status": "draft"
+ },
+ {
+  "glyph": "不",
+  "name": "chữ không",
+  "hanviet": "bất",
+  "meaning": "không; không phải / (hình thức kết hợp) không; bất-",
+  "uses": 3,
+  "examples": "杯还坏",
+  "status": "draft"
+ },
+ {
+  "glyph": "且",
+  "name": "bàn thờ",
+  "hanviet": "thả",
+  "meaning": "và / hơn nữa / tuy nhiên",
+  "uses": 3,
+  "examples": "姐宜租",
+  "status": "draft"
+ },
+ {
+  "glyph": "乍",
+  "name": "chợt",
+  "hanviet": "sạ",
+  "meaning": "lúc đầu / đột nhiên / đột ngột",
+  "uses": 3,
+  "examples": "作怎昨",
+  "status": "draft"
+ },
+ {
+  "glyph": "也",
+  "name": "cũng",
+  "hanviet": "dã",
+  "meaning": "họ [Ye3] / (phó từ) cũng; vừa ... vừa ... (chỉ dùng trước vị ngữ) / (văn viết) trợ từ có chức năng giống với 啊[a5]",
+  "uses": 3,
+  "examples": "他她地",
+  "status": "draft"
+ },
+ {
+  "glyph": "云",
+  "name": "đám mây",
+  "hanviet": "vân",
+  "meaning": "(văn cổ) nói / họ [Yun2] / viết tắt của tỉnh Vân Nam 雲南省|云南省[Yun2 nan2 Sheng3]",
+  "uses": 3,
+  "examples": "会动运",
+  "status": "draft"
+ },
+ {
+  "glyph": "亡",
+  "name": "mất",
+  "hanviet": "vong",
+  "meaning": "chết / mất / không còn",
+  "uses": 3,
+  "examples": "忙忘望",
+  "status": "draft"
+ },
+ {
+  "glyph": "元",
+  "name": "đồng nguyên",
+  "hanviet": "nguyên",
+  "meaning": "họ [Yuan2] / triều Nguyên (1279-1368) / đơn vị tiền tệ (đặc biệt là nhân dân tệ Trung Quốc)",
+  "uses": 3,
+  "examples": "玩完远",
+  "status": "draft"
+ },
+ {
+  "glyph": "几",
+  "name": "ghế đẩu",
+  "hanviet": "cơ",
+  "meaning": "bao nhiêu / mấy / một vài",
+  "uses": 3,
+  "examples": "亮机真",
+  "status": "draft"
+ },
+ {
+  "glyph": "占",
+  "name": "chiếm chỗ",
+  "hanviet": "chiếm",
+  "meaning": "chiếm giữ / chiếm đóng / chiếm",
+  "uses": 3,
+  "examples": "点店站",
+  "status": "draft"
+ },
+ {
+  "glyph": "小",
+  "name": "nhỏ bé",
+  "hanviet": "tiểu",
+  "meaning": "nhỏ / bé / một vài",
+  "uses": 3,
+  "examples": "东少乐",
+  "status": "draft"
+ },
+ {
+  "glyph": "工",
+  "name": "thước thợ",
+  "hanviet": "công",
+  "meaning": "công việc / công nhân / kỹ năng",
+  "uses": 3,
+  "examples": "左红经",
+  "status": "draft"
+ },
+ {
+  "glyph": "巴",
+  "name": "rắn cuộn",
+  "hanviet": "ba",
+  "meaning": "nước Ba thời nhà Chu (ở phía đông Tứ Xuyên hiện đại) / viết tắt của đông Tứ Xuyên hoặc Trùng Khánh / họ [Ba1]",
+  "uses": 3,
+  "examples": "吧爸色",
+  "status": "draft"
+ },
+ {
+  "glyph": "巾",
+  "name": "cái khăn",
+  "hanviet": "cân",
+  "meaning": "khăn / vải đa dụng / khăn trùm đầu của phụ nữ (xưa)",
+  "uses": 3,
+  "examples": "市常帮",
+  "status": "draft"
+ },
+ {
+  "glyph": "彐",
+  "name": "cái chổi",
+  "hanviet": "kệ",
+  "meaning": "mõm heo (bộ Khang Hy số 58)",
+  "uses": 3,
+  "examples": "事雪妻",
+  "status": "draft"
+ },
+ {
+  "glyph": "彳",
+  "name": "người đi đôi",
+  "hanviet": "xích",
+  "meaning": "bước chân trái (bộ Khang Hy số 60) / xem thêm 彳亍[chi4 chu4]",
+  "uses": 3,
+  "examples": "很得往",
+  "status": "draft"
+ },
+ {
+  "glyph": "扌",
+  "name": "tay vịn",
+  "hanviet": "thủ",
+  "meaning": "bộ \"tay\" trong chữ Hán (bộ Khang Hy số 64), xuất hiện trong 提, 把, 打, v.v.",
+  "uses": 3,
+  "examples": "我打找",
+  "status": "draft"
+ },
+ {
+  "glyph": "方",
+  "name": "phương hướng",
+  "hanviet": "phương",
+  "meaning": "họ [Fang1] / vuông / mũ hoặc lũy thừa (toán học)",
+  "uses": 3,
+  "examples": "房旁旅",
+  "status": "draft"
+ },
+ {
+  "glyph": "欠",
+  "name": "cái ngáp",
+  "hanviet": "khiếm",
+  "meaning": "nợ / thiếu / (văn học) bị thiếu",
+  "uses": 3,
+  "examples": "欢歌次",
+  "status": "draft"
+ },
+ {
+  "glyph": "止",
+  "name": "dừng chân",
+  "hanviet": "chỉ",
+  "meaning": "dừng / cấm / cho đến",
+  "uses": 3,
+  "examples": "正步走",
+  "status": "draft"
+ },
+ {
+  "glyph": "牛",
+  "name": "con trâu",
+  "hanviet": "ngưu",
+  "meaning": "họ [Niu2] / con bò / newton (viết tắt của 牛頓|牛顿[niu2 dun4])",
+  "uses": 3,
+  "examples": "件半告",
+  "status": "draft"
+ },
+ {
+  "glyph": "立",
+  "name": "đứng thẳng",
+  "hanviet": "lập",
+  "meaning": "họ [Li4] / đứng / lập",
+  "uses": 3,
+  "examples": "位旁站",
+  "status": "draft"
+ },
+ {
+  "glyph": "艮",
+  "name": "ngoái nhìn",
+  "hanviet": "cấn",
+  "meaning": "cùn / dai / nhai không nổi",
+  "uses": 3,
+  "examples": "很眼跟",
+  "status": "draft"
+ },
+ {
+  "glyph": "见",
+  "name": "nhìn thấy",
+  "hanviet": "kiến",
+  "meaning": "thấy / gặp / dường như",
+  "uses": 3,
+  "examples": "现视觉",
+  "status": "draft"
+ },
+ {
+  "glyph": "门",
+  "name": "cánh cửa",
+  "hanviet": "môn",
+  "meaning": "họ [Men2] / cổng / cửa",
+  "uses": 3,
+  "examples": "们问间",
+  "status": "draft"
+ },
+ {
+  "glyph": "⺈",
+  "name": "con dao nhỏ",
+  "hanviet": "",
+  "meaning": "",
+  "uses": 2,
+  "examples": "色鱼",
+  "status": "draft"
+ },
+ {
+  "glyph": "⺼",
+  "name": "miếng thịt",
+  "hanviet": "",
+  "meaning": "",
+  "uses": 2,
+  "examples": "能脑",
+  "status": "draft"
+ },
+ {
+  "glyph": "丁",
+  "name": "cái đinh",
+  "hanviet": "đinh",
+  "meaning": "họ [Ding1] / nam trưởng thành / Thiên Can thứ tư 天干[tian1gan1]",
+  "uses": 2,
+  "examples": "可打",
+  "status": "draft"
+ },
+ {
+  "glyph": "丂",
+  "name": "cây gậy",
+  "hanviet": "khảo",
+  "meaning": "thành tố \"hơi thở\" hoặc \"tiếng thở dài\" trong chữ Hán",
+  "uses": 2,
+  "examples": "号考",
+  "status": "draft"
+ },
+ {
+  "glyph": "七",
+  "name": "số bảy",
+  "hanviet": "thất",
+  "meaning": "bảy / 7",
+  "uses": 2,
+  "examples": "东车",
+  "status": "draft"
+ },
+ {
+  "glyph": "中",
+  "name": "ở giữa",
+  "hanviet": "trung",
+  "meaning": "(hình thức kết hợp) Trung Quốc; tiếng Trung / họ [Zhong1] / bên trong; ở giữa; trong",
+  "uses": 2,
+  "examples": "贵钟",
+  "status": "draft"
+ },
+ {
+  "glyph": "乙",
+  "name": "con nhạn",
+  "hanviet": "ất",
+  "meaning": "đứng thứ hai trong mười Thiên Can 十天干[shi2 tian1 gan1] / hạng hai / chữ \"B\" hoặc số \"II\" trong danh sách \"A, B, C\", hoặc \"I, II, III\" v.v.",
+  "uses": 2,
+  "examples": "九几",
+  "status": "draft"
+ },
+ {
+  "glyph": "乛",
+  "name": "nét gập",
+  "hanviet": "",
+  "meaning": "",
+  "uses": 2,
+  "examples": "买了",
+  "status": "draft"
+ },
+ {
+  "glyph": "从",
+  "name": "người theo người",
+  "hanviet": "tòng",
+  "meaning": "họ [Cong2] / từ; thông qua; qua / (hình vị) theo",
+  "uses": 2,
+  "examples": "两坐",
+  "status": "draft"
+ },
+ {
+  "glyph": "令",
+  "name": "mệnh lệnh",
+  "hanviet": "lệnh",
+  "meaning": "ra lệnh / chỉ huy / một mệnh lệnh",
+  "uses": 2,
+  "examples": "冷零",
+  "status": "draft"
+ },
+ {
+  "glyph": "凵",
+  "name": "cái hố",
+  "hanviet": "khảm",
+  "meaning": "đồ đựng",
+  "uses": 2,
+  "examples": "出画",
+  "status": "draft"
+ },
+ {
+  "glyph": "凶",
+  "name": "hung dữ",
+  "hanviet": "hung",
+  "meaning": "kinh khủng / đáng sợ / ác độc",
+  "uses": 2,
+  "examples": "脑离",
+  "status": "draft"
+ },
+ {
+  "glyph": "卜",
+  "name": "que bói",
+  "hanviet": "bặc",
+  "meaning": "dùng trong 蘿蔔|萝卜[luo2 bo5]",
+  "uses": 2,
+  "examples": "下外",
+  "status": "draft"
+ },
+ {
+  "glyph": "卩",
+  "name": "người quỳ",
+  "hanviet": "tiết",
+  "meaning": "bộ \"tiết\" trong chữ Hán (bộ Khang Hy số 26)",
+  "uses": 2,
+  "examples": "服爷",
+  "status": "draft"
+ },
+ {
+  "glyph": "召",
+  "name": "gọi đến",
+  "hanviet": "triệu",
+  "meaning": "triệu tập / gọi họp / tổ chức họp",
+  "uses": 2,
+  "examples": "超绍",
+  "status": "draft"
+ },
+ {
+  "glyph": "可",
+  "name": "có thể",
+  "hanviet": "khả",
+  "meaning": "(tiền tố) có thể; được; có khả năng; -được / phê duyệt; cho phép / phù hợp",
+  "uses": 2,
+  "examples": "哥哥",
+  "status": "draft"
+ },
+ {
+  "glyph": "各",
+  "name": "mỗi người",
+  "hanviet": "các",
+  "meaning": "mỗi / từng",
+  "uses": 2,
+  "examples": "客路",
+  "status": "draft"
+ },
+ {
+  "glyph": "合",
+  "name": "nắp đậy",
+  "hanviet": "hợp",
+  "meaning": "đóng / gia nhập / phù hợp",
+  "uses": 2,
+  "examples": "给拿",
+  "status": "draft"
+ },
+ {
+  "glyph": "夂",
+  "name": "bước chậm",
+  "hanviet": "tri",
+  "meaning": "thành phần \"đi chậm\" trong chữ Hán / xem thêm 冬字頭|冬字头[dong1 zi4 tou2]",
+  "uses": 2,
+  "examples": "条备",
+  "status": "draft"
+ },
+ {
+  "glyph": "夬",
+  "name": "quyết",
+  "hanviet": "quái",
+  "meaning": "quyết đoán",
+  "uses": 2,
+  "examples": "块快",
+  "status": "draft"
+ },
+ {
+  "glyph": "己",
+  "name": "bản thân",
+  "hanviet": "kỷ",
+  "meaning": "tự bản thân / mình / can thứ sáu trong mười Thiên Can 十天干[shi2 tian1 gan1]",
+  "uses": 2,
+  "examples": "起记",
+  "status": "draft"
+ },
+ {
+  "glyph": "帀",
+  "name": "đi vòng",
+  "hanviet": "táp",
+  "meaning": "",
+  "uses": 2,
+  "examples": "师雨",
+  "status": "draft"
+ },
+ {
+  "glyph": "干",
+  "name": "cây chĩa",
+  "hanviet": "can",
+  "meaning": "thân cây / phần chính của cái gì / quản lý",
+  "uses": 2,
+  "examples": "午年",
+  "status": "draft"
+ },
+ {
+  "glyph": "广",
+  "name": "mái hiên",
+  "hanviet": "quảng",
+  "meaning": "họ [Guang3] / rộng / nhiều",
+  "uses": 2,
+  "examples": "床店",
+  "status": "draft"
+ },
+ {
+  "glyph": "戈",
+  "name": "cây giáo",
+  "hanviet": "qua",
+  "meaning": "họ [Ge1] / qua / viết tắt của 戈瑞[ge1 rui4]",
+  "uses": 2,
+  "examples": "我找",
+  "status": "draft"
+ },
+ {
+  "glyph": "户",
+  "name": "cửa nhà",
+  "hanviet": "hộ",
+  "meaning": "một hộ gia đình / cửa / gia đình",
+  "uses": 2,
+  "examples": "房所",
+  "status": "draft"
+ },
+ {
+  "glyph": "手",
+  "name": "bàn tay",
+  "hanviet": "thủ",
+  "meaning": "tay / (trang trọng) cầm / người làm các công việc nhất định",
+  "uses": 2,
+  "examples": "看拿",
+  "status": "draft"
+ },
+ {
+  "glyph": "旦",
+  "name": "bình minh",
+  "hanviet": "đán",
+  "meaning": "(văn học) bình minh; rạng đông / đán, vai nữ trong kinh kịch Trung Quốc (truyền thống do nam diễn viên chuyên nghiệp đóng)",
+  "uses": 2,
+  "examples": "得但",
+  "status": "draft"
+ },
+ {
+  "glyph": "未",
+  "name": "chưa",
+  "hanviet": "vị",
+  "meaning": "chưa / chưa từng / không",
+  "uses": 2,
+  "examples": "妹来",
+  "status": "draft"
+ },
+ {
+  "glyph": "毛",
+  "name": "sợi lông",
+  "hanviet": "mao",
+  "meaning": "họ [Mao2] / tóc / lông",
+  "uses": 2,
+  "examples": "笔表",
+  "status": "draft"
+ },
+ {
+  "glyph": "父",
+  "name": "người cha",
+  "hanviet": "phụ",
+  "meaning": "cha",
+  "uses": 2,
+  "examples": "爸爷",
+  "status": "draft"
+ },
+ {
+  "glyph": "犭",
+  "name": "con chó",
+  "hanviet": "khuyển",
+  "meaning": "dạng ba nét của bộ Khang Hy số 94 犬[quan3]",
+  "uses": 2,
+  "examples": "狗猫",
+  "status": "draft"
+ },
+ {
+  "glyph": "生",
+  "name": "mầm sống",
+  "hanviet": "sinh",
+  "meaning": "được sinh / sinh ra / cuộc sống",
+  "uses": 2,
+  "examples": "星姓",
+  "status": "draft"
+ },
+ {
+  "glyph": "疋",
+  "name": "cái chân",
+  "hanviet": "thất",
+  "meaning": "bàn chân",
+  "uses": 2,
+  "examples": "是蛋",
+  "status": "draft"
+ },
+ {
+  "glyph": "疒",
+  "name": "giường bệnh",
+  "hanviet": "nạch",
+  "meaning": "ốm / ốm đau / bộ Khang Hy số 104",
+  "uses": 2,
+  "examples": "病疼",
+  "status": "draft"
+ },
+ {
+  "glyph": "白",
+  "name": "màu trắng",
+  "hanviet": "bạch",
+  "meaning": "họ [Bai2] / trắng / tuyết",
+  "uses": 2,
+  "examples": "百的",
+  "status": "draft"
+ },
+ {
+  "glyph": "矢",
+  "name": "mũi tên",
+  "hanviet": "thỉ",
+  "meaning": "mũi tên / ngọn lao / thẳng",
+  "uses": 2,
+  "examples": "医知",
+  "status": "draft"
+ },
+ {
+  "glyph": "禾",
+  "name": "cây lúa",
+  "hanviet": "hoà",
+  "meaning": "ngũ cốc / lúa",
+  "uses": 2,
+  "examples": "和租",
+  "status": "draft"
+ },
+ {
+  "glyph": "糸",
+  "name": "sợi tơ",
+  "hanviet": "mịch",
+  "meaning": "tơ mịn / bộ Khang Hy số 120",
+  "uses": 2,
+  "examples": "系累",
+  "status": "draft"
+ },
+ {
+  "glyph": "羊",
+  "name": "con dê",
+  "hanviet": "dương",
+  "meaning": "họ [Yang2] / cừu; dê",
+  "uses": 2,
+  "examples": "样着",
+  "status": "draft"
+ },
+ {
+  "glyph": "耂",
+  "name": "ông lão",
+  "hanviet": "lão",
+  "meaning": "già; cũng như 老[lao3] / bộ Khang Hy số 125",
+  "uses": 2,
+  "examples": "老考",
+  "status": "draft"
+ },
+ {
+  "glyph": "至",
+  "name": "đến nơi",
+  "hanviet": "chí",
+  "meaning": "đến / nhất / tới",
+  "uses": 2,
+  "examples": "到室",
+  "status": "draft"
+ },
+ {
+  "glyph": "虫",
+  "name": "con sâu",
+  "hanviet": "trùng",
+  "meaning": "dạng động vật cấp thấp, bao gồm côn trùng, ấu trùng côn trùng, giun và sinh vật tương tự / (nghĩa bóng) người có đặc điểm không mong muốn cụ thể",
+  "uses": 2,
+  "examples": "蛋虽",
+  "status": "draft"
+ },
+ {
+  "glyph": "覀",
+  "name": "nắp đậy",
+  "hanviet": "á",
+  "meaning": "che; cũng như 襾[ya4] / bộ Khang Hy số 146",
+  "uses": 2,
+  "examples": "要票",
+  "status": "draft"
+ },
+ {
+  "glyph": "走",
+  "name": "đi bộ",
+  "hanviet": "tẩu",
+  "meaning": "đi / bước / chạy",
+  "uses": 2,
+  "examples": "起超",
+  "status": "draft"
+ },
+ {
+  "glyph": "隹",
+  "name": "con chim",
+  "hanviet": "chuy",
+  "meaning": "chim đuôi ngắn",
+  "uses": 2,
+  "examples": "谁准",
+  "status": "draft"
+ },
+ {
+  "glyph": "雨",
+  "name": "mưa",
+  "hanviet": "vũ",
+  "meaning": "mưa / Lượng từ: 陣|阵[zhen4], 場|场[chang2]",
+  "uses": 2,
+  "examples": "雪零",
+  "status": "draft"
+ },
+ {
+  "glyph": "页",
+  "name": "cái đầu",
+  "hanviet": "hiệt",
+  "meaning": "trang / lá",
+  "uses": 2,
+  "examples": "题颜",
+  "status": "draft"
+ },
+ {
+  "glyph": "饣",
+  "name": "bữa ăn",
+  "hanviet": "thực",
+  "meaning": "bộ \"thực\" trong chữ Hán, nghĩa là \"ăn\" hoặc \"thức ăn\" (bộ Khang Hy số 184)",
+  "uses": 2,
+  "examples": "饭馆",
+  "status": "draft"
+ },
+ {
+  "glyph": "马",
+  "name": "con ngựa",
+  "hanviet": "mã",
+  "meaning": "họ [Ma3] / viết tắt của Malaysia 馬來西亞|马来西亚[Ma3 lai2 xi1 ya4] / ngựa",
+  "uses": 2,
+  "examples": "吗妈",
+  "status": "draft"
+ },
+ {
+  "glyph": "⺀",
+  "name": "hai giọt băng",
+  "hanviet": "",
+  "meaning": "",
+  "uses": 1,
+  "examples": "头",
+  "status": "draft"
+ },
+ {
+  "glyph": "⺊",
+  "name": "que bói",
+  "hanviet": "",
+  "meaning": "",
+  "uses": 1,
+  "examples": "上",
+  "status": "draft"
+ },
+ {
+  "glyph": "丄",
+  "name": "bên trên",
+  "hanviet": "thượng",
+  "meaning": "",
+  "uses": 1,
+  "examples": "工",
+  "status": "draft"
+ },
+ {
+  "glyph": "上",
+  "name": "trên",
+  "hanviet": "thượng",
+  "meaning": "(hình thức kết hợp) trên; phía trên; trước / đầu tiên (của nhiều phần) / leo; lên; đi lên",
+  "uses": 1,
+  "examples": "让",
+  "status": "draft"
+ },
+ {
+  "glyph": "与",
+  "name": "và",
+  "hanviet": "dữ",
+  "meaning": "và / đưa cho / cùng với",
+  "uses": 1,
+  "examples": "写",
+  "status": "draft"
+ },
+ {
+  "glyph": "丙",
+  "name": "thứ ba (bính)",
+  "hanviet": "bính",
+  "meaning": "thứ ba trong mười Thiên Can 十天干[shi2 tian1 gan1] / thứ ba theo thứ tự / chữ \"C\" hoặc số La Mã \"III\" trong danh sách \"A, B, C\", hoặc \"I, II, III\" v.v.",
+  "uses": 1,
+  "examples": "病",
+  "status": "draft"
+ },
+ {
+  "glyph": "丩",
+  "name": "dây quấn",
+  "hanviet": "cưu",
+  "meaning": "",
+  "uses": 1,
+  "examples": "叫",
+  "status": "draft"
+ },
+ {
+  "glyph": "主",
+  "name": "chủ",
+  "hanviet": "chủ",
+  "meaning": "chủ / người chủ / chủ nhà",
+  "uses": 1,
+  "examples": "住",
+  "status": "draft"
+ },
+ {
+  "glyph": "乃",
+  "name": "là",
+  "hanviet": "nãi",
+  "meaning": "là / vì vậy / nên",
+  "uses": 1,
+  "examples": "奶",
+  "status": "draft"
+ },
+ {
+  "glyph": "乞",
+  "name": "ăn xin",
+  "hanviet": "khất",
+  "meaning": "ăn xin",
+  "uses": 1,
+  "examples": "吃",
+  "status": "draft"
+ },
+ {
+  "glyph": "买",
+  "name": "mua",
+  "hanviet": "mãi",
+  "meaning": "mua / mua sắm",
+  "uses": 1,
+  "examples": "卖",
+  "status": "draft"
+ },
+ {
+  "glyph": "了",
+  "name": "đã xong",
+  "hanviet": "liễu",
+  "meaning": "(trợ từ chỉ hành động đã hoàn thành) / (trợ từ ngữ khí chỉ sự thay đổi trạng thái, tình huống hiện tại) / (trợ từ ngữ khí nhấn mạnh mệnh đề đứng trước)",
+  "uses": 1,
+  "examples": "子",
+  "status": "draft"
+ },
+ {
+  "glyph": "予",
+  "name": "đưa cho",
+  "hanviet": "dữ",
+  "meaning": "(văn học) đưa cho",
+  "uses": 1,
+  "examples": "舒",
+  "status": "draft"
+ },
+ {
+  "glyph": "井",
+  "name": "cái giếng",
+  "hanviet": "tỉnh",
+  "meaning": "Tĩnh, một trong 28 chòm sao của thiên văn học Trung Quốc / họ [Jing3] / cái giếng",
+  "uses": 1,
+  "examples": "进",
+  "status": "draft"
+ },
+ {
+  "glyph": "交",
+  "name": "giao nộp",
+  "hanviet": "giao",
+  "meaning": "giao nộp; giao; trả (tiền); bàn giao / kết bạn / (đường) giao nhau",
+  "uses": 1,
+  "examples": "校",
+  "status": "draft"
+ },
+ {
+  "glyph": "亥",
+  "name": "con heo (hợi)",
+  "hanviet": "hợi",
+  "meaning": "địa chi thứ 12: 9-11 giờ tối, tháng 10 âm lịch (7 tháng Mười Một-6 tháng Mười Hai), năm Hợi / phương vị la bàn cổ Trung Quốc: 330°",
+  "uses": 1,
+  "examples": "孩",
+  "status": "draft"
+ },
+ {
+  "glyph": "京",
+  "name": "kinh đô",
+  "hanviet": "kinh",
+  "meaning": "họ [Jing1] / dân tộc Jing / viết tắt của Bắc Kinh 北京[Bei3jing1]",
+  "uses": 1,
+  "examples": "就",
+  "status": "draft"
+ },
+ {
+  "glyph": "亲",
+  "name": "cha mẹ",
+  "hanviet": "thân",
+  "meaning": "cha mẹ / người thân (ruột thịt) / họ hàng",
+  "uses": 1,
+  "examples": "新",
+  "status": "draft"
+ },
+ {
+  "glyph": "仌",
+  "name": "băng đá",
+  "hanviet": "băng",
+  "meaning": "",
+  "uses": 1,
+  "examples": "肉",
+  "status": "draft"
+ },
+ {
+  "glyph": "你",
+  "name": "bạn",
+  "hanviet": "nễ",
+  "meaning": "bạn (ngôi thứ hai thông dụng, khác với kính trọng 您[nin2]) / bạn (Lưu ý: Ở Đài Loan, 妳 được dùng để chỉ nữ giới, nhưng ở Trung Quốc đại lục, từ này không phổ biến. Thay vào đó, 你 được dùng cho cả nam và nữ.)",
+  "uses": 1,
+  "examples": "您",
+  "status": "draft"
+ },
+ {
+  "glyph": "兀",
+  "name": "trụi",
+  "hanviet": "ngột",
+  "meaning": "họ [Wu4] / cắt cụt chân / vươn cao",
+  "uses": 1,
+  "examples": "西",
+  "status": "draft"
+ },
+ {
+  "glyph": "兆",
+  "name": "điềm báo",
+  "hanviet": "triệu",
+  "meaning": "họ [Zhao4] / (hình thức kết hợp) điềm báo / tiên đoán",
+  "uses": 1,
+  "examples": "跳",
+  "status": "draft"
+ },
+ {
+  "glyph": "先",
+  "name": "trước",
+  "hanviet": "tiên",
+  "meaning": "trước; đầu tiên; sớm hơn / lúc đầu; vốn dĩ / tạm thời; hiện tại",
+  "uses": 1,
+  "examples": "洗",
+  "status": "draft"
+ },
+ {
+  "glyph": "免",
+  "name": "miễn cho ai",
+  "hanviet": "miễn",
+  "meaning": "miễn cho ai / miễn giảm / cách chức",
+  "uses": 1,
+  "examples": "晚",
+  "status": "draft"
+ },
+ {
+  "glyph": "兑",
+  "name": "đổi tiền",
+  "hanviet": "đoái",
+  "meaning": "họ [Dui4] / đổi tiền / trao đổi",
+  "uses": 1,
+  "examples": "说",
+  "status": "draft"
+ },
+ {
+  "glyph": "六",
+  "name": "sáu",
+  "hanviet": "lục",
+  "meaning": "sáu / 6",
+  "uses": 1,
+  "examples": "交",
+  "status": "draft"
+ },
+ {
+  "glyph": "关",
+  "name": "cửa ải",
+  "hanviet": "quan",
+  "meaning": "họ [Guan1] / ải núi / đóng; khép; tắt",
+  "uses": 1,
+  "examples": "送",
+  "status": "draft"
+ },
+ {
+  "glyph": "其",
+  "name": "của anh ấy",
+  "hanviet": "kỳ",
+  "meaning": "của anh ấy / của cô ấy / của nó",
+  "uses": 1,
+  "examples": "期",
+  "status": "draft"
+ },
+ {
+  "glyph": "冉",
+  "name": "râu rủ",
+  "hanviet": "nhiễm",
+  "meaning": "họ [Ran3] / mép mai rùa / dùng trong 冉冉[ran3 ran3]",
+  "uses": 1,
+  "examples": "再",
+  "status": "draft"
+ },
+ {
+  "glyph": "冋",
+  "name": "khung trống",
+  "hanviet": "quynh",
+  "meaning": "",
+  "uses": 1,
+  "examples": "高",
+  "status": "draft"
+ },
+ {
+  "glyph": "冏",
+  "name": "ô cửa sổ",
+  "hanviet": "quýnh",
+  "meaning": "cây đay (Abutilon avicennae), thực vật họ đay / sáng sủa",
+  "uses": 1,
+  "examples": "商",
+  "status": "draft"
+ },
+ {
+  "glyph": "冬",
+  "name": "mùa đông",
+  "hanviet": "đông",
+  "meaning": "mùa đông / họ [Dong1] / (tượng thanh) đánh trống",
+  "uses": 1,
+  "examples": "疼",
+  "status": "draft"
+ },
+ {
+  "glyph": "凡",
+  "name": "bình thường",
+  "hanviet": "phàm",
+  "meaning": "bình thường / tầm thường / phàm tục",
+  "uses": 1,
+  "examples": "同",
+  "status": "draft"
+ },
+ {
+  "glyph": "刀",
+  "name": "dao",
+  "hanviet": "đao",
+  "meaning": "họ [Dao1] / dao / lưỡi dao",
+  "uses": 1,
+  "examples": "分",
+  "status": "draft"
+ },
+ {
+  "glyph": "刖",
+  "name": "chặt chân",
+  "hanviet": "ngoạt",
+  "meaning": "cắt cụt một hoặc cả hai chân (hình phạt trong thời Trung Hoa cổ đại) (một trong năm hình phạt tàn khốc 五刑[wu3 xing2])",
+  "uses": 1,
+  "examples": "前",
+  "status": "draft"
+ },
+ {
+  "glyph": "加",
+  "name": "thêm",
+  "hanviet": "gia",
+  "meaning": "Canada (viết tắt của 加拿大[Jia1na2da4]) / họ [Jia1] / thêm",
+  "uses": 1,
+  "examples": "咖",
+  "status": "draft"
+ },
+ {
+  "glyph": "勹",
+  "name": "cái bọc",
+  "hanviet": "bao",
+  "meaning": "",
+  "uses": 1,
+  "examples": "包",
+  "status": "draft"
+ },
+ {
+  "glyph": "勺",
+  "name": "cái thìa",
+  "hanviet": "thược",
+  "meaning": "cái thìa / cái muôi / viết tắt của 公勺[gong1 shao2], xentilit (đơn vị thể tích)",
+  "uses": 1,
+  "examples": "的",
+  "status": "draft"
+ },
+ {
+  "glyph": "勿",
+  "name": "đừng",
+  "hanviet": "vật",
+  "meaning": "đừng",
+  "uses": 1,
+  "examples": "场",
+  "status": "draft"
+ },
+ {
+  "glyph": "包",
+  "name": "cái bọc",
+  "hanviet": "bao",
+  "meaning": "họ [Bao1] / che phủ / gói",
+  "uses": 1,
+  "examples": "跑",
+  "status": "draft"
+ },
+ {
+  "glyph": "化",
+  "name": "làm thành",
+  "hanviet": "hoá",
+  "meaning": "làm thành / thay đổi thành / -hóa",
+  "uses": 1,
+  "examples": "花",
+  "status": "draft"
+ },
+ {
+  "glyph": "匸",
+  "name": "hộp che",
+  "hanviet": "hệ",
+  "meaning": "bộ \"che\" hoặc \"giấu\" trong chữ Hán (bộ Khang Hy số 23) (phân biệt với 匚[fang1])",
+  "uses": 1,
+  "examples": "医",
+  "status": "draft"
+ },
+ {
+  "glyph": "卓",
+  "name": "xuất sắc",
+  "hanviet": "trác",
+  "meaning": "họ [Zhuo2] / xuất sắc",
+  "uses": 1,
+  "examples": "桌",
+  "status": "draft"
+ },
+ {
+  "glyph": "卖",
+  "name": "bán",
+  "hanviet": "mại",
+  "meaning": "bán / phản bội / không tiếc công sức",
+  "uses": 1,
+  "examples": "读",
+  "status": "draft"
+ },
+ {
+  "glyph": "卯",
+  "name": "con mèo (mão)",
+  "hanviet": "mão",
+  "meaning": "lỗ mộng (rãnh khoét trong gỗ để nhận mộng) / chi thứ 4 trong 12 địa chi: 5-7 giờ sáng, tháng thứ 2 âm lịch (6 tháng 3-4 tháng 4), năm Mão / phương vị la bàn cổ của Trung Quốc: 90° (đông)",
+  "uses": 1,
+  "examples": "留",
+  "status": "draft"
+ },
+ {
+  "glyph": "友",
+  "name": "bạn bè",
+  "hanviet": "hữu",
+  "meaning": "bạn bè",
+  "uses": 1,
+  "examples": "爱",
+  "status": "draft"
+ },
+ {
+  "glyph": "反",
+  "name": "ngược",
+  "hanviet": "phản",
+  "meaning": "ngược / lộn ngược / lộn trái",
+  "uses": 1,
+  "examples": "饭",
+  "status": "draft"
+ },
+ {
+  "glyph": "取",
+  "name": "lấy",
+  "hanviet": "thủ",
+  "meaning": "lấy / nhận / chọn",
+  "uses": 1,
+  "examples": "最",
+  "status": "draft"
+ },
+ {
+  "glyph": "句",
+  "name": "câu",
+  "hanviet": "câu",
+  "meaning": "câu / mệnh đề / cụm từ",
+  "uses": 1,
+  "examples": "狗",
+  "status": "draft"
+ },
+ {
+  "glyph": "另",
+  "name": "khác",
+  "hanviet": "lánh",
+  "meaning": "khác / nữa / tách biệt",
+  "uses": 1,
+  "examples": "别",
+  "status": "draft"
+ },
+ {
+  "glyph": "只",
+  "name": "chỉ một",
+  "hanviet": "chỉ",
+  "meaning": "hạt bắt đầu chín / lượng từ cho chim và một số động vật, một trong một cặp, một số dụng cụ, đồ chứa, v.v.",
+  "uses": 1,
+  "examples": "识",
+  "status": "draft"
+ },
+ {
+  "glyph": "台",
+  "name": "cái đài",
+  "hanviet": "đài",
+  "meaning": "Đài Loan (viết tắt) / họ [Tai2] / (văn cổ) ông (trong thư từ)",
+  "uses": 1,
+  "examples": "始",
+  "status": "draft"
+ },
+ {
+  "glyph": "司",
+  "name": "phụ trách",
+  "hanviet": "ti",
+  "meaning": "họ [Si1] / phụ trách / quản lý",
+  "uses": 1,
+  "examples": "词",
+  "status": "draft"
+ },
+ {
+  "glyph": "吾",
+  "name": "tôi",
+  "hanviet": "ngô",
+  "meaning": "họ [Wu2] / (cổ) tôi; của tôi",
+  "uses": 1,
+  "examples": "语",
+  "status": "draft"
+ },
+ {
+  "glyph": "哥",
+  "name": "anh trai",
+  "hanviet": "ca",
+  "meaning": "anh trai",
+  "uses": 1,
+  "examples": "歌",
+  "status": "draft"
+ },
+ {
+  "glyph": "垂",
+  "name": "treo",
+  "hanviet": "thuỳ",
+  "meaning": "treo (xuống) / rủ / lủng lẳng",
+  "uses": 1,
+  "examples": "睡",
+  "status": "draft"
+ },
+ {
+  "glyph": "壴",
+  "name": "cái trống",
+  "hanviet": "trú",
+  "meaning": "họ [Zhu4] / trống (cổ đại)",
+  "uses": 1,
+  "examples": "喜",
+  "status": "draft"
+ },
+ {
+  "glyph": "天",
+  "name": "bầu trời",
+  "hanviet": "thiên",
+  "meaning": "ngày / trời / thượng đế",
+  "uses": 1,
+  "examples": "关",
+  "status": "draft"
+ },
+ {
+  "glyph": "夭",
+  "name": "chết yểu",
+  "hanviet": "yểu",
+  "meaning": "(hình thức kết hợp) chết yểu (cũng đọc là [yao3]) / (văn học) (cây cối) tươi tốt / chết yểu (biến thể của 夭[yao1])",
+  "uses": 1,
+  "examples": "笑",
+  "status": "draft"
+ },
+ {
+  "glyph": "失",
+  "name": "mất",
+  "hanviet": "thất",
+  "meaning": "mất / lỡ / thất bại",
+  "uses": 1,
+  "examples": "铁",
+  "status": "draft"
+ },
+ {
+  "glyph": "头",
+  "name": "đầu",
+  "hanviet": "đầu",
+  "meaning": "đầu / kiểu tóc / trên cùng",
+  "uses": 1,
+  "examples": "买",
+  "status": "draft"
+ },
+ {
+  "glyph": "奇",
+  "name": "kỳ lạ",
+  "hanviet": "kỳ",
+  "meaning": "kỳ lạ / lạ lùng / kỳ quặc",
+  "uses": 1,
+  "examples": "椅",
+  "status": "draft"
+ },
+ {
+  "glyph": "娄",
+  "name": "lâu",
+  "hanviet": "lâu",
+  "meaning": "họ [Lou2] / một trong 28 chòm sao trong thiên văn học Trung Quốc",
+  "uses": 1,
+  "examples": "楼",
+  "status": "draft"
+ },
+ {
+  "glyph": "孝",
+  "name": "hiếu thảo",
+  "hanviet": "hiếu",
+  "meaning": "lòng hiếu thảo hoặc vâng lời / quần áo tang",
+  "uses": 1,
+  "examples": "教",
+  "status": "draft"
+ },
+ {
+  "glyph": "完",
+  "name": "hoàn thành",
+  "hanviet": "hoàn",
+  "meaning": "hoàn thành / kết thúc / toàn bộ",
+  "uses": 1,
+  "examples": "院",
+  "status": "draft"
+ },
+ {
+  "glyph": "官",
+  "name": "quan chức",
+  "hanviet": "quan",
+  "meaning": "họ [Guan1] / quan chức / thuộc chính phủ",
+  "uses": 1,
+  "examples": "馆",
+  "status": "draft"
+ },
+ {
+  "glyph": "寺",
+  "name": "chùa Phật giáo",
+  "hanviet": "tự",
+  "meaning": "chùa Phật giáo / nhà thờ Hồi giáo / cơ quan chính phủ (cũ)",
+  "uses": 1,
+  "examples": "等",
+  "status": "draft"
+ },
+ {
+  "glyph": "射",
+  "name": "bắn",
+  "hanviet": "xạ",
+  "meaning": "bắn / phóng / ám chỉ",
+  "uses": 1,
+  "examples": "谢",
+  "status": "draft"
+ },
+ {
+  "glyph": "尔",
+  "name": "cái nón",
+  "hanviet": "nhĩ",
+  "meaning": "như vậy / nên / như thế",
+  "uses": 1,
+  "examples": "你",
+  "status": "draft"
+ },
+ {
+  "glyph": "尚",
+  "name": "vẫn",
+  "hanviet": "thượng",
+  "meaning": "họ [Shang4] / vẫn / còn",
+  "uses": 1,
+  "examples": "常",
+  "status": "draft"
+ },
+ {
+  "glyph": "尤",
+  "name": "xuất sắc",
+  "hanviet": "vưu",
+  "meaning": "họ [You2] / xuất sắc / đặc biệt, đặc biệt là",
+  "uses": 1,
+  "examples": "就",
+  "status": "draft"
+ },
+ {
+  "glyph": "尼",
+  "name": "ni cô",
+  "hanviet": "ni",
+  "meaning": "ni cô (nữ tu Phật giáo) / (thường dùng trong phiên âm)",
+  "uses": 1,
+  "examples": "呢",
+  "status": "draft"
+ },
+ {
+  "glyph": "屮",
+  "name": "mầm cây",
+  "hanviet": "triệt",
+  "meaning": "cây cối nảy mầm",
+  "uses": 1,
+  "examples": "出",
+  "status": "draft"
+ },
+ {
+  "glyph": "山",
+  "name": "núi",
+  "hanviet": "sơn",
+  "meaning": "họ [Shan1] / núi; đồi (lượng từ: 座[zuo4]) / (thông tục) bó rơm nhỏ cho tằm làm kén",
+  "uses": 1,
+  "examples": "岁",
+  "status": "draft"
+ },
+ {
+  "glyph": "巳",
+  "name": "con rắn (tỵ)",
+  "hanviet": "tỵ",
+  "meaning": "chi thứ 6 trong 12 địa chi: 9-11 giờ sáng, tháng 4 âm lịch (5 tháng 5-5 tháng 6), năm Tỵ / hướng la bàn cổ Trung Quốc: 150°",
+  "uses": 1,
+  "examples": "包",
+  "status": "draft"
+ },
+ {
+  "glyph": "布",
+  "name": "tấm vải",
+  "hanviet": "bố",
+  "meaning": "thông báo / lan truyền / vải",
+  "uses": 1,
+  "examples": "希",
+  "status": "draft"
+ },
+ {
+  "glyph": "平",
+  "name": "phẳng",
+  "hanviet": "bình",
+  "meaning": "họ [Ping2] / phẳng / bằng",
+  "uses": 1,
+  "examples": "苹",
+  "status": "draft"
+ },
+ {
+  "glyph": "库",
+  "name": "nhà kho",
+  "hanviet": "khố",
+  "meaning": "nhà kho / kho lưu trữ / thư viện (tập tin)",
+  "uses": 1,
+  "examples": "裤",
+  "status": "draft"
+ },
+ {
+  "glyph": "廾",
+  "name": "hai tay chắp",
+  "hanviet": "củng",
+  "meaning": "hai tay hợp lại",
+  "uses": 1,
+  "examples": "开",
+  "status": "draft"
+ },
+ {
+  "glyph": "式",
+  "name": "loại",
+  "hanviet": "thức",
+  "meaning": "loại / hình thức / mẫu",
+  "uses": 1,
+  "examples": "试",
+  "status": "draft"
+ },
+ {
+  "glyph": "弓",
+  "name": "cung",
+  "hanviet": "cung",
+  "meaning": "họ [Gong1] / cung (vũ khí) / uốn cong",
+  "uses": 1,
+  "examples": "弟",
+  "status": "draft"
+ },
+ {
+  "glyph": "弟",
+  "name": "em trai",
+  "hanviet": "đệ",
+  "meaning": "em trai / nam nhỏ tuổi hơn / tôi (lời khiêm tốn trong thư)",
+  "uses": 1,
+  "examples": "第",
+  "status": "draft"
+ },
+ {
+  "glyph": "录",
+  "name": "khắc gỗ",
+  "hanviet": "lục",
+  "meaning": "khắc gỗ / họ [Lu4] / nhật ký",
+  "uses": 1,
+  "examples": "绿",
+  "status": "draft"
+ },
+ {
+  "glyph": "彡",
+  "name": "ba sợi tóc",
+  "hanviet": "sam",
+  "meaning": "bộ \"sam\" trong chữ Hán (bộ Khang Hy số 59)",
+  "uses": 1,
+  "examples": "影",
+  "status": "draft"
+ },
+ {
+  "glyph": "彦",
+  "name": "tài giỏi",
+  "hanviet": "ngạn",
+  "meaning": "tài giỏi / tao nhã",
+  "uses": 1,
+  "examples": "颜",
+  "status": "draft"
+ },
+ {
+  "glyph": "戋",
+  "name": "nhỏ hẹp",
+  "hanviet": "tiên",
+  "meaning": "hẹp / nhỏ",
+  "uses": 1,
+  "examples": "钱",
+  "status": "draft"
+ },
+ {
+  "glyph": "才",
+  "name": "khả năng",
+  "hanviet": "tài",
+  "meaning": "khả năng; tài năng / người thuộc một kiểu nào đó / một cá nhân có năng lực",
+  "uses": 1,
+  "examples": "在",
+  "status": "draft"
+ },
+ {
+  "glyph": "执",
+  "name": "thực hiện",
+  "hanviet": "chấp",
+  "meaning": "thực hiện (kế hoạch) / nắm bắt",
+  "uses": 1,
+  "examples": "热",
+  "status": "draft"
+ },
+ {
+  "glyph": "攵",
+  "name": "tay cầm roi",
+  "hanviet": "phộc",
+  "meaning": "",
+  "uses": 1,
+  "examples": "教",
+  "status": "draft"
+ },
+ {
+  "glyph": "故",
+  "name": "sự việc",
+  "hanviet": "cố",
+  "meaning": "sự việc / trường hợp / lý do",
+  "uses": 1,
+  "examples": "做",
+  "status": "draft"
+ },
+ {
+  "glyph": "文",
+  "name": "chữ, văn",
+  "hanviet": "văn",
+  "meaning": "họ [Wen2] / ngôn ngữ / văn hóa",
+  "uses": 1,
+  "examples": "这",
+  "status": "draft"
+ },
+ {
+  "glyph": "斥",
+  "name": "trách móc",
+  "hanviet": "xích",
+  "meaning": "trách móc / khiển trách / quở trách",
+  "uses": 1,
+  "examples": "诉",
+  "status": "draft"
+ },
+ {
+  "glyph": "斿",
+  "name": "lá cờ bay",
+  "hanviet": "du",
+  "meaning": "đường diềm sò dọc theo mép dưới của lá cờ",
+  "uses": 1,
+  "examples": "游",
+  "status": "draft"
+ },
+ {
+  "glyph": "昌",
+  "name": "thịnh vượng",
+  "hanviet": "xương",
+  "meaning": "họ [Chang1] / (dạng kết hợp) thịnh vượng; phát đạt",
+  "uses": 1,
+  "examples": "唱",
+  "status": "draft"
+ },
+ {
+  "glyph": "易",
+  "name": "dễ",
+  "hanviet": "dịch",
+  "meaning": "họ [Yi4] / viết tắt của 易經|易经[Yi4jing1], Kinh Dịch / dễ",
+  "uses": 1,
+  "examples": "踢",
+  "status": "draft"
+ },
+ {
+  "glyph": "昔",
+  "name": "thời xưa",
+  "hanviet": "tích",
+  "meaning": "họ [Xi1] / thời xưa / quá khứ",
+  "uses": 1,
+  "examples": "错",
+  "status": "draft"
+ },
+ {
+  "glyph": "是",
+  "name": "là",
+  "hanviet": "thị",
+  "meaning": "là (chỉ theo sau bởi danh từ) / đúng; phải; thật / sự thừa nhận tôn kính một mệnh lệnh: rất tốt",
+  "uses": 1,
+  "examples": "题",
+  "status": "draft"
+ },
+ {
+  "glyph": "景",
+  "name": "phong cảnh",
+  "hanviet": "cảnh",
+  "meaning": "họ [Jing3] / (hình vị) phong cảnh / tình huống",
+  "uses": 1,
+  "examples": "影",
+  "status": "draft"
+ },
+ {
+  "glyph": "曰",
+  "name": "lời nói ra",
+  "hanviet": "viết",
+  "meaning": "nói / phát biểu",
+  "uses": 1,
+  "examples": "电",
+  "status": "draft"
+ },
+ {
+  "glyph": "更",
+  "name": "hơn",
+  "hanviet": "càng",
+  "meaning": "hơn / còn hơn / nữa",
+  "uses": 1,
+  "examples": "便",
+  "status": "draft"
+ },
+ {
+  "glyph": "曷",
+  "name": "tại sao",
+  "hanviet": "hạt",
+  "meaning": "tại sao / như thế nào / khi nào",
+  "uses": 1,
+  "examples": "喝",
+  "status": "draft"
+ },
+ {
+  "glyph": "曼",
+  "name": "đẹp",
+  "hanviet": "mạn",
+  "meaning": "đẹp / lớn / dài",
+  "uses": 1,
+  "examples": "慢",
+  "status": "draft"
+ },
+ {
+  "glyph": "本",
+  "name": "gốc",
+  "hanviet": "bản",
+  "meaning": "(hình thức kết hợp) gốc; rễ / (hình thức kết hợp) nguồn gốc; nguyên nhân / (hình thức kết hợp) của mình; này",
+  "uses": 1,
+  "examples": "体",
+  "status": "draft"
+ },
+ {
+  "glyph": "果",
+  "name": "trái cây",
+  "hanviet": "quả",
+  "meaning": "trái cây / kết quả / kiên quyết",
+  "uses": 1,
+  "examples": "课",
+  "status": "draft"
+ },
+ {
+  "glyph": "此",
+  "name": "này",
+  "hanviet": "thử",
+  "meaning": "này; những...này",
+  "uses": 1,
+  "examples": "些",
+  "status": "draft"
+ },
+ {
+  "glyph": "殳",
+  "name": "cây gậy",
+  "hanviet": "thù",
+  "meaning": "họ [Shu1] / giáo bằng tre hoặc gỗ / bộ Khang Hy số 79, xuất hiện trong 段[duan4], 毅[yi4], 殺|杀[sha1] v.v.",
+  "uses": 1,
+  "examples": "没",
+  "status": "draft"
+ },
+ {
+  "glyph": "母",
+  "name": "mẹ",
+  "hanviet": "mẫu",
+  "meaning": "mẹ / người nữ lớn tuổi / gốc rễ",
+  "uses": 1,
+  "examples": "每",
+  "status": "draft"
+ },
+ {
+  "glyph": "氏",
+  "name": "tên thị tộc",
+  "hanviet": "thị",
+  "meaning": "tên thị tộc / tên thời con gái",
+  "uses": 1,
+  "examples": "旅",
+  "status": "draft"
+ },
+ {
+  "glyph": "永",
+  "name": "mãi mãi",
+  "hanviet": "vĩnh",
+  "meaning": "mãi mãi / luôn luôn / vĩnh viễn",
+  "uses": 1,
+  "examples": "泳",
+  "status": "draft"
+ },
+ {
+  "glyph": "求",
+  "name": "tìm kiếm",
+  "hanviet": "cầu",
+  "meaning": "tìm kiếm / tìm / thỉnh cầu",
+  "uses": 1,
+  "examples": "球",
+  "status": "draft"
+ },
+ {
+  "glyph": "無",
+  "name": "không có",
+  "hanviet": "vô",
+  "meaning": "",
+  "uses": 1,
+  "examples": "舞",
+  "status": "draft"
+ },
+ {
+  "glyph": "爫",
+  "name": "bàn tay úp",
+  "hanviet": "trảo",
+  "meaning": "bộ \"trảo\" trong chữ Hán (bộ Khang Hy số 87)",
+  "uses": 1,
+  "examples": "爱",
+  "status": "draft"
+ },
+ {
+  "glyph": "牙",
+  "name": "răng",
+  "hanviet": "nha",
+  "meaning": "răng / ngà",
+  "uses": 1,
+  "examples": "穿",
+  "status": "draft"
+ },
+ {
+  "glyph": "玉",
+  "name": "ngọc",
+  "hanviet": "ngọc",
+  "meaning": "ngọc",
+  "uses": 1,
+  "examples": "国",
+  "status": "draft"
+ },
+ {
+  "glyph": "畏",
+  "name": "sợ",
+  "hanviet": "uý",
+  "meaning": "sợ",
+  "uses": 1,
+  "examples": "喂",
+  "status": "draft"
+ },
+ {
+  "glyph": "监",
+  "name": "giám sát",
+  "hanviet": "giam",
+  "meaning": "giám sát / kiểm tra / nhà giam",
+  "uses": 1,
+  "examples": "篮",
+  "status": "draft"
+ },
+ {
+  "glyph": "直",
+  "name": "thẳng",
+  "hanviet": "trực",
+  "meaning": "họ [Zhi2] / Zhi (khoảng năm 2000 TCN), người thứ năm trong truyền thuyết Viêm Đế 炎帝[Yan2di4], hậu duệ của Thần Nông 神農|神农[Shen2nong2] Thần Nông / thẳng",
+  "uses": 1,
+  "examples": "真",
+  "status": "draft"
+ },
+ {
+  "glyph": "相",
+  "name": "lẫn nhau",
+  "hanviet": "tương",
+  "meaning": "họ [Xiang1] / lẫn nhau / nhau",
+  "uses": 1,
+  "examples": "想",
+  "status": "draft"
+ },
+ {
+  "glyph": "矦",
+  "name": "bia bắn",
+  "hanviet": "hầu",
+  "meaning": "",
+  "uses": 1,
+  "examples": "候",
+  "status": "draft"
+ },
+ {
+  "glyph": "示",
+  "name": "cho thấy",
+  "hanviet": "thị",
+  "meaning": "cho thấy / bộc lộ",
+  "uses": 1,
+  "examples": "票",
+  "status": "draft"
+ },
+ {
+  "glyph": "礻",
+  "name": "bàn thờ",
+  "hanviet": "thị",
+  "meaning": "cho thấy; bộc lộ; cũng như 示[shi4] / bộ Khang Hy số 113",
+  "uses": 1,
+  "examples": "视",
+  "status": "draft"
+ },
+ {
+  "glyph": "票",
+  "name": "vé",
+  "hanviet": "phiếu",
+  "meaning": "vé / phiếu / tiền giấy",
+  "uses": 1,
+  "examples": "漂",
+  "status": "draft"
+ },
+ {
+  "glyph": "禸",
+  "name": "vết chân thú",
+  "hanviet": "nhựu",
+  "meaning": "dẫm đạp",
+  "uses": 1,
+  "examples": "离",
+  "status": "draft"
+ },
+ {
+  "glyph": "穴",
+  "name": "hang",
+  "hanviet": "huyệt",
+  "meaning": "hang / không gian trống / lỗ",
+  "uses": 1,
+  "examples": "穿",
+  "status": "draft"
+ },
+ {
+  "glyph": "约",
+  "name": "hẹn",
+  "hanviet": "ước",
+  "meaning": "hẹn / mời / xấp xỉ",
+  "uses": 1,
+  "examples": "药",
+  "status": "draft"
+ },
+ {
+  "glyph": "者",
+  "name": "người mà ...",
+  "hanviet": "giả",
+  "meaning": "(sau động từ hoặc tính từ) người mà ... / (sau danh từ) người liên quan đến ... / (dùng sau một số hoặc 後|后[hou4] hoặc 前[qian2] để chỉ điều đã được nhắc đến trước đó)",
+  "uses": 1,
+  "examples": "都",
+  "status": "draft"
+ },
+ {
+  "glyph": "肰",
+  "name": "thịt chó",
+  "hanviet": "nhiên",
+  "meaning": "thịt chó",
+  "uses": 1,
+  "examples": "然",
+  "status": "draft"
+ },
+ {
+  "glyph": "自",
+  "name": "tự",
+  "hanviet": "tự",
+  "meaning": "(dạng kết hợp) tự; bản thân / từ / tự nhiên; hiển nhiên",
+  "uses": 1,
+  "examples": "息",
+  "status": "draft"
+ },
+ {
+  "glyph": "舌",
+  "name": "lưỡi",
+  "hanviet": "thiệt",
+  "meaning": "lưỡi",
+  "uses": 1,
+  "examples": "话",
+  "status": "draft"
+ },
+ {
+  "glyph": "舍",
+  "name": "từ bỏ",
+  "hanviet": "xả",
+  "meaning": "từ bỏ; ruồng bỏ / bố thí",
+  "uses": 1,
+  "examples": "舒",
+  "status": "draft"
+ },
+ {
+  "glyph": "舛",
+  "name": "sai lầm",
+  "hanviet": "suyễn",
+  "meaning": "sai lầm / sai sót / mâu thuẫn",
+  "uses": 1,
+  "examples": "舞",
+  "status": "draft"
+ },
+ {
+  "glyph": "苗",
+  "name": "mầm lúa",
+  "hanviet": "miêu",
+  "meaning": "dân tộc H'Mông hoặc Miêu ở tây nam Trung Quốc / họ [Miao2] / mầm",
+  "uses": 1,
+  "examples": "猫",
+  "status": "draft"
+ },
+ {
+  "glyph": "董",
+  "name": "giám sát",
+  "hanviet": "đổng",
+  "meaning": "họ [Dong3] / giám sát / chỉ đạo",
+  "uses": 1,
+  "examples": "懂",
+  "status": "draft"
+ },
+ {
+  "glyph": "衣",
+  "name": "quần áo",
+  "hanviet": "y",
+  "meaning": "quần áo / Lượng từ: 件[jian4] / Bộ Khang Hy số 145",
+  "uses": 1,
+  "examples": "表",
+  "status": "draft"
+ },
+ {
+  "glyph": "衤",
+  "name": "tà áo",
+  "hanviet": "y",
+  "meaning": "dạng biến thể bên trái của bộ Khang Hy số 145, 衣[yi1]",
+  "uses": 1,
+  "examples": "裤",
+  "status": "draft"
+ },
+ {
+  "glyph": "豕",
+  "name": "con heo",
+  "hanviet": "thỉ",
+  "meaning": "heo / lợn",
+  "uses": 1,
+  "examples": "家",
+  "status": "draft"
+ },
+ {
+  "glyph": "贝",
+  "name": "vỏ sò",
+  "hanviet": "bối",
+  "meaning": "họ [Bei4] / ốc tiền / động vật có vỏ",
+  "uses": 1,
+  "examples": "贵",
+  "status": "draft"
+ },
+ {
+  "glyph": "那",
+  "name": "đó",
+  "hanviet": "na",
+  "meaning": "(chỉ định) đó; cái; những (phát âm thông tục [nei4]) / (đại từ) đó (chỉ người, sự vật hoặc tình huống) / vậy thì (trong trường hợp đó)",
+  "uses": 1,
+  "examples": "哪",
+  "status": "draft"
+ },
+ {
+  "glyph": "邦",
+  "name": "quốc gia",
+  "hanviet": "bang",
+  "meaning": "(hình thức kết hợp) quốc gia; dân tộc; bang",
+  "uses": 1,
+  "examples": "帮",
+  "status": "draft"
+ },
+ {
+  "glyph": "酉",
+  "name": "vò rượu",
+  "hanviet": "dậu",
+  "meaning": "địa chi thứ 10: 5-7 giờ chiều, tháng 8 âm lịch (8 tháng 9-7 tháng 10), năm Dậu / hướng la bàn Trung Quốc cổ: 270° (tây)",
+  "uses": 1,
+  "examples": "酒",
+  "status": "draft"
+ },
+ {
+  "glyph": "采",
+  "name": "hái",
+  "hanviet": "thái",
+  "meaning": "hái / ngắt / thu thập",
+  "uses": 1,
+  "examples": "菜",
+  "status": "draft"
+ },
+ {
+  "glyph": "阿",
+  "name": "tiếng a",
+  "hanviet": "a",
+  "meaning": "viết tắt của Afghanistan 阿富汗[A1 fu4 han4] / tiền tố dùng trước tên đơn âm, thuật ngữ quan hệ họ hàng, v.v. để biểu thị sự thân quen / dùng trong phiên âm",
+  "uses": 1,
+  "examples": "啊",
+  "status": "draft"
+ },
+ {
+  "glyph": "非",
+  "name": "không phải",
+  "hanviet": "phi",
+  "meaning": "viết tắt của 非洲[Fei1 zhou1], Châu Phi / không phải; không / sai; không đúng",
+  "uses": 1,
+  "examples": "啡",
+  "status": "draft"
+ },
+ {
+  "glyph": "音",
+  "name": "âm thanh",
+  "hanviet": "âm",
+  "meaning": "âm thanh / tiếng / nốt (trong âm nhạc)",
+  "uses": 1,
+  "examples": "意",
+  "status": "draft"
+ },
+ {
+  "glyph": "首",
+  "name": "đầu",
+  "hanviet": "thủ",
+  "meaning": "đầu / trưởng / lần đầu (dịp, sự việc, v.v.)",
+  "uses": 1,
+  "examples": "道",
+  "status": "draft"
+ },
+ {
+  "glyph": "鸟",
+  "name": "chim",
+  "hanviet": "điểu",
+  "meaning": "chim / Lượng từ: 隻|只[zhi1],群[qun2] / bộ \"chim\" trong chữ Hán (bộ Khang Hy số 196)",
+  "uses": 1,
+  "examples": "鸡",
+  "status": "draft"
+ }
+]

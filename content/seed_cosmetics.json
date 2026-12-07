@@ -1,0 +1,9 @@
+[{"id":"seal-son-do","kind":"seal","name":"Son đỏ","price_vnd":0,"earned_by":null},
+{"id":"seal-ngoc-bich","kind":"seal","name":"Ngọc bích","price_vnd":25000,"earned_by":null},
+{"id":"seal-dong-co","kind":"seal","name":"Đồng cổ","price_vnd":49000,"earned_by":null},
+{"id":"seal-trang-nguyen","kind":"seal","name":"Trạng nguyên","price_vnd":null,"earned_by":"hsk8"},
+{"id":"seal-trang","kind":"seal","name":"Dấu Trăng","price_vnd":null,"earned_by":"streak30"},
+{"id":"frame-bach-nhat","kind":"frame","name":"Khung Bách nhật","price_vnd":null,"earned_by":"streak100"},
+{"id":"seal-nien","kind":"seal","name":"Dấu Niên","price_vnd":null,"earned_by":"streak365"},
+{"id":"theme-muc-dem","kind":"theme","name":"Mực đêm","price_vnd":0,"earned_by":null},
+{"id":"theme-giay-do","kind":"theme","name":"Giấy dó","price_vnd":0,"earned_by":null}]

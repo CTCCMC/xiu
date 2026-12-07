@@ -1,0 +1,11 @@
+node_modules
+.next
+.expo
+dist
+*.log
+.env
+.env.local
+.vercel
+ios/
+android/
+.DS_Store

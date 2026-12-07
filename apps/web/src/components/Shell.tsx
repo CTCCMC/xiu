@@ -1,0 +1,67 @@
+'use client';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { useAuth } from '@/lib/auth';
+
+const NAV = [
+  { href: '/', label: 'Học', g: '学' },
+  { href: '/on-tap', label: 'Ôn tập', g: '温' },
+  { href: '/lop', label: 'Lớp học', g: '班' },
+  { href: '/luot', label: 'Lướt', g: '滑' },
+  { href: '/bang-vang', label: 'Bảng vàng', g: '榜' },
+  { href: '/thu-phong', label: 'Thư phòng', g: '书' },
+  { href: '/xuong', label: 'Xưởng sáng tạo', g: '创' },
+  { href: '/toi', label: 'Tôi', g: '我' },
+];
+
+export function Shell({ children, requireAuth = true }: { children: React.ReactNode; requireAuth?: boolean }) {
+  const path = usePathname();
+  const router = useRouter();
+  const { session, loading, streak } = useAuth();
+
+  useEffect(() => {
+    if (requireAuth && !loading && !session) router.replace(`/dang-nhap?next=${encodeURIComponent(path)}`);
+  }, [requireAuth, loading, session, router, path]);
+
+  return (
+    <div className="shell">
+      <nav className="nav" aria-label="Điều hướng chính">
+        <Link href="/" className="logo">
+          <span className="seal" style={{ width: 36, height: 36, fontSize: 20 }} aria-hidden>秀</span>
+          <span style={{ fontSize: 20, fontWeight: 700 }}>Xiu</span>
+        </Link>
+        {NAV.map((n) => {
+          const on = n.href === '/' ? path === '/' : path.startsWith(n.href);
+          return (
+            <Link key={n.href} href={n.href} className={'item' + (on ? ' on' : '')} aria-current={on ? 'page' : undefined}>
+              <span className="g" aria-hidden>{n.g}</span>{n.label}
+            </Link>
+          );
+        })}
+        {session && (
+          <Link href="/chuoi" className="item" style={{ marginTop: 8 }}>
+            <Flame size={20} /> {streak} ngày
+          </Link>
+        )}
+        <div className="note" style={{ marginTop: 'auto', padding: 14, borderRadius: 14, background: 'var(--ink)', color: 'var(--paper)', fontSize: 13, lineHeight: 1.5 }}>
+          Cùng tài khoản trên app và web. Tiến độ, chuỗi ngày và lớp đã mua đồng bộ ngay.
+        </div>
+      </nav>
+      <main className="main">{requireAuth && !session ? <p className="muted">Đang tải...</p> : children}</main>
+    </div>
+  );
+}
+
+export function Flame({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
+      <path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.5 2 3 .5-3-.5-6 .5-9z" fill="#E0533B" />
+      <path d="M12 13c.6 1.4 2 2 2 3.6a2 2 0 0 1-4 0c0-1 .6-1.6 1-2 .3.6.6.9 1 1 .1-1.2-.2-1.8 0-2.6z" fill="#E7B651" />
+    </svg>
+  );
+}
+
+export function Seal({ ch, size = 40, bg = 'var(--seal)', fg = '#fff6ee' }: { ch: string; size?: number; bg?: string; fg?: string }) {
+  return <span className="seal" style={{ width: size, height: size, fontSize: size * 0.45, background: bg, color: fg }} aria-hidden>{ch}</span>;
+}

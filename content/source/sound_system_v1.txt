@@ -1,0 +1,74 @@
+Khảo sound system, draft v1 | Every pinyin syllable becomes a scene: a person (the initial) at a spot (the tone) in a place (the final). This draft is for Michael's review; mark each row in its Duyệt column. | How the system works | The cast leans on sounds Vietnamese already has, and puts a warning on the ones it lacks. Three rules: | People are Vietnamese nicknames (tên ở nhà) that start with the pinyin letter where possible: Bín, Pin, Mít, Xoài. Learners read pinyin by letter, so the letter cues the person. | Each person's tip maps the sound to Vietnamese. Several pinyin initials match Vietnamese exactly once you see them right: pinyin t = Việt th, d = Việt t, h = Việt kh, f = Việt ph, and zh, sh, r sit close to Southern tr, s, r. | Hard contrasts are built into the cast. Aspiration pairs are twins, one always out of breath. Curled, flat and smiling tongue sounds live in different houses. Front nasals are small closed rooms, back nasals are big echoing halls. | Tone words: five plain directions | Tone | Spot | Contour | Tip | Duyệt | 
+1 | Trên | High and flat | Cao hơn thanh ngang; giữ thẳng, không rơi xuống | Chưa duyệt | 
+2 | Lên | Rising | Gần giống dấu sắc | Chưa duyệt | 
+3 | Dưới | Low, dips | Đọc thấp, không lên giọng như dấu hỏi. Trước một thanh 3 khác thì đổi thành lên (你好 = ní hǎo) | Chưa duyệt | 
+4 | Xuống | Full fall from the top | Bắt đầu rất cao rồi rơi hẳn; không phải dấu nặng | Chưa duyệt | 
+Neutral | Ngoài | Short and light | Nhẹ, nhanh, không có thanh riêng | Chưa duyệt | 
+Initials: 21 people and the invisible one | Six houses, one per mouth position. Twins share a house; the second twin is always out of breath (aspirated). | House | Initial | Person | Picture | Tip | Duyệt | 
+Môi | b | Bin | Cậu bé điềm tĩnh, nói khẽ | Không rung như b tiếng Việt; như p trong "pin", không thổi hơi | Chưa duyệt | 
+Môi | p | Pin | Em sinh đôi của Bin, lúc nào cũng thở phì phò | Như b nhưng bật hơi mạnh; thử thổi bay tờ giấy trước miệng | Chưa duyệt | 
+Môi | m | Mít | Cô bé mũm mĩm | Như m tiếng Việt | Chưa duyệt | 
+Môi | f | Chú Phở | Ông chủ quán phở đầu ngõ | Như ph tiếng Việt | Chưa duyệt | 
+Đầu lưỡi | d | Đô | Anh đô vật, khoẻ mà điềm tĩnh | Như t tiếng Việt (tôi), không bật hơi; không phải đ | Chưa duyệt | 
+Đầu lưỡi | t | Thơm | Chị gái của Đô, lúc nào cũng thở dốc | Như th tiếng Việt (thơm) | Chưa duyệt | 
+Đầu lưỡi | n | Na | Cô bé bán na | Như n; đừng lẫn với l | Chưa duyệt | 
+Đầu lưỡi | l | Lu | Cậu bé lười, lúc nào cũng ngủ | Như l | Chưa duyệt | 
+Cuống họng | g | Gấu | Anh to con, hiền lành | Như c tiếng Việt (cá), không bật hơi; không phải g | Chưa duyệt | 
+Cuống họng | k | Ken | Em sinh đôi của Gấu, thở phì phò | Như c tiếng Việt nhưng bật hơi | Chưa duyệt | 
+Cuống họng | h | Khoai | Ông lão cười khà khà | Đọc như kh tiếng Việt (khoai), không phải h | Chưa duyệt | 
+Cười | j | Chíp | Cô bé lúc nào cũng cười tươi | Gần ch tiếng Việt, môi dẹt như đang cười, đầu lưỡi sau răng dưới | Chưa duyệt | 
+Cười | q | Quýt | Em sinh đôi của Chíp, thở phì phò | Như j nhưng bật hơi; không đọc như qu tiếng Việt | Chưa duyệt | 
+Cười | x | Xoài | Chị bán xoài, cười suốt ngày | Như x tiếng Việt nhưng môi cười dẹt | Chưa duyệt | 
+Uốn lưỡi | zh | Trâu | Anh nông dân chăn trâu | Như tr giọng miền Nam: lưỡi cong, không bật hơi | Chưa duyệt | 
+Uốn lưỡi | ch | Chồn | Em sinh đôi của Trâu, thở phì phò | Như zh nhưng bật hơi; không đọc như ch tiếng Việt | Chưa duyệt | 
+Uốn lưỡi | sh | Sóc | Cậu bé nhanh nhẹn | Như s giọng miền Nam (uốn lưỡi); khác x | Chưa duyệt | 
+Uốn lưỡi | r | Rùa | Bà cụ chậm rãi | Như sh nhưng rung giọng; gần r miền Nam | Chưa duyệt | 
+Lưỡi phẳng | z | Zô | Chú hay nâng ly hô "zô" | Như "ts" trong "cats", lưỡi phẳng sau răng; không đọc như ch | Chưa duyệt | 
+Lưỡi phẳng | c | Cò | Em sinh đôi của Zô, thở phì phò | Như z nhưng bật hơi; tuyệt đối không đọc như c tiếng Việt | Chưa duyệt | 
+Lưỡi phẳng | s | Sen | Cô gái hái sen | Như s giọng miền Bắc (lưỡi phẳng); khác sh | Chưa duyệt | 
+Không | none | Người tàng hình | Xuất hiện từ hư không | Âm tiết bắt đầu bằng nguyên âm (ài, yī, wǔ); y và w chỉ là cách viết | Chưa duyệt | 
+Flagged for your judgement: Cò (c) and Chíp (j) are named by the letter, but the Vietnamese way of saying those names is close to the wrong sound. Keep them for the letter cue, or swap for names that don't pull toward the error. | Finals: 38 places in four regions | The region tells you the medial: no medial in the village, i- out in the fields, u- on the river, ü- up the mountain. Front nasals (-n) are small closed rooms; back nasals (-ng) are big halls that echo. Most tips map to a Vietnamese rhyme learners already say. | Region | Final | Place | Tip | Duyệt | 
+Trong làng | a | Nhà ga | Mở to miệng như a | Chưa duyệt | 
+Trong làng | o | Lò gốm | Sau b p m f đọc gần "uô" nhẹ | Chưa duyệt | 
+Trong làng | e | Chợ | Gần ơ, không phải e | Chưa duyệt | 
+Trong làng | -i sau z c s | Phòng nha sĩ | Lưỡi phẳng sau răng, kéo dài âm z c s; không đọc là i | Chưa duyệt | 
+Trong làng | -i sau zh ch sh r | Phố | Giữ lưỡi cong, kéo dài âm; không đọc là i | Chưa duyệt | 
+Trong làng | er | Nhà múa rối | Đọc ơ rồi cong lưỡi lên | Chưa duyệt | 
+Trong làng | ai | Nhà ngoại | Như ai | Chưa duyệt | 
+Trong làng | ei | Gốc cây đa | Như ây | Chưa duyệt | 
+Trong làng | ao | Cái ao | Như ao | Chưa duyệt | 
+Trong làng | ou | Cây cầu | Như âu | Chưa duyệt | 
+Trong làng | an | Quán nước (phòng nhỏ) | Kết thúc bằng n, lưỡi chạm lợi | Chưa duyệt | 
+Trong làng | en | Miếu nhỏ (phòng nhỏ) | Như ân | Chưa duyệt | 
+Trong làng | ang | Hang động (vang) | Như ang, ngân dài | Chưa duyệt | 
+Trong làng | eng | Đình làng (vang) | Như âng | Chưa duyệt | 
+Trong làng | ong | Nhà rông (vang) | Gần "ung", không phải "ong" tiếng Việt | Chưa duyệt | 
+Ngoài đồng | i | Bờ đê | Như i | Chưa duyệt | 
+Ngoài đồng | ia | Ngã ba đồng | i và a đọc liền | Chưa duyệt | 
+Ngoài đồng | ie | Bãi biển | Như iê | Chưa duyệt | 
+Ngoài đồng | iao | Bãi thả diều | Như iêu (diều) | Chưa duyệt | 
+Ngoài đồng | iu | Vườn bưởi | Viết iu, đọc i-ô-u liền | Chưa duyệt | 
+Ngoài đồng | ian | Chòi canh (phòng nhỏ) | Như iên (tiên), không đọc "i-an" | Chưa duyệt | 
+Ngoài đồng | in | Lều nhỏ (phòng nhỏ) | Kết thúc bằng n | Chưa duyệt | 
+Ngoài đồng | iang | Cánh đồng lúa (vang) | i và ang đọc liền | Chưa duyệt | 
+Ngoài đồng | ing | Đồng cỏ (vang) | Gần inh, ngân ng; vần hay sai nhất, đừng nuốt âm cuối | Chưa duyệt | 
+Ngoài đồng | iong | Đồi thông (vang) | i và ung đọc liền | Chưa duyệt | 
+Trên sông | u | Bến sông | Như u | Chưa duyệt | 
+Trên sông | ua | Bến đò | Như oa | Chưa duyệt | 
+Trên sông | uo | Con thuyền | Như uô | Chưa duyệt | 
+Trên sông | uai | Cầu khỉ | Như oai | Chưa duyệt | 
+Trên sông | ui | Thác nước | Viết ui, đọc như uây | Chưa duyệt | 
+Trên sông | uan | Khoang thuyền (phòng nhỏ) | Như oan | Chưa duyệt | 
+Trên sông | un | Chòi vó (phòng nhỏ) | Viết un, đọc như uân | Chưa duyệt | 
+Trên sông | uang | Bến cảng (vang) | Như oang | Chưa duyệt | 
+Trên sông | ueng | Đập nước (vang) | Như uâng; chỉ có trong wēng | Chưa duyệt | 
+Trên núi | ü | Đỉnh núi | Tròn môi rồi nói i; không đọc "uy". Sau j q x y viết là u | Chưa duyệt | 
+Trên núi | üe | Đỉnh tuyết | Như uyê (tuyết) | Chưa duyệt | 
+Trên núi | üan | Am nhỏ trên núi (phòng nhỏ) | Gần uyên; sau j q x y viết là uan | Chưa duyệt | 
+Trên núi | ün | Hốc đá (phòng nhỏ) | Tròn môi nói in; sau j q x y viết là un | Chưa duyệt | 
+Sample stories | Every story is one lục bát couplet, the rhythm Vietnamese know from ca dao. Line 1 (6 words) sets the sound scene: the person, the tone spot, the place. Line 2 (8 words) is an everyday picture built from the components, and it lands on the meaning. Word 6 of line 1 rhymes with word 6 of line 2. | Character | Scene | Couplet | Duyệt | 
+好 hǎo, tốt, hay | Khoai · dưới · ao. 女 vợ, 子 con | Có ông Khoai dưới bờ ao, / Vợ hiền con thảo, thế nào chẳng hay. | Chưa duyệt | 
+你 nǐ, bạn | Na · dưới · bờ đê. 亻 người, 尔 cái nón | Bé Na ngồi dưới bờ đê, / Có người đội nón: bạn về thăm Na. | Chưa duyệt | 
+是 shì, là, đúng | Sóc · xuống · phố. 日 mặt trời, 𤴓 lối đi | Sáng nay Sóc xuống phố chơi, / Mặt trời soi lối, đúng lời mẹ khuyên. | Chưa duyệt | 
+考 kǎo, thi | Ken · dưới · ao. 耂 ông lão, 丂 cây gậy | Ken ngồi câu dưới bờ ao, / Thấy ông chống gậy, khoa nào cũng thi. | Chưa duyệt | 
+Style rules for every story | Line 2 comes from daily Vietnamese life: family, food, school, work, Tết, the street. No slapstick. | The meaning word, or a close Vietnamese word for it, is the punchline at the end of line 2. | Tone check: words 2, 4, 6 of line 1 go bằng, trắc, bằng; words 2, 4, 6, 8 of line 2 go bằng, trắc, bằng, bằng. | 好 and 考 both happen "dưới bờ ao" because hǎo and kǎo share a tone and final; only the person changes. Tone words are plain directions (trên, lên, dưới, xuống, ngoài), so they sit in a line the way people actually talk. | 尔 is renamed "cái nón" in the component list to fit the rhyme. | 

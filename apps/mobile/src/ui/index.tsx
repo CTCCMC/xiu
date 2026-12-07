@@ -1,0 +1,163 @@
+import * as Haptics from 'expo-haptics';
+import { useEffect, useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View, type TextStyle, type ViewStyle } from 'react-native';
+import Animated, { Easing, useAnimatedProps, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import Svg, { ClipPath, Defs, G, Path, Polyline } from 'react-native-svg';
+import { WEB_ORIGIN } from '@/lib/supabase';
+import { C } from '@/lib/theme';
+
+export const tap = (kind: 'light' | 'success' | 'warn' = 'light') => {
+  if (Platform.OS === 'web') return;
+  if (kind === 'success') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+  else if (kind === 'warn') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+  else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+};
+
+export function T({ children, style, han, numberOfLines }: { children: React.ReactNode; style?: TextStyle | TextStyle[]; han?: boolean; numberOfLines?: number }) {
+  return <Text numberOfLines={numberOfLines} style={[{ color: C.ink, fontSize: 15 }, han && { fontFamily: 'serif' }, style as TextStyle]}>{children}</Text>;
+}
+
+/** Button with a spring press-scale and a light haptic. */
+export function Btn({ title, onPress, kind = 'primary', disabled, style }: { title: string; onPress?: () => void; kind?: 'primary' | 'dark' | 'soft'; disabled?: boolean; style?: ViewStyle }) {
+  const s = useSharedValue(1);
+  const a = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  const bg = kind === 'primary' ? C.seal : kind === 'dark' ? C.ink : C.paper2;
+  const fg = kind === 'soft' ? C.ink : '#FFF6EE';
+  return (
+    <Pressable disabled={disabled} accessibilityRole="button" onPressIn={() => (s.value = withSpring(0.96, { damping: 15, stiffness: 400 }))}
+      onPressOut={() => (s.value = withSpring(1, { damping: 12, stiffness: 300 }))} onPress={() => { tap(); onPress?.(); }}>
+      <Animated.View style={[styles.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1 }, a, style]}>
+        <Text style={{ color: fg, fontWeight: '700', fontSize: 15 }}>{title}</Text>
+      </Animated.View>
+    </Pressable>
+  );
+}
+
+export function Seal({ ch, size = 40, bg = C.seal, fg = '#FFF6EE' }: { ch: string; size?: number; bg?: string; fg?: string }) {
+  return (
+    <View style={{ width: size, height: size, borderRadius: size * 0.2, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: fg, fontSize: size * 0.48, fontWeight: '700', fontFamily: 'serif' }}>{ch}</Text>
+    </View>
+  );
+}
+
+export function Flame({ size = 18 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.5 2 3 .5-3-.5-6 .5-9z" fill={C.flame} />
+      <Path d="M12 13c.6 1.4 2 2 2 3.6a2 2 0 0 1-4 0c0-1 .6-1.6 1-2 .3.6.6.9 1 1 .1-1.2-.2-1.8 0-2.6z" fill={C.gold} />
+    </Svg>
+  );
+}
+
+/** Seal stamp that drops in with an overshoot: used for correct answers and milestones. */
+export function Stamp({ ch = '對', size = 84, trigger }: { ch?: string; size?: number; trigger: number }) {
+  const s = useSharedValue(0);
+  useEffect(() => {
+    if (!trigger) return;
+    s.value = 0;
+    s.value = withSpring(1, { damping: 9, stiffness: 180, mass: 0.7 });
+    tap('success');
+  }, [trigger, s]);
+  const a = useAnimatedStyle(() => ({
+    opacity: Math.min(1, s.value * 1.6),
+    transform: [{ scale: 2.4 - 1.4 * s.value }, { rotate: `${-18 + 10 * s.value}deg` }],
+  }));
+  if (!trigger) return null;
+  return <Animated.View pointerEvents="none" style={[{ position: 'absolute', right: 26, top: 110 }, a]}><Seal ch={ch} size={size} /></Animated.View>;
+}
+
+/** Ink blot that bursts where the user double-taps to like. */
+export function InkBlot({ x, y, trigger }: { x: number; y: number; trigger: number }) {
+  const p = useSharedValue(0);
+  useEffect(() => {
+    if (!trigger) return;
+    p.value = 0;
+    p.value = withTiming(1, { duration: 700, easing: Easing.bezier(0.2, 0.9, 0.3, 1) });
+  }, [trigger, p]);
+  const a = useAnimatedStyle(() => ({
+    opacity: p.value < 0.45 ? 0.9 : 0.9 * (1 - (p.value - 0.45) / 0.55),
+    transform: [{ scale: p.value < 0.45 ? 0.2 + 2 * p.value : 1.1 + 0.3 * (p.value - 0.45) }],
+  }));
+  if (!trigger) return null;
+  return <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: x - 70, top: y - 70, width: 140, height: 140, borderRadius: 70, backgroundColor: C.seal }, a]} />;
+}
+
+/** Shake for wrong answers: 4 px, no red flash. */
+export function useShake() {
+  const x = useSharedValue(0);
+  const style = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  const shake = () => {
+    tap('warn');
+    x.value = withSequence(withTiming(-4, { duration: 60 }), withTiming(4, { duration: 60 }), withTiming(-3, { duration: 60 }), withTiming(2, { duration: 60 }), withTiming(0, { duration: 60 }));
+  };
+  return { style, shake };
+}
+
+// ---------- stroke order ----------
+const AnimatedPolyline = Animated.createAnimatedComponent(Polyline);
+const strokeCache = new Map<string, { strokes: string[]; medians: number[][][] } | null>();
+
+function polyLength(pts: number[][]) {
+  let n = 0;
+  for (let i = 1; i < pts.length; i++) n += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  return Math.max(n, 1) + 140; // add the stroke width so the round caps finish too
+}
+
+function Stroke({ d, median, index, clipId, speed, replay }: { d: string; median: number[][]; index: number; clipId: string; speed: number; replay: number }) {
+  const len = polyLength(median);
+  const off = useSharedValue(len);
+  useEffect(() => {
+    off.value = len;
+    off.value = withDelay(index * speed, withTiming(0, { duration: speed, easing: Easing.bezier(0.5, 0, 0.3, 1) }));
+  }, [replay, index, speed, off, len]);
+  const props = useAnimatedProps(() => ({ strokeDashoffset: off.value }));
+  return (
+    <G>
+      <Path d={d} fill="#E6DDCC" />
+      <AnimatedPolyline animatedProps={props} points={median.map((p) => p.join(',')).join(' ')} clipPath={`url(#${clipId})`}
+        fill="none" stroke={C.ink} strokeWidth={128} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${len} ${len}`} />
+    </G>
+  );
+}
+
+/** Draws a character stroke by stroke (makemeahanzi data served by the web app). */
+export function StrokeChar({ hanzi, size = 240, speed = 420, replay = 0 }: { hanzi: string; size?: number; speed?: number; replay?: number }) {
+  const [data, setData] = useState(strokeCache.get(hanzi));
+  useEffect(() => {
+    if (strokeCache.has(hanzi)) { setData(strokeCache.get(hanzi)); return; }
+    let alive = true;
+    fetch(`${WEB_ORIGIN}/strokes/${hanzi.codePointAt(0)!.toString(16)}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { strokeCache.set(hanzi, d); if (alive) setData(d); })
+      .catch(() => { strokeCache.set(hanzi, null); if (alive) setData(null); });
+    return () => { alive = false; };
+  }, [hanzi]);
+  if (!data) return <Text style={{ fontSize: size * 0.8, fontFamily: 'serif', color: C.ink }}>{hanzi}</Text>;
+  const base = hanzi.codePointAt(0)!.toString(16);
+  return (
+    <Svg width={size} height={size} viewBox="0 0 1024 1024">
+      <Defs>{data.strokes.map((s, i) => <ClipPath id={`k${base}${i}`} key={i}><Path d={s} /></ClipPath>)}</Defs>
+      <G transform="scale(1,-1) translate(0,-900)">
+        {data.strokes.map((s, i) => <Stroke key={i} d={s} median={data.medians[i]} index={i} clipId={`k${base}${i}`} speed={speed} replay={replay} />)}
+      </G>
+    </Svg>
+  );
+}
+
+export function Chip({ text, tone = 'plain' }: { text: string; tone?: 'plain' | 'teal' | 'warn' | 'seal' }) {
+  const bg = { plain: C.paper2, teal: C.tealSoft, warn: C.warnSoft, seal: '#F6DDD5' }[tone];
+  const fg = { plain: C.ink, teal: C.teal, warn: C.warn, seal: '#8F2716' }[tone];
+  return <View style={{ backgroundColor: bg, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999, alignSelf: 'flex-start' }}><Text style={{ color: fg, fontSize: 12, fontWeight: '700' }}>{text}</Text></View>;
+}
+
+export const styles = StyleSheet.create({
+  btn: { height: 48, paddingHorizontal: 18, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  screen: { flex: 1, backgroundColor: C.paper },
+  box: { backgroundColor: C.card, borderRadius: 18, borderWidth: 1, borderColor: C.line, padding: 16 },
+  input: { height: 48, borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.card, paddingHorizontal: 14, fontSize: 16, color: C.ink },
+  h1: { fontSize: 24, fontWeight: '700', color: C.ink },
+  h2: { fontSize: 17, fontWeight: '700', color: C.ink },
+  muted: { color: C.ink3, fontSize: 13 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+});

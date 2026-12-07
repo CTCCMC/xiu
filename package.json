@@ -1,0 +1,18 @@
+{
+  "name": "xiu",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "web": "npm --workspace apps/web run dev",
+    "mobile": "npm --workspace apps/mobile run start",
+    "test": "npm --workspace packages/core run test",
+    "content": "python3 content/build.py"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

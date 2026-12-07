@@ -1,0 +1,421 @@
+{
+ "tones": [
+  {
+   "tone": 1,
+   "spot": "Trên",
+   "contour": "High and flat",
+   "tip": "Cao hơn thanh ngang; giữ thẳng, không rơi xuống"
+  },
+  {
+   "tone": 2,
+   "spot": "Lên",
+   "contour": "Rising",
+   "tip": "Gần giống dấu sắc"
+  },
+  {
+   "tone": 3,
+   "spot": "Dưới",
+   "contour": "Low, dips",
+   "tip": "Đọc thấp, không lên giọng như dấu hỏi. Trước một thanh 3 khác thì đổi thành lên (你好 = ní hǎo)"
+  },
+  {
+   "tone": 4,
+   "spot": "Xuống",
+   "contour": "Full fall from the top",
+   "tip": "Bắt đầu rất cao rồi rơi hẳn; không phải dấu nặng"
+  },
+  {
+   "tone": 5,
+   "spot": "Ngoài",
+   "contour": "Short and light",
+   "tip": "Nhẹ, nhanh, không có thanh riêng"
+  }
+ ],
+ "initials": [
+  {
+   "house": "Môi",
+   "initial": "b",
+   "person": "Bin",
+   "picture": "Cậu bé điềm tĩnh, nói khẽ",
+   "tip": "Không rung như b tiếng Việt; như p trong \"pin\", không thổi hơi"
+  },
+  {
+   "house": "Môi",
+   "initial": "p",
+   "person": "Pin",
+   "picture": "Em sinh đôi của Bin, lúc nào cũng thở phì phò",
+   "tip": "Như b nhưng bật hơi mạnh; thử thổi bay tờ giấy trước miệng"
+  },
+  {
+   "house": "Môi",
+   "initial": "m",
+   "person": "Mít",
+   "picture": "Cô bé mũm mĩm",
+   "tip": "Như m tiếng Việt"
+  },
+  {
+   "house": "Môi",
+   "initial": "f",
+   "person": "Chú Phở",
+   "picture": "Ông chủ quán phở đầu ngõ",
+   "tip": "Như ph tiếng Việt"
+  },
+  {
+   "house": "Đầu lưỡi",
+   "initial": "d",
+   "person": "Đô",
+   "picture": "Anh đô vật, khoẻ mà điềm tĩnh",
+   "tip": "Như t tiếng Việt (tôi), không bật hơi; không phải đ"
+  },
+  {
+   "house": "Đầu lưỡi",
+   "initial": "t",
+   "person": "Thơm",
+   "picture": "Chị gái của Đô, lúc nào cũng thở dốc",
+   "tip": "Như th tiếng Việt (thơm)"
+  },
+  {
+   "house": "Đầu lưỡi",
+   "initial": "n",
+   "person": "Na",
+   "picture": "Cô bé bán na",
+   "tip": "Như n; đừng lẫn với l"
+  },
+  {
+   "house": "Đầu lưỡi",
+   "initial": "l",
+   "person": "Lu",
+   "picture": "Cậu bé lười, lúc nào cũng ngủ",
+   "tip": "Như l"
+  },
+  {
+   "house": "Cuống họng",
+   "initial": "g",
+   "person": "Gấu",
+   "picture": "Anh to con, hiền lành",
+   "tip": "Như c tiếng Việt (cá), không bật hơi; không phải g"
+  },
+  {
+   "house": "Cuống họng",
+   "initial": "k",
+   "person": "Ken",
+   "picture": "Em sinh đôi của Gấu, thở phì phò",
+   "tip": "Như c tiếng Việt nhưng bật hơi"
+  },
+  {
+   "house": "Cuống họng",
+   "initial": "h",
+   "person": "Khoai",
+   "picture": "Ông lão cười khà khà",
+   "tip": "Đọc như kh tiếng Việt (khoai), không phải h"
+  },
+  {
+   "house": "Cười",
+   "initial": "j",
+   "person": "Chíp",
+   "picture": "Cô bé lúc nào cũng cười tươi",
+   "tip": "Gần ch tiếng Việt, môi dẹt như đang cười, đầu lưỡi sau răng dưới"
+  },
+  {
+   "house": "Cười",
+   "initial": "q",
+   "person": "Quýt",
+   "picture": "Em sinh đôi của Chíp, thở phì phò",
+   "tip": "Như j nhưng bật hơi; không đọc như qu tiếng Việt"
+  },
+  {
+   "house": "Cười",
+   "initial": "x",
+   "person": "Xoài",
+   "picture": "Chị bán xoài, cười suốt ngày",
+   "tip": "Như x tiếng Việt nhưng môi cười dẹt"
+  },
+  {
+   "house": "Uốn lưỡi",
+   "initial": "zh",
+   "person": "Trâu",
+   "picture": "Anh nông dân chăn trâu",
+   "tip": "Như tr giọng miền Nam: lưỡi cong, không bật hơi"
+  },
+  {
+   "house": "Uốn lưỡi",
+   "initial": "ch",
+   "person": "Chồn",
+   "picture": "Em sinh đôi của Trâu, thở phì phò",
+   "tip": "Như zh nhưng bật hơi; không đọc như ch tiếng Việt"
+  },
+  {
+   "house": "Uốn lưỡi",
+   "initial": "sh",
+   "person": "Sóc",
+   "picture": "Cậu bé nhanh nhẹn",
+   "tip": "Như s giọng miền Nam (uốn lưỡi); khác x"
+  },
+  {
+   "house": "Uốn lưỡi",
+   "initial": "r",
+   "person": "Rùa",
+   "picture": "Bà cụ chậm rãi",
+   "tip": "Như sh nhưng rung giọng; gần r miền Nam"
+  },
+  {
+   "house": "Lưỡi phẳng",
+   "initial": "z",
+   "person": "Zô",
+   "picture": "Chú hay nâng ly hô \"zô\"",
+   "tip": "Như \"ts\" trong \"cats\", lưỡi phẳng sau răng; không đọc như ch"
+  },
+  {
+   "house": "Lưỡi phẳng",
+   "initial": "c",
+   "person": "Cò",
+   "picture": "Em sinh đôi của Zô, thở phì phò",
+   "tip": "Như z nhưng bật hơi; tuyệt đối không đọc như c tiếng Việt"
+  },
+  {
+   "house": "Lưỡi phẳng",
+   "initial": "s",
+   "person": "Sen",
+   "picture": "Cô gái hái sen",
+   "tip": "Như s giọng miền Bắc (lưỡi phẳng); khác sh"
+  },
+  {
+   "house": "Không",
+   "initial": "",
+   "person": "Người tàng hình",
+   "picture": "Xuất hiện từ hư không",
+   "tip": "Âm tiết bắt đầu bằng nguyên âm (ài, yī, wǔ); y và w chỉ là cách viết"
+  }
+ ],
+ "finals": [
+  {
+   "region": "Trong làng",
+   "final": "a",
+   "place": "Nhà ga",
+   "tip": "Mở to miệng như a"
+  },
+  {
+   "region": "Trong làng",
+   "final": "o",
+   "place": "Lò gốm",
+   "tip": "Sau b p m f đọc gần \"uô\" nhẹ"
+  },
+  {
+   "region": "Trong làng",
+   "final": "e",
+   "place": "Chợ",
+   "tip": "Gần ơ, không phải e"
+  },
+  {
+   "region": "Trong làng",
+   "final": "-i sau z c s",
+   "place": "Phòng nha sĩ",
+   "tip": "Lưỡi phẳng sau răng, kéo dài âm z c s; không đọc là i"
+  },
+  {
+   "region": "Trong làng",
+   "final": "-i sau zh ch sh r",
+   "place": "Phố",
+   "tip": "Giữ lưỡi cong, kéo dài âm; không đọc là i"
+  },
+  {
+   "region": "Trong làng",
+   "final": "er",
+   "place": "Nhà múa rối",
+   "tip": "Đọc ơ rồi cong lưỡi lên"
+  },
+  {
+   "region": "Trong làng",
+   "final": "ai",
+   "place": "Nhà ngoại",
+   "tip": "Như ai"
+  },
+  {
+   "region": "Trong làng",
+   "final": "ei",
+   "place": "Gốc cây đa",
+   "tip": "Như ây"
+  },
+  {
+   "region": "Trong làng",
+   "final": "ao",
+   "place": "Cái ao",
+   "tip": "Như ao"
+  },
+  {
+   "region": "Trong làng",
+   "final": "ou",
+   "place": "Cây cầu",
+   "tip": "Như âu"
+  },
+  {
+   "region": "Trong làng",
+   "final": "an",
+   "place": "Quán nước (phòng nhỏ)",
+   "tip": "Kết thúc bằng n, lưỡi chạm lợi"
+  },
+  {
+   "region": "Trong làng",
+   "final": "en",
+   "place": "Miếu nhỏ (phòng nhỏ)",
+   "tip": "Như ân"
+  },
+  {
+   "region": "Trong làng",
+   "final": "ang",
+   "place": "Hang động (vang)",
+   "tip": "Như ang, ngân dài"
+  },
+  {
+   "region": "Trong làng",
+   "final": "eng",
+   "place": "Đình làng (vang)",
+   "tip": "Như âng"
+  },
+  {
+   "region": "Trong làng",
+   "final": "ong",
+   "place": "Nhà rông (vang)",
+   "tip": "Gần \"ung\", không phải \"ong\" tiếng Việt"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "i",
+   "place": "Bờ đê",
+   "tip": "Như i"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "ia",
+   "place": "Ngã ba đồng",
+   "tip": "i và a đọc liền"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "ie",
+   "place": "Bãi biển",
+   "tip": "Như iê"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "iao",
+   "place": "Bãi thả diều",
+   "tip": "Như iêu (diều)"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "iu",
+   "place": "Vườn bưởi",
+   "tip": "Viết iu, đọc i-ô-u liền"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "ian",
+   "place": "Chòi canh (phòng nhỏ)",
+   "tip": "Như iên (tiên), không đọc \"i-an\""
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "in",
+   "place": "Lều nhỏ (phòng nhỏ)",
+   "tip": "Kết thúc bằng n"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "iang",
+   "place": "Cánh đồng lúa (vang)",
+   "tip": "i và ang đọc liền"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "ing",
+   "place": "Đồng cỏ (vang)",
+   "tip": "Gần inh, ngân ng; vần hay sai nhất, đừng nuốt âm cuối"
+  },
+  {
+   "region": "Ngoài đồng",
+   "final": "iong",
+   "place": "Đồi thông (vang)",
+   "tip": "i và ung đọc liền"
+  },
+  {
+   "region": "Trên sông",
+   "final": "u",
+   "place": "Bến sông",
+   "tip": "Như u"
+  },
+  {
+   "region": "Trên sông",
+   "final": "ua",
+   "place": "Bến đò",
+   "tip": "Như oa"
+  },
+  {
+   "region": "Trên sông",
+   "final": "uo",
+   "place": "Con thuyền",
+   "tip": "Như uô"
+  },
+  {
+   "region": "Trên sông",
+   "final": "uai",
+   "place": "Cầu khỉ",
+   "tip": "Như oai"
+  },
+  {
+   "region": "Trên sông",
+   "final": "ui",
+   "place": "Thác nước",
+   "tip": "Viết ui, đọc như uây"
+  },
+  {
+   "region": "Trên sông",
+   "final": "uan",
+   "place": "Khoang thuyền (phòng nhỏ)",
+   "tip": "Như oan"
+  },
+  {
+   "region": "Trên sông",
+   "final": "un",
+   "place": "Chòi vó (phòng nhỏ)",
+   "tip": "Viết un, đọc như uân"
+  },
+  {
+   "region": "Trên sông",
+   "final": "uang",
+   "place": "Bến cảng (vang)",
+   "tip": "Như oang"
+  },
+  {
+   "region": "Trên sông",
+   "final": "ueng",
+   "place": "Đập nước (vang)",
+   "tip": "Như uâng; chỉ có trong wēng"
+  },
+  {
+   "region": "Trên núi",
+   "final": "ü",
+   "place": "Đỉnh núi",
+   "tip": "Tròn môi rồi nói i; không đọc \"uy\". Sau j q x y viết là u"
+  },
+  {
+   "region": "Trên núi",
+   "final": "üe",
+   "place": "Đỉnh tuyết",
+   "tip": "Như uyê (tuyết)"
+  },
+  {
+   "region": "Trên núi",
+   "final": "üan",
+   "place": "Am nhỏ trên núi (phòng nhỏ)",
+   "tip": "Gần uyên; sau j q x y viết là uan"
+  },
+  {
+   "region": "Trên núi",
+   "final": "ün",
+   "place": "Hốc đá (phòng nhỏ)",
+   "tip": "Tròn môi nói in; sau j q x y viết là un"
+  }
+ ],
+ "status": "draft"
+}

@@ -1,0 +1,101 @@
+// End-to-end check of the data layer against the live Supabase project with two test accounts.
+// Run: SUPABASE_URL=... SUPABASE_KEY=... npx tsx scripts/e2e-api.mts
+import { createClient } from '@supabase/supabase-js';
+import { review } from '../packages/core/src/scheduler';
+import { isLucBat } from '../packages/core/src/lucbat';
+
+const url = process.env.SUPABASE_URL!;
+const key = process.env.SUPABASE_KEY!;
+const PASS = 'XiuTest-2026!';
+let failures = 0;
+const ok = (cond: unknown, msg: string) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!cond) failures++; };
+
+async function login(email: string) {
+  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: PASS });
+  if (error) throw error;
+  return { sb, uid: data.user!.id };
+}
+
+const A = await login('test-a@getxiu.dev');
+const B = await login('test-b@getxiu.dev');
+
+// content readable
+const { count } = await A.sb.from('characters').select('*', { count: 'exact', head: true });
+ok(count === 371, `characters readable (${count})`);
+
+// review flow
+const next = review(null, A.uid, 'char', '考', 3);
+ok(!(await A.sb.from('cards').upsert(next)).error, 'A saves a card');
+ok(!(await A.sb.from('review_logs').insert({ user_id: A.uid, item_type: 'char', item_id: '考', rating: 3 })).error, 'A logs a review');
+const act = await A.sb.rpc('bump_activity', { p_reviews: 1, p_new: 1, p_feed: 0, p_seconds: 10 });
+ok(!act.error && act.data?.reviews >= 1, 'A bumps today activity');
+const st = await A.sb.rpc('current_streak', { uid: A.uid });
+ok(Number(st.data) >= 1, `A streak is ${st.data}`);
+const steal = await B.sb.from('cards').select('*').eq('user_id', A.uid);
+ok((steal.data ?? []).length === 0, 'B cannot read A cards (RLS)');
+const forge = await B.sb.from('cards').insert({ ...next, user_id: A.uid, item_id: '试' });
+ok(!!forge.error, 'B cannot write A cards (RLS)');
+
+// posts, likes, points
+const l1 = 'Ken ngồi dưới bờ ao', l2 = 'Ông già chống gậy hỏi: bao giờ thi';
+const post = await A.sb.from('posts').insert({ author_id: A.uid, hanzi: '考', kind: 'poem', lines: [l1, l2], is_lucbat: isLucBat(l1, l2) }).select().single();
+ok(!post.error, 'A posts a poem');
+await B.sb.from('review_logs').insert({ user_id: B.uid, item_type: 'char', item_id: '一', rating: 3 });
+ok(!(await B.sb.from('post_likes').insert({ post_id: post.data.id, user_id: B.uid })).error, 'B likes A post');
+const after = await A.sb.from('posts').select('like_count').eq('id', post.data.id).single();
+ok(after.data?.like_count === 1, 'like_count trigger');
+const pts = await A.sb.from('points').select('amount').eq('user_id', A.uid);
+ok((pts.data ?? []).reduce((s, r) => s + r.amount, 0) >= 1, 'A earned a Sáng tác point');
+ok(!(await B.sb.from('comments').insert({ post_id: post.data.id, author_id: B.uid, body: 'Hay quá' })).error, 'B comments');
+ok(!(await B.sb.from('post_uses').insert({ post_id: post.data.id, user_id: B.uid, hanzi: '考' })).error, 'B uses A poem (+3)');
+const video = await A.sb.from('posts').insert({ author_id: A.uid, kind: 'video', media: [{ url: 'https://example.com/v.mp4', caption: 'Cách viết 考' }] }).select('id').single();
+ok(!video.error, 'any learner can post a video');
+ok(!!(await A.sb.from('posts').insert({ author_id: A.uid, kind: 'lesson' })).error, 'learner cannot post a lesson kind');
+ok(!!(await A.sb.from('posts').insert({ author_id: A.uid, kind: 'text', body: 'ad', class_id: '00000000-0000-0000-0000-000000000000' })).error, 'cannot promote a class you do not own');
+
+// moderation and ranking
+ok(!(await B.sb.from('post_downvotes').insert({ post_id: video.data!.id, user_id: B.uid })).error, 'B downvotes video');
+ok(!!(await B.sb.from('post_downvotes').insert({ post_id: video.data!.id, user_id: B.uid })).error, 'downvote is one per user');
+const dc = await A.sb.from('posts').select('downvote_count, status').eq('id', video.data!.id).single();
+ok(dc.data?.downvote_count === 1 && dc.data?.status !== 'hidden', 'one downvote counts but does not hide');
+ok(!(await B.sb.from('reports').insert({ reporter: B.uid, target_type: 'post', target_id: video.data!.id, reason: 'user_report' })).error, 'B reports video');
+const feed = await B.sb.rpc('feed_posts', { p_limit: 20, p_offset: 0 });
+ok(!feed.error && Array.isArray(feed.data) && feed.data.length > 0, 'feed_posts ranks posts');
+ok(!!(await A.sb.rpc('set_ai_verdict', { p_secret: 'x', p_post: video.data!.id, p_label: 'learning', p_quality: 1, p_reason: 'x' })).error, 'set_ai_verdict rejects bad secret');
+
+// profile guard
+await A.sb.from('profiles').update({ is_admin: true, streak_freezes: 99 }).eq('id', A.uid);
+const prof = await A.sb.from('profiles').select('is_admin, streak_freezes').eq('id', A.uid).single();
+ok(prof.data?.is_admin === false && prof.data?.streak_freezes === 1, 'user cannot grant self admin or freezes');
+
+// pairs, nudges, groups
+const pair = await A.sb.from('pair_streaks').insert({ user_a: A.uid, user_b: B.uid }).select().single();
+ok(!pair.error, 'A invites B to a pair streak');
+ok(!(await B.sb.from('pair_streaks').update({ status: 'active' }).eq('id', pair.data.id)).error, 'B accepts');
+ok(!(await A.sb.from('nudges').insert({ from_user: A.uid, to_user: B.uid })).error, 'A nudges B');
+const dup = await A.sb.from('nudges').insert({ from_user: A.uid, to_user: B.uid });
+ok(!!dup.error, 'only one nudge per day');
+const g = await A.sb.from('study_groups').insert({ name: 'Test nhóm', owner: A.uid }).select().single();
+ok(!g.error, 'A creates group');
+await A.sb.from('group_members').insert({ group_id: g.data.id, user_id: A.uid });
+ok(!(await B.sb.from('group_members').insert({ group_id: g.data.id, user_id: B.uid })).error, 'B joins group');
+
+// invite reward
+const inv = await B.sb.rpc('redeem_invite', { p_code: (await A.sb.from('profiles').select('invite_code').eq('id', A.uid).single()).data!.invite_code });
+ok(inv.data === true || (await B.sb.from('profiles').select('referred_by').eq('id', B.uid).single()).data?.referred_by === A.uid, 'B redeems A invite (one-time)');
+const pro = await B.sb.rpc('is_pro', { uid: B.uid });
+ok(pro.data === true, 'B gets 14 days Pro gift');
+
+// ads and payments are server-only
+const ad = await A.sb.rpc('claim_ad_reward', { p_reward: 'new5' });
+ok(!!ad.error, 'client cannot claim ad reward directly');
+const adSrv = await A.sb.rpc('grant_ad_reward', { p_secret: 'x', p_user: A.uid, p_reward: 'new5', p_ref: 't' });
+ok(!!adSrv.error, 'grant_ad_reward rejects bad secret');
+const order = await A.sb.rpc('create_pro_order', { p_product: 'pro_month' });
+ok(!order.error && order.data.amount_vnd === 249000, 'A creates a Pro web order');
+const conf = await A.sb.rpc('confirm_order', { p_secret: 'x', p_order: order.data.id, p_provider_ref: 'r', p_amount: 249000 });
+ok(!!conf.error, 'confirm_order rejects bad secret');
+
+console.log(failures ? `\n${failures} FAILED` : '\nall passed');
+process.exit(failures ? 1 : 0);
