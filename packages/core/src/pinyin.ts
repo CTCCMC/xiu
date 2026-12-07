@@ -121,3 +121,17 @@ export function sceneLine(s: { person?: string | null; spot?: string | null; pla
   const verb = spot === 'lên' || spot === 'xuống' ? 'đi' : 'ở';
   return [s.person, verb, spot, place].filter(Boolean).join(' ');
 }
+
+/**
+ * How much the Hán Việt reading helps, said as what the learner should do. The data keeps its
+ * four codes (Giống, Gần giống, Bẫy, Không gợi ý); this is only how they are shown.
+ */
+export function transferChip(code: string | null | undefined): { label: string; tip: string; tone: 'teal' | 'warn' | 'seal' | 'plain' } | null {
+  switch (code) {
+    case 'Giống': return { label: 'Đoán ra ngay', tip: 'Âm Hán Việt nói luôn nghĩa, như tiếng Việt.', tone: 'teal' };
+    case 'Gần giống': return { label: 'Gần nghĩa', tip: 'Âm Hán Việt gợi gần đúng nghĩa, chỉ lệch một chút.', tone: 'warn' };
+    case 'Bẫy': return { label: 'Coi chừng bẫy', tip: 'Nghe quen trong tiếng Việt nhưng nghĩa khác hẳn.', tone: 'seal' };
+    case 'Không gợi ý': return { label: 'Nhớ thẳng nghĩa', tip: 'Âm Hán Việt không giúp đoán nghĩa, nhớ thẳng nghĩa của từ.', tone: 'plain' };
+    default: return null;
+  }
+}

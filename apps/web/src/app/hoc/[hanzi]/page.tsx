@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { Character, Post, Word } from '@xiu/core';
-import { Rating, sceneLine } from '@xiu/core';
+import { Rating, sceneLine, transferChip } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { StrokeChar } from '@/components/StrokeChar';
 import { useAuth } from '@/lib/auth';
@@ -13,7 +13,6 @@ import { TravelBar } from '@/components/motion';
 
 const STEPS = ['1 · Bộ phận', '2 · Âm', '3 · Câu nhớ', '4 · Từ và câu'];
 
-const TRANSFER_STYLE: Record<string, string> = { 'Giống': 'chip-teal', 'Gần giống': 'chip-warn', 'Bẫy': 'chip-seal' };
 
 export default function LessonPage() {
   const { hanzi: raw } = useParams<{ hanzi: string }>();
@@ -148,7 +147,7 @@ export default function LessonPage() {
                   <div key={w.word} className="row" style={{ padding: '12px 14px', borderRadius: 12, background: 'var(--paper)' }}>
                     <span className="han" style={{ fontSize: 26, width: 90 }}>{w.word}</span>
                     <div className="grow"><div style={{ fontWeight: 700 }}>{w.pinyin} · {w.hanviet}</div><div className="muted" style={{ fontSize: 13 }}>{w.meaning}</div></div>
-                    {w.transfer && <span className={'chip ' + (TRANSFER_STYLE[w.transfer] ?? '')}>{w.transfer}</span>}
+                    {(() => { const t = transferChip(w.transfer); return t && <span className={'chip' + (t.tone === 'plain' ? '' : ' chip-' + t.tone)} title={t.tip} style={{ whiteSpace: 'nowrap', cursor: 'help' }}>{t.label}</span>; })()}
                   </div>
                 )) : <p className="muted">Chưa có từ ghép HSK 1 đến 2 cho chữ này.</p>}
               </>

@@ -1,4 +1,5 @@
 import type { Character, Post, Word } from '@xiu/core';
+import { transferChip } from '@xiu/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -12,7 +13,6 @@ import { Btn, Chip, IconBtn, Stamp, StrokeChar, styles, T } from '@/ui';
 import { TravelBar } from '@/ui/motion';
 
 const STEPS = ['Bộ phận', 'Âm', 'Câu nhớ', 'Từ'];
-const TRANSFER: Record<string, 'teal' | 'warn' | 'seal'> = { 'Giống': 'teal', 'Gần giống': 'warn', 'Bẫy': 'seal' };
 
 export default function Lesson() {
   const { hanzi: raw } = useLocalSearchParams<{ hanzi: string }>();
@@ -107,7 +107,7 @@ export default function Lesson() {
             <View key={w.word} style={[styles.row, { backgroundColor: C.paper, borderRadius: 12, padding: 10 }]}>
               <T han style={{ fontSize: 24, width: 80 }}>{w.word}</T>
               <View style={{ flex: 1 }}><T style={{ fontWeight: '700' }}>{w.pinyin} · {w.hanviet}</T><T style={styles.muted} numberOfLines={2}>{w.meaning}</T></View>
-              {w.transfer && TRANSFER[w.transfer] && <Chip text={w.transfer} tone={TRANSFER[w.transfer]} />}
+              {(() => { const t = transferChip(w.transfer); return t && <Chip text={t.label} tone={t.tone} />; })()}
             </View>
           )) : <T style={{ color: C.ink3 }}>Chưa có từ ghép HSK 1 đến 2.</T>)}
         </Animated.View>
