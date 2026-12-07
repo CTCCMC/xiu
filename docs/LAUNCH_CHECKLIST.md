@@ -12,6 +12,8 @@ Everything below needs Michael's accounts, money or a legal entity. The code is 
   - `ANTHROPIC_API_KEY` = for AI moderation of posts (optional `MODERATION_MODEL`, default claude-haiku-5-5)
   - `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY`
   - `REVENUECAT_WEBHOOK_AUTH`
+  - `CRON_SECRET` = any long random string (Vercel sends it to the push cron jobs in `vercel.json`)
+  - `EXPO_ACCESS_TOKEN` = optional, from expo.dev, if you turn on enhanced push security
 - [ ] Add domain getxiu.com (and redirect getxiu.app to it).
 
 ## 2. Supabase
@@ -42,6 +44,16 @@ Everything below needs Michael's accounts, money or a legal entity. The code is 
 - [ ] `npx eas build --platform all` from `apps/mobile`, then TestFlight and Play internal testing.
 - [ ] App Store listing: name Xiu, subtitle "Học tiếng Trung, HSK 1 đến 9". Privacy labels: email, usage data, user content, advertising id.
 - [ ] Review notes for Apple: classes bought on the web are not linked or advertised in the app (rule 3.1.3).
+
+## 5b. Phase 3 features
+
+- [ ] Supabase: approve migration `0008c_wrapped_push` (Wrapped, push notifications, milestone grants on study). Parts a and b are live.
+- [ ] Push: create the EAS project (`npx eas-cli init` in `apps/mobile`), put the project id in `EAS_PROJECT_ID`, upload APNs key and FCM V1 service account in EAS credentials. Pushes go out at 08:00 (word of the day) and 19:30 (streak reminder), max 2 a day, never 22:00 to 07:00.
+- [ ] Bản đồ chữ: Android needs `GOOGLE_MAPS_API_KEY` (Maps SDK for Android, restricted to `com.getxiu.app`). iOS uses Apple Maps, no key. The web map uses OpenStreetMap tiles, fine for launch; switch to a paid tile provider (MapTiler or Stadia) above a few thousand map views a day.
+- [ ] Phòng thi Live runs every Sunday 20:00 automatically. Rooms hold 50; extra players open a new room. Practice rooms are always available.
+- [ ] Tone scoring (Đọc cùng, Giọng đọc curve) is a rule-based beta. Have 2 or 3 native speakers record test sentences and check the scores before marketing it.
+- [ ] Seal styles are sold on the web only (Apple rule 3.1.1 would require IAP in the app). Prices: Ngọc bích 25,000đ, Đồng cổ 49,000đ, editable in the `cosmetics` table.
+- [ ] Verify creators before they can post Bài mini (admin: Quản trị, Người dạy).
 
 ## 6. Content and moderation
 

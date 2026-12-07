@@ -2,7 +2,7 @@ import type { CardRow, Character, FeedCard, Post } from '@xiu/core';
 import { buildFeed, pinyinMatches } from '@xiu/core';
 import { Link, router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, Share, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,6 +10,9 @@ import { showRewarded } from '@/lib/ads';
 import { useAuth } from '@/lib/auth';
 import { bumpFeed, charMap, dueCards, feedPosts, gradeItem, myDownvotes, myLikes, newAllowance, nextNewChars, report, toggleDownvote, toggleLike } from '@/lib/data';
 import { PostMedia } from '@/ui/media';
+import { ToneVote } from '@/ui/extras';
+import { dailyPick, nextLive } from '@/lib/more';
+import { WEB_ORIGIN } from '@/lib/supabase';
 import { speak } from '@/lib/speech';
 import { C } from '@/lib/theme';
 import { Btn, Chip, Flame, InkBlot, Stamp, StrokeChar, T, tap, useShake } from '@/ui';
@@ -28,13 +31,13 @@ export default function FeedScreen() {
 
   const load = useCallback(async () => {
     if (!uid) return;
-    const [m, due, allow, posts] = await Promise.all([charMap(), dueCards(uid, 20), newAllowance(uid, isPro), feedPosts(40)]);
+    const [m, due, allow, posts, daily, live] = await Promise.all([charMap(), dueCards(uid, 20), newAllowance(uid, isPro), feedPosts(40), dailyPick().catch(() => null), nextLive().catch(() => null)]);
     const news = await nextNewChars(uid, Math.max(allow, 0), isPro);
     const created = new Date(session!.user.created_at).getTime();
     setCards([...buildFeed({
       due: due.filter((d) => d.item_type === 'char'), newChars: news,
       posts: posts.filter((p) => !p.class_id), creatorPosts: posts.filter((p) => !!p.class_id),
-      friendEvents: [], charByHanzi: m, isPro, newLeftToday: allow, daysSinceInstall: (Date.now() - created) / 86400000,
+      friendEvents: [], charByHanzi: m, isPro, newLeftToday: allow, daysSinceInstall: (Date.now() - created) / 86400000, daily, liveStartsAt: live,
     })]);
     setLiked(await myLikes(uid, posts.map((p) => p.id)));
     setDown(await myDownvotes(uid, posts.map((p) => p.id)));
@@ -91,6 +94,24 @@ function CardView({ c, uid, liked, setLiked, down, setDown, reload, active }: { 
     case 'read': return <ReadCard />;
     case 'sponsor': return <Sponsor />;
     case 'paywall': return <Paywall uid={uid} reload={reload} />;
+    case 'best': return <View style={{ flex: 1 }}><View style={{ position: 'absolute', top: 50, right: 16, zIndex: 3 }}><Chip text="Câu nhớ hay nhất hôm qua" /></View><PostCard post={c.post} uid={uid} liked={liked} setLiked={setLiked} down={down} setDown={setDown} active={active} /></View>;
+    case 'wotd': return (
+      <View style={{ flex: 1, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center', gap: 10, padding: 30 }}>
+        <Chip text="Từ của ngày" />
+        <Text style={{ fontSize: 88, color: C.paper, fontFamily: 'serif' }}>{c.word.word}</Text>
+        <Text style={{ fontSize: 26, color: C.paper, fontWeight: '700' }}>{c.word.pinyin}</Text>
+        <Text style={{ fontSize: 17, color: '#cbbfaf', textAlign: 'center' }}>{c.word.hanviet} · {c.word.meaning}</Text>
+        <Btn kind="soft" title="🔊 Nghe" onPress={() => speak(c.word.word)} />
+      </View>
+    );
+    case 'live': return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 30 }}>
+        <Chip text="Phòng thi Live" />
+        <T style={{ fontSize: 28, fontWeight: '800', textAlign: 'center' }}>Tối nay 20:00, 30 câu, 10 phút</T>
+        <T style={{ color: C.ink3, textAlign: 'center' }}>Đấu nhanh với tối đa 50 người. Đúng và nhanh thì lên Bảng vàng.</T>
+        <Btn title="Vào phòng" onPress={() => router.push('/phong-thi')} />
+      </View>
+    );
     case 'end': return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 }}>
         <T style={{ fontSize: 22, fontWeight: '700' }}>Hết feed hôm nay</T>
@@ -178,6 +199,7 @@ function ReviewCard({ card, ch, uid }: { card: CardRow; ch: Character; uid: stri
 function PostCard({ post, uid, liked, setLiked, down, setDown, active }: { post: Post; uid: string; liked: Set<string>; setLiked: (s: Set<string>) => void; down: Set<string>; setDown: (s: Set<string>) => void; active: boolean }) {
   const isDown = down.has(post.id);
   const [reported, setReported] = useState(false);
+  const [toneOn, setToneOn] = useState(false);
   const isLiked = liked.has(post.id);
   const [count, setCount] = useState(post.like_count);
   const [blot, setBlot] = useState({ x: 0, y: 0, n: 0 });
@@ -194,10 +216,11 @@ function PostCard({ post, uid, liked, setLiked, down, setDown, active }: { post:
     <GestureDetector gesture={dbl}>
       <View style={{ flex: 1, backgroundColor: post.kind === 'video' ? C.ink : C.paper2, paddingTop: 90, paddingLeft: 26, paddingRight: 90 }}>
         <InkBlot x={blot.x} y={blot.y} trigger={blot.n} />
-        <Chip text={(post.promo ? 'Quảng bá lớp học' : post.hanzi ? `Câu nhớ cho ${post.hanzi}` : 'Bài đăng') + (post.is_lucbat ? ' · Chuẩn lục bát' : '')} />
+        <Chip text={(post.promo ? 'Quảng bá lớp học' : post.kind === 'lesson' ? 'Bài mini' : post.hanzi ? `Câu nhớ cho ${post.hanzi}` : 'Bài đăng') + (post.is_lucbat ? ' · Chuẩn lục bát' : '')} />
         {post.hanzi && <T han style={{ fontSize: 110, marginVertical: 12 }}>{post.hanzi}</T>}
         {post.lines?.length ? <T style={{ fontSize: 24, fontStyle: 'italic', lineHeight: 32 }}>{post.lines[0]}{'\n'}{post.lines[1]}</T> : post.body && !post.media?.length ? <T style={{ fontSize: 18, lineHeight: 26 }}>{post.body}</T> : null}
         <PostMedia post={post} active={active} />
+        <ToneVote post={post} on={toneOn} onChange={setToneOn} />
         <Link href={`/cau-nho/${post.id}`} style={{ position: 'absolute', left: 26, bottom: 30, fontWeight: '700', color: C.ink }}>@{post.author?.handle}</Link>
         <View style={{ position: 'absolute', right: 14, bottom: 110, alignItems: 'center', gap: 6 }}>
           <Pressable onPress={() => like()} style={{ width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: isLiked ? C.seal : C.card }}><Text style={{ fontSize: 20, color: isLiked ? '#FFF6EE' : C.ink }}>♥</Text></Pressable>
@@ -206,6 +229,8 @@ function PostCard({ post, uid, liked, setLiked, down, setDown, active }: { post:
           <T style={{ fontSize: 12, fontWeight: '600' }}>{post.comment_count}</T>
           <Pressable onPress={() => router.push({ pathname: '/viet', params: { chu: post.hanzi ?? '', remix: post.id } })} style={{ width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, marginTop: 10 }}><T han style={{ fontSize: 18, fontWeight: '700' }}>写</T></Pressable>
           <T style={{ fontSize: 12, fontWeight: '600' }}>Viết</T>
+          <Pressable onPress={() => { tap(); Share.share({ message: `${post.lines?.join(' / ') ?? post.body ?? 'Câu nhớ trên Xiu'} ${WEB_ORIGIN}/cau-nho/${post.id}` }); }}
+            accessibilityLabel="Chia sẻ" style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, marginTop: 10 }}><Text style={{ fontSize: 18 }}>↗</Text></Pressable>
           <Pressable onPress={async () => { tap(); const s = new Set(down); if (isDown) s.delete(post.id); else s.add(post.id); setDown(s); await toggleDownvote(uid, post.id, isDown); }}
             accessibilityLabel="Không hữu ích" style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: isDown ? C.ink : C.card, marginTop: 10 }}><Text style={{ color: isDown ? C.paper : C.ink }}>▼</Text></Pressable>
           <Pressable onPress={async () => { if (reported) return; tap(); await report(uid, 'post', post.id, 'user_report'); setReported(true); }}

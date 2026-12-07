@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { showRewarded } from '@/lib/ads';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
+import { nudge } from '@/lib/more';
 import { C } from '@/lib/theme';
 import { Btn, Flame, Seal, T, styles, tap } from '@/ui';
 
@@ -74,7 +75,7 @@ export default function Streak() {
               <View style={styles.row}><Flame size={16} /><T style={{ fontWeight: '700', color: C.seal }}>{p.days}</T></View>
               {p.incoming && <Btn title="Nhận" onPress={async () => { await supabase().from('pair_streaks').update({ status: 'active', started_on: vnToday() }).eq('id', p.id); load(); }} />}
               {p.status === 'active' && !p.today && <Btn title={nudged.has(p.partner.id) ? 'Đã nhắc' : 'Nhắc'} disabled={nudged.has(p.partner.id)} onPress={async () => {
-                tap(); await supabase().from('nudges').insert({ from_user: uid, to_user: p.partner.id, context: 'pair' }); setNudged(new Set([...nudged, p.partner.id]));
+                tap(); await nudge(uid!, p.partner.id, 'pair'); setNudged(new Set([...nudged, p.partner.id]));
               }} />}
             </View>
           ))}

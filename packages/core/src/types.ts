@@ -64,9 +64,16 @@ export interface Post {
   kind: PostKind;
   body: string | null;
   lines: string[] | null;
-  media: { url: string; caption?: string }[];
+  media: { url: string; caption?: string; curve?: number[] }[];
   url: string | null;
   is_lucbat: boolean;
+  lat?: number | null;
+  lng?: number | null;
+  place?: string | null;
+  city?: string | null;
+  tags?: string[];
+  cards?: MiniCard[] | null;
+  tone_count?: number;
   class_id: string | null;
   status?: 'visible' | 'hidden' | 'removed';
   ai_label?: 'learning' | 'social' | 'offtopic' | 'spam' | 'unsafe' | null;
@@ -89,4 +96,18 @@ export interface Profile {
   is_creator: boolean;
   creator_verified: boolean;
   is_admin: boolean;
+  seal_style?: string;
+  theme?: string;
+  frame?: string | null;
+  exam_date?: string | null;
+  birth_year?: number | null;
+}
+
+/** One question card inside a Bài mini (creator mini lesson). */
+export interface MiniCard { hanzi: string; question: string; options: string[]; answer: number; explain?: string }
+
+export interface DailyPick {
+  day: string;
+  word: { word: string; pinyin: string; hanviet: string | null; meaning: string | null; level: number } | null;
+  best_post_id: string | null;
 }

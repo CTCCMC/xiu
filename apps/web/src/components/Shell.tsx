@@ -1,7 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { claimMilestones } from '@/lib/more';
+import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth';
 
 const NAV = [
@@ -11,6 +13,8 @@ const NAV = [
   { href: '/luot', label: 'Lướt', g: '滑' },
   { href: '/bang-vang', label: 'Bảng vàng', g: '榜' },
   { href: '/thu-phong', label: 'Thư phòng', g: '书' },
+  { href: '/phong-thi', label: 'Phòng thi Live', g: '试' },
+  { href: '/ban-do', label: 'Bản đồ chữ', g: '图' },
   { href: '/xuong', label: 'Xưởng sáng tạo', g: '创' },
   { href: '/toi', label: 'Tôi', g: '我' },
 ];
@@ -48,6 +52,7 @@ export function Shell({ children, requireAuth = true }: { children: React.ReactN
           Cùng tài khoản trên app và web. Tiến độ, chuỗi ngày và lớp đã mua đồng bộ ngay.
         </div>
       </nav>
+      {session && <Toasts uid={session.user.id} />}
       <main className="main">{requireAuth && !session ? <p className="muted">Đang tải...</p> : children}</main>
     </div>
   );
@@ -64,4 +69,26 @@ export function Flame({ size = 18 }: { size?: number }) {
 
 export function Seal({ ch, size = 40, bg = 'var(--seal)', fg = '#fff6ee' }: { ch: string; size?: number; bg?: string; fg?: string }) {
   return <span className="seal" style={{ width: size, height: size, fontSize: size * 0.45, background: bg, color: fg }} aria-hidden>{ch}</span>;
+}
+
+let checked = false;
+/** Once per visit: grant earned milestone items and tell the user about new gifts. */
+function Toasts({ uid }: { uid: string }) {
+  const [text, setText] = useState('');
+  useEffect(() => {
+    if (checked) return;
+    checked = true;
+    (async () => {
+      const got = await claimMilestones().catch(() => []);
+      const { count } = await supabase().from('gifts').select('*', { count: 'exact', head: true }).eq('to_user', uid).is('seen_at', null);
+      if (got.length) setText(`Bạn vừa mở khoá ${got.length} món mới trong Tủ đồ!`);
+      else if (count) setText(`Bạn có ${count} món quà mới!`);
+    })();
+  }, [uid]);
+  if (!text) return null;
+  return (
+    <Link href="/qua" onClick={() => setText('')} className="rise" style={{ position: 'fixed', right: 20, bottom: 20, zIndex: 50, background: 'var(--ink)', color: 'var(--paper)', padding: '14px 18px', borderRadius: 16, boxShadow: '0 12px 30px rgba(0,0,0,.25)', textDecoration: 'none', fontWeight: 600 }}>
+      🎁 {text}
+    </Link>
+  );
 }

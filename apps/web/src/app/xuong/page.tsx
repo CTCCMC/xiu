@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { MiniBuilder } from '@/components/MiniBuilder';
 import { formatMillions, formatVnd } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
@@ -73,6 +74,7 @@ export default function StudioPage() {
             const { data, error } = await supabase().from('classes').insert({ creator_id: uid, slug, title: 'Lớp mới', price_vnd: 299000, price_iap_vnd: 349000 }).select().single();
             if (error) setMsg(error.message); else { await load(); setSel(data as Cls); }
           }}>+ Tạo lớp mới</button></div>
+        <MiniBuilder uid={uid!} />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
           <Kpi label="Bạn nhận tháng này" value={formatMillions(sum('creator_vnd'))} />

@@ -1,0 +1,6 @@
+{
+  "crons": [
+    { "path": "/api/cron/push?kind=wotd", "schedule": "0 1 * * *" },
+    { "path": "/api/cron/push?kind=streak", "schedule": "30 12 * * *" }
+  ]
+}

@@ -6,6 +6,7 @@ import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { myCards } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
+import { sealBg, setExamDate } from '@/lib/more';
 
 export default function ProfilePage() {
   const { session, profile, streak, isPro, refresh } = useAuth();
@@ -29,7 +30,7 @@ export default function ProfilePage() {
   return (
     <Shell>
       <div className="col" style={{ maxWidth: 640, gap: 16 }}>
-        <div className="row"><Seal ch={profile.seal_char} size={64} /><div><h1 style={{ margin: 0, fontSize: 24 }}>{profile.display_name}</h1>
+        <div className="row"><Seal ch={profile.seal_char} size={64} bg={sealBg(profile.seal_style)} /><div><h1 style={{ margin: 0, fontSize: 24 }}>{profile.display_name}</h1>
           <div className="poem" style={{ fontSize: 22, color: 'var(--seal)', fontStyle: 'normal', fontWeight: 600 }}>{scholarTitle(known >= 300 ? 2 : 1)}</div>
           <div className="muted" style={{ fontSize: 13 }}>@{profile.handle}{isPro ? ' · Pro' : ''} · {creatorTitle(points)} ({points} điểm Sáng tác)</div></div></div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
@@ -42,6 +43,19 @@ export default function ProfilePage() {
           <p className="muted" style={{ margin: 0 }}>Bạn bè nhận <b style={{ color: 'var(--ink)' }}>14 ngày Pro</b>. Bạn nhận <b style={{ color: 'var(--ink)' }}>1 tháng Pro</b> khi họ đăng ký.</p>
           <div className="row"><b style={{ fontSize: 18, letterSpacing: '.08em' }} className="grow">{profile.invite_code}</b>
             <button className="btn btn-dark" onClick={() => { navigator.clipboard?.writeText(link); setCopied(true); }}>{copied ? 'Đã chép link' : 'Chép link mời'}</button></div>
+        </section>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+          <Link href="/wrapped" className="box col" style={{ padding: 14, textDecoration: 'none', gap: 4 }}><b>Xiu Wrapped</b><span className="muted" style={{ fontSize: 12 }}>Tổng kết tháng và năm</span></Link>
+          <Link href="/qua" className="box col" style={{ padding: 14, textDecoration: 'none', gap: 4 }}><b>Quà và con dấu</b><span className="muted" style={{ fontSize: 12 }}>Tặng bạn, đổi con dấu</span></Link>
+          <Link href="/phong-thi" className="box col" style={{ padding: 14, textDecoration: 'none', gap: 4 }}><b>Phòng thi Live</b><span className="muted" style={{ fontSize: 12 }}>Chủ nhật 20:00</span></Link>
+        </div>
+        <section id="ngay-thi" className="box col" style={{ padding: 18, gap: 8 }}>
+          <h2 style={{ margin: 0, fontSize: 17 }}>Ngày thi HSK của bạn</h2>
+          <div className="row" style={{ gap: 8 }}>
+            <input type="date" className="input" style={{ maxWidth: 200 }} defaultValue={profile.exam_date ?? ''} onChange={async (e) => { await setExamDate(profile.id, e.target.value || null); refresh(); }} />
+            {profile.exam_date && <button className="btn btn-soft" onClick={async () => { await setExamDate(profile.id, null); refresh(); }}>Xoá</button>}
+          </div>
+          <span className="muted" style={{ fontSize: 12 }}>Xiu sẽ đếm ngược trên trang chủ.</span>
         </section>
         <Link href="/xuong" className="row" style={{ padding: '14px 16px', borderRadius: 18, background: 'var(--ink)', color: 'var(--paper)', textDecoration: 'none' }}>
           <span className="han" style={{ fontSize: 22, color: 'var(--gold)' }}>班</span><div className="grow"><b>Xưởng sáng tạo</b><div style={{ fontSize: 12, color: '#cbbfaf' }}>Đăng video, mở lớp có phí, xem doanh thu</div></div>→

@@ -4,6 +4,8 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
+import { groupProgress, nudge, openChest } from '@/lib/more';
+import Animated, { BounceIn } from 'react-native-reanimated';
 import { C } from '@/lib/theme';
 import { Btn, Flame, Seal, T, styles, tap } from '@/ui';
 
@@ -76,7 +78,7 @@ export default function Groups() {
                     <Seal ch={m.seal} size={44} bg={m.today ? C.seal : '#3A3129'} fg={m.today ? '#FFF6EE' : C.mute} />
                     <Text style={{ fontSize: 11, color: m.today ? '#7FD1C4' : C.gold }}>{m.today ? 'Đã học' : 'Chưa học'}</Text>
                     {!m.today && m.user_id !== uid && (
-                      <Pressable disabled={nudged.has(m.user_id)} onPress={async () => { tap(); await supabase().from('nudges').insert({ from_user: uid, to_user: m.user_id, context: 'group' }); setNudged(new Set([...nudged, m.user_id])); }}
+                      <Pressable disabled={nudged.has(m.user_id)} onPress={async () => { tap(); await nudge(uid!, m.user_id, 'group'); setNudged(new Set([...nudged, m.user_id])); }}
                         style={{ paddingHorizontal: 8, height: 26, borderRadius: 8, justifyContent: 'center', backgroundColor: nudged.has(m.user_id) ? '#3A3129' : C.flame }}>
                         <Text style={{ color: '#FFF6EE', fontSize: 11, fontWeight: '700' }}>{nudged.has(m.user_id) ? 'Đã nhắc' : 'Nhắc'}</Text>
                       </Pressable>
@@ -88,6 +90,7 @@ export default function Groups() {
             <View style={[styles.box, { gap: 8 }]}>
               <View style={styles.row}><T style={{ fontWeight: '700', flex: 1 }}>Mục tiêu tuần: {active.weekly_goal} thẻ</T><T style={styles.muted}>{total}</T></View>
               <View style={{ height: 10, borderRadius: 5, backgroundColor: C.paper2, overflow: 'hidden' }}><View style={{ width: `${Math.min(100, (total / active.weekly_goal) * 100)}%`, height: '100%', backgroundColor: C.teal }} /></View>
+              <Chest groupId={active.id} />
             </View>
           </>
         )}
@@ -115,5 +118,29 @@ export default function Groups() {
         {!!msg && <T style={styles.muted}>{msg}</T>}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+function Chest({ groupId }: { groupId: string }) {
+  const [p, setP] = useState<{ cards: number; goal: number; opened: boolean } | null>(null);
+  const [msg, setMsg] = useState('');
+  useEffect(() => { groupProgress(groupId).then(setP); }, [groupId]);
+  if (!p) return null;
+  if (p.opened) return <T style={{ color: C.teal, fontWeight: '700' }}>Đã mở rương tuần này. Hẹn tuần sau!</T>;
+  const ready = p.cards >= p.goal;
+  return (
+    <View style={{ gap: 6 }}>
+      {ready ? (
+        <Animated.View entering={BounceIn}>
+          <Btn title="🎁 Mở Rương Thư phòng" onPress={async () => {
+            const r = await openChest(groupId);
+            tap('success');
+            setMsg(r === 'ok' ? 'Mỗi người +2 băng giữ chuỗi và Khung Thư phòng!' : r === 'already_opened' ? 'Rương đã được mở.' : 'Chưa đủ mục tiêu.');
+            setTimeout(() => groupProgress(groupId).then(setP), 1500);
+          }} />
+        </Animated.View>
+      ) : <T style={styles.muted}>🔒 Còn {p.goal - p.cards} thẻ nữa để mở Rương: +2 băng giữ chuỗi mỗi người và Khung Thư phòng.</T>}
+      {!!msg && <T style={{ fontWeight: '700' }}>{msg}</T>}
+    </View>
   );
 }

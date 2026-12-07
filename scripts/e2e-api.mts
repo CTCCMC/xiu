@@ -97,5 +97,42 @@ ok(!order.error && order.data.amount_vnd === 249000, 'A creates a Pro web order'
 const conf = await A.sb.rpc('confirm_order', { p_secret: 'x', p_order: order.data.id, p_provider_ref: 'r', p_amount: 249000 });
 ok(!!conf.error, 'confirm_order rejects bad secret');
 
+
+// ---------- phase 3 ----------
+const daily = await A.sb.rpc('daily_pick');
+ok(!daily.error && !!daily.data?.word?.word, 'daily_pick returns a word of the day');
+const nl = await A.sb.rpc('quiz_next_weekly');
+ok(!nl.error && new Date(nl.data).getTime() > Date.now() - 11 * 60000, 'next weekly live quiz is now or later');
+const qj = await A.sb.rpc('quiz_join', { p_practice: true });
+ok(!qj.error && !!qj.data?.room, 'A joins a practice quiz room');
+const qjB = await B.sb.rpc('quiz_join', { p_practice: true });
+ok(qjB.data?.room === qj.data?.room, 'B lands in the same practice room');
+ok((await A.sb.from('quiz_questions').select('*').eq('room_id', qj.data.room)).data?.length === 0, 'quiz answers are not readable directly');
+const qs = await A.sb.rpc('quiz_state', { p_room: qj.data.room });
+ok(qs.data?.phase === 'lobby' && qs.data?.question === null, 'room starts in lobby without leaking questions');
+ok((await A.sb.rpc('quiz_answer', { p_room: qj.data.room, p_idx: 0, p_choice: 0 })).data?.error === 'too_late', 'cannot answer before the question opens');
+ok(!!(await A.sb.rpc('send_freeze_gift', { p_to: B.uid })).data, 'freeze gift returns a status');
+const gifts = await B.sb.from('gifts').select('*').eq('to_user', B.uid);
+ok(!gifts.error, 'recipient can read gifts');
+ok(!!(await A.sb.rpc('create_cosmetic_order', { p_cosmetic: 'seal-trang' })).error, 'earned-only seal is not for sale');
+const co = await A.sb.rpc('create_cosmetic_order', { p_cosmetic: 'seal-ngoc-bich' });
+ok(!co.error && co.data?.amount_vnd === 25000, 'A can order a paid seal on the web');
+await A.sb.from('profiles').update({ seal_style: 'nien' }).eq('id', A.uid);
+ok((await A.sb.from('profiles').select('seal_style').eq('id', A.uid).single()).data?.seal_style !== 'nien', 'cannot equip a seal you do not own');
+const sign = await A.sb.from('posts').insert({ author_id: A.uid, kind: 'photo', media: [{ url: 'https://example.com/s.jpg' }], tags: ['饭', '店'], lat: 10.7535, lng: 106.6588, place: 'Chợ Lớn' }).select('id').single();
+ok(!sign.error, 'A pins a sign photo on the map');
+const mp = await B.sb.rpc('map_posts', { p_s: 10.7, p_w: 106.6, p_n: 10.8, p_e: 106.7 });
+ok(!mp.error && mp.data.some((p: { id: string }) => p.id === sign.data!.id), 'map_posts finds the pinned sign');
+ok(!!(await A.sb.from('posts').insert({ author_id: A.uid, kind: 'lesson', cards: [] })).error, 'unverified user cannot post a Bài mini');
+const voice = await A.sb.from('posts').insert({ author_id: A.uid, kind: 'voice', media: [{ url: 'https://example.com/v.m4a', caption: '你好' }] }).select('id').single();
+ok(!(await B.sb.from('post_tone_votes').insert({ post_id: voice.data!.id, user_id: B.uid })).error, 'B votes Chuẩn thanh on a voice post');
+ok((await A.sb.from('posts').select('tone_count').eq('id', voice.data!.id).single()).data?.tone_count === 1, 'tone_count increments');
+ok(!!(await A.sb.from('post_tone_votes').insert({ post_id: voice.data!.id, user_id: A.uid })).error, 'cannot vote on your own voice post');
+const cm = await A.sb.rpc('claim_milestones');
+ok(!cm.error && Array.isArray(cm.data), 'claim_milestones runs');
+const wr = await A.sb.rpc('my_wrapped', { p_from: '2026-12-01', p_to: '2026-12-31' });
+if (wr.error?.code === 'PGRST202') console.log('skip my_wrapped (migration 0008c not applied yet)');
+else ok(!wr.error && typeof wr.data?.reviews === 'number', 'my_wrapped returns a recap');
+
 console.log(failures ? `\n${failures} FAILED` : '\nall passed');
 process.exit(failures ? 1 : 0);

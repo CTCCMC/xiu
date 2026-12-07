@@ -7,6 +7,8 @@ import { Shell, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { comments as loadComments, getPost, myDownvotes, myLikes, report, toggleDownvote, toggleLike, usePost as adoptPost } from '@/lib/data';
 import { PostMedia } from '@/components/PostMedia';
+import { ToneVoteButton } from '@/components/Extras';
+import { myToneVotes } from '@/lib/more';
 import { supabase } from '@/lib/supabase';
 
 export default function PostPage() {
@@ -21,6 +23,7 @@ export default function PostPage() {
   const [used, setUsed] = useState(false);
   const [note, setNote] = useState('');
   const [down, setDown] = useState(false);
+  const [toneOn, setToneOn] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -30,6 +33,7 @@ export default function PostPage() {
       if (uid && p) {
         setLiked((await myLikes(uid, [id])).has(id));
         setDown((await myDownvotes(uid, [id])).has(id));
+        if (p.kind === 'voice' && (await myToneVotes(uid, [id])).has(id)) { setToneOn(true); setPost({ ...p, tone_count: Math.max(0, (p.tone_count ?? 1) - 1) }); }
         if (p.class_id) {
           const { data: c } = await supabase().from('classes').select('slug, title').eq('id', p.class_id).maybeSingle();
           if (c) setPost({ ...p, promo: c });
@@ -76,6 +80,7 @@ export default function PostPage() {
           <div className="col" style={{ gap: 8 }}>
             {post.lines?.length ? <p className="poem" style={{ fontSize: 24, margin: 0, lineHeight: 1.35 }}>{post.lines[0]}<br />{post.lines[1]}</p> : post.body && <p style={{ margin: 0, fontSize: 17, lineHeight: 1.5 }}>{post.body}</p>}
             <PostMedia post={post} />
+            <ToneVoteButton post={post} on={toneOn} onChange={setToneOn} />
             {post.url && <a href={post.url} target="_blank" rel="noopener noreferrer nofollow">{post.url}</a>}
             {post.is_lucbat && <span className="chip chip-teal" style={{ alignSelf: 'flex-start' }}>Chuẩn lục bát</span>}
           </div>

@@ -62,7 +62,9 @@
           "photosPermission": "Xiu cần thư viện ảnh để bạn đăng ảnh và video học tập.",
           "cameraPermission": "Xiu cần camera để bạn quay video học tập."
         }
-      ]
+      ],
+      "expo-sharing",
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

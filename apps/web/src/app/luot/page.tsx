@@ -8,6 +8,8 @@ import { StrokeChar } from '@/components/StrokeChar';
 import { useAuth } from '@/lib/auth';
 import { bumpFeed, charMap, dueCards, feedPosts, gradeItem, myDownvotes, myLikes, newAllowance, nextNewChars, report, toggleDownvote, toggleLike } from '@/lib/data';
 import { PostMedia } from '@/components/PostMedia';
+import { ToneVoteButton } from '@/components/Extras';
+import { dailyPick, nextLive } from '@/lib/more';
 import { speak } from '@/lib/speech';
 
 export default function FeedPage() {
@@ -22,13 +24,14 @@ export default function FeedPage() {
   useEffect(() => {
     if (!uid) return;
     (async () => {
-      const [m, due, allow, posts] = await Promise.all([charMap(), dueCards(uid, 20), newAllowance(uid, isPro), feedPosts(40)]);
+      const [m, due, allow, posts, daily, live] = await Promise.all([charMap(), dueCards(uid, 20), newAllowance(uid, isPro), feedPosts(40), dailyPick().catch(() => null), nextLive().catch(() => null)]);
       const news = await nextNewChars(uid, Math.max(allow, 0), isPro);
       const created = new Date(session!.user.created_at).getTime();
       const feed = buildFeed({
         due: due.filter((d) => d.item_type === 'char'), newChars: news,
         posts: posts.filter((p) => !p.class_id), creatorPosts: posts.filter((p) => !!p.class_id),
         friendEvents: [], charByHanzi: m, isPro, newLeftToday: allow, daysSinceInstall: (Date.now() - created) / 86400000,
+        daily, liveStartsAt: live,
       });
       setCards(feed);
       setLiked(await myLikes(uid, posts.map((p) => p.id)));
@@ -95,6 +98,24 @@ function CardView({ c, uid, liked, setLiked, down, setDown }: { c: FeedCard; uid
     case 'friend': return <div className="box col" style={{ height: '100%', alignItems: 'center', justifyContent: 'center' }}><Seal ch={c.seal} size={90} /><h2>{c.text}</h2></div>;
     case 'sponsor': return <Sponsor />;
     case 'paywall': return <Paywall />;
+    case 'best': return <div style={{ height: '100%', position: 'relative' }}><span className="chip chip-seal" style={{ position: 'absolute', top: 20, right: 20, zIndex: 2 }}>Câu nhớ hay nhất hôm qua</span><PostCard post={c.post} uid={uid} liked={liked} setLiked={setLiked} down={down} setDown={setDown} /></div>;
+    case 'wotd': return (
+      <div className="col" style={{ height: '100%', alignItems: 'center', justifyContent: 'center', gap: 12, background: 'var(--ink)', color: 'var(--paper)', padding: 30 }}>
+        <span className="chip chip-seal">Từ của ngày</span>
+        <div className="han" style={{ fontSize: 96 }}>{c.word.word}</div>
+        <b style={{ fontSize: 26 }}>{c.word.pinyin}</b>
+        <span style={{ fontSize: 18, opacity: 0.85 }}>{c.word.hanviet} · {c.word.meaning}</span>
+        <button className="btn btn-soft" onClick={(e) => { e.stopPropagation(); speak(c.word.word); }}>🔊 Nghe</button>
+      </div>
+    );
+    case 'live': return (
+      <div className="col" style={{ height: '100%', alignItems: 'center', justifyContent: 'center', gap: 12, padding: 30, textAlign: 'center' }}>
+        <span className="chip chip-seal">Phòng thi Live</span>
+        <h2 style={{ margin: 0, fontSize: 30 }}>Tối nay 20:00, 30 câu, 10 phút</h2>
+        <p className="muted" style={{ margin: 0 }}>Đấu nhanh với tối đa 50 người. Đúng và nhanh thì lên Bảng vàng.</p>
+        <Link href="/phong-thi" className="btn btn-primary">Vào phòng</Link>
+      </div>
+    );
   }
 }
 
@@ -164,6 +185,7 @@ function ReviewCard({ card, ch, uid }: { card: CardRow; ch?: Character; uid: str
 function PostCard({ post, uid, liked, setLiked, down, setDown }: { post: Post; uid: string; liked: Set<string>; setLiked: (s: Set<string>) => void; down: Set<string>; setDown: (s: Set<string>) => void }) {
   const isDown = down.has(post.id);
   const [reported, setReported] = useState(false);
+  const [toneOn, setToneOn] = useState(false);
   const isLiked = liked.has(post.id);
   const [count, setCount] = useState(post.like_count);
   const [burst, setBurst] = useState(0);
@@ -179,16 +201,23 @@ function PostCard({ post, uid, liked, setLiked, down, setDown }: { post: Post; u
     <div onClick={() => { const n = Date.now(); if (n - last.current < 320) like(true); last.current = n; }}
       style={{ height: '100%', background: post.kind === 'video' ? 'linear-gradient(170deg,#3a3129,#1f1a16)' : 'var(--paper-2)', color: post.kind === 'video' ? '#f6f1e7' : 'var(--ink)', padding: '90px 90px 30px 26px', position: 'relative' }}>
       {burst > 0 && <span key={burst} style={{ position: 'absolute', left: '50%', top: '42%', width: 150, height: 150, margin: '-75px 0 0 -75px', borderRadius: '50%', background: 'var(--seal)', animation: 'blot .7s cubic-bezier(.2,.9,.3,1) both', pointerEvents: 'none' }} />}
-      <span className="chip">{post.promo ? 'Quảng bá lớp học' : post.hanzi ? `Câu nhớ cho ${post.hanzi}` : 'Bài đăng'}{post.is_lucbat ? ' · Chuẩn lục bát' : ''}</span>
+      <span className="chip">{post.promo ? 'Quảng bá lớp học' : post.kind === 'lesson' ? 'Bài mini' : post.hanzi ? `Câu nhớ cho ${post.hanzi}` : 'Bài đăng'}{post.is_lucbat ? ' · Chuẩn lục bát' : ''}</span>
       {post.hanzi && <div className="han" style={{ fontSize: 110, margin: '20px 0 10px' }}>{post.hanzi}</div>}
       {post.lines?.length ? <p className="poem" style={{ fontSize: 26, lineHeight: 1.35 }}>{post.lines[0]}<br />{post.lines[1]}</p> : post.body && <p style={{ fontSize: 18, lineHeight: 1.5 }}>{post.body}</p>}
       <PostMedia post={post} inFeed />
+      {post.kind === 'voice' && <div style={{ marginTop: 8 }}><ToneVoteButton post={post} on={toneOn} onChange={setToneOn} /></div>}
       {post.url && <a href={post.url} target="_blank" rel="noopener noreferrer nofollow" className="chip" onClick={(e) => e.stopPropagation()}>Mở link ↗</a>}
       <div style={{ position: 'absolute', left: 26, right: 90, bottom: 30, fontSize: 15 }}><Link href={`/cau-nho/${post.id}`} onClick={(e) => e.stopPropagation()}><b>@{post.author?.handle}</b></Link></div>
       <div className="col" style={{ position: 'absolute', right: 14, bottom: 110, alignItems: 'center', gap: 16, fontSize: 12, fontWeight: 600 }}>
         <button onClick={(e) => { e.stopPropagation(); like(); }} aria-label="Thích" className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: isLiked ? 'var(--seal)' : 'var(--card)', color: isLiked ? '#fff6ee' : 'var(--ink)' }}>♥</button>{count}
         <Link href={`/cau-nho/${post.id}`} onClick={(e) => e.stopPropagation()} className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--card)', color: 'var(--ink)' }} aria-label="Bình luận">评</Link>{post.comment_count}
         <Link href={`/cau-nho/viet?chu=${encodeURIComponent(post.hanzi ?? '')}&remix=${post.id}`} onClick={(e) => e.stopPropagation()} className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--card)', color: 'var(--ink)' }} aria-label="Viết phiên bản">写</Link>Viết
+        <button onClick={(e) => {
+          e.stopPropagation();
+          const url = `${location.origin}/cau-nho/${post.id}`;
+          if (navigator.share) navigator.share({ title: 'Xiu', text: post.lines?.join(' / ') ?? post.body ?? 'Câu nhớ trên Xiu', url }).catch(() => {});
+          else navigator.clipboard?.writeText(url);
+        }} aria-label="Chia sẻ" className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--card)', color: 'var(--ink)' }}>↗</button>Chia sẻ
         <button onClick={async (e) => { e.stopPropagation(); const s = new Set(down); if (isDown) s.delete(post.id); else s.add(post.id); setDown(s); await toggleDownvote(uid, post.id, isDown); }}
           aria-label="Không hữu ích" title="Không hữu ích" className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: isDown ? 'var(--ink)' : 'var(--card)', color: isDown ? 'var(--paper)' : 'var(--ink)' }}>▼</button>Không hợp
         <button onClick={async (e) => { e.stopPropagation(); if (reported) return; await report(uid, 'post', post.id, 'user_report'); setReported(true); }}

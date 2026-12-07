@@ -17,3 +17,6 @@ export function vnToday(offsetDays = 0): string {
   const d = new Date(Date.now() + 7 * 3600 * 1000 + offsetDays * 86400000);
   return d.toISOString().slice(0, 10);
 }
+
+/** Base URL of the web API. Empty on the web (same origin); the mobile app points at getxiu.com. */
+export const WEB_ORIGIN = '';

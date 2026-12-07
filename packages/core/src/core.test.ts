@@ -53,3 +53,21 @@ test('revenue split', () => {
   assert.equal(ios.channelFee, 52350);
   assert.equal(ios.platform, Math.round((349000 - 52350) * 0.3));
 });
+
+test('tone classifier reads synthetic tones', async () => {
+  const { pitchTrack, analyzeTones, scoreTones, expectedTones } = await import('./pitch');
+  const sr = 16000;
+  const lerp = (p: number[]) => (u: number) => { const k = u * (p.length - 1); const i = Math.min(p.length - 2, Math.floor(k)); return p[i] + (p[i + 1] - p[i]) * (k - i); };
+  const T: Record<number, (u: number) => number> = { 1: lerp([235, 235]), 2: lerp([175, 185, 250]), 3: lerp([180, 150, 145, 175]), 4: lerp([270, 160]) };
+  const seq = [3, 1, 2, 4, 1];
+  const parts: number[] = [];
+  for (const t of seq) {
+    const n = Math.round(sr * 0.32); let ph = 0;
+    for (let i = 0; i < n; i++) { const u = i / n; ph += (2 * Math.PI * T[t](u)) / sr; parts.push(Math.sin(Math.PI * u) ** 0.5 * (0.6 * Math.sin(ph) + 0.3 * Math.sin(2 * ph))); }
+    for (let i = 0; i < sr * 0.08; i++) parts.push(0);
+  }
+  const r = analyzeTones(pitchTrack(Float32Array.from(parts), sr), seq.length);
+  assert.deepEqual(r.detected, seq);
+  assert.equal(scoreTones([3, 3] as any, [2, 3]).score, 100);
+  assert.deepEqual(expectedTones('你好!', (h) => ({ 你: 'ni3', 好: 'hao3' } as Record<string, string>)[h]).tones, [3, 3]);
+});

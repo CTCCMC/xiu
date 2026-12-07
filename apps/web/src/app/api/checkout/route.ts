@@ -6,7 +6,7 @@ interface Order { id: string; order_code: number; amount_vnd: number; product: s
 /**
  * Starts a web payment for a class or for Pro. The user's own token creates the order (RLS and price rules
  * live in Postgres), then PayOS returns a checkout link with a VietQR code.
- * Body: { kind: 'class', classId } | { kind: 'pro', product: 'pro_month' | 'pro_year' }
+ * Body: { kind: 'class', classId } | { kind: 'pro', product: 'pro_month' | 'pro_year' } | { kind: 'cosmetic', cosmeticId, giftTo?, note? }
  */
 export async function POST(req: Request) {
   const token = req.headers.get('authorization')?.replace('Bearer ', '');
@@ -16,6 +16,8 @@ export async function POST(req: Request) {
   try {
     const order = body.kind === 'pro'
       ? await rpc<Order>('create_pro_order', { p_product: body.product }, token)
+      : body.kind === 'cosmetic'
+      ? await rpc<Order>('create_cosmetic_order', { p_cosmetic: body.cosmeticId, p_to: body.giftTo ?? null, p_note: body.note ?? null }, token)
       : await rpc<Order>('create_order', { p_class: body.classId, p_channel: 'web', p_method: 'payos', p_ref: body.ref ?? null }, token);
     if (!payosConfigured()) {
       return NextResponse.json({ order, pending: true, message: 'Cổng thanh toán chưa được cấu hình (PAYOS_*).' });

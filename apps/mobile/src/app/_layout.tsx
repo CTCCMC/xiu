@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { C } from '@/lib/theme';
+import { registerPush, usePushNavigation } from '@/lib/push';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -11,6 +12,8 @@ function Gate() {
   const { session, loading } = useAuth();
   const segments = useSegments();
   const router = useRouter();
+  usePushNavigation();
+  useEffect(() => { if (session) registerPush(session.user.id); }, [session]);
   useEffect(() => {
     if (loading) return;
     SplashScreen.hideAsync();
@@ -29,6 +32,10 @@ function Gate() {
       <Stack.Screen name="pro" options={{ presentation: 'modal' }} />
       <Stack.Screen name="lop/index" />
       <Stack.Screen name="lop/[slug]" />
+      <Stack.Screen name="phong-thi" options={{ animation: 'fade_from_bottom' }} />
+      <Stack.Screen name="ban-do" />
+      <Stack.Screen name="wrapped" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+      <Stack.Screen name="qua" />
     </Stack>
   );
 }

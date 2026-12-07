@@ -1,5 +1,5 @@
 // Builds the vertical feed: the scheduler decides what comes next, the feed decides how it looks.
-import type { Character, CardRow, Post } from './types';
+import type { Character, CardRow, DailyPick, Post } from './types';
 
 export type FeedCard =
   | { type: 'new'; char: Character }
@@ -10,7 +10,10 @@ export type FeedCard =
   | { type: 'friend'; text: string; seal: string }
   | { type: 'sponsor'; id: string }
   | { type: 'creator'; post: Post }
-  | { type: 'paywall'; reason: 'daily_limit' | 'level' };
+  | { type: 'paywall'; reason: 'daily_limit' | 'level' }
+  | { type: 'wotd'; word: NonNullable<DailyPick['word']> }
+  | { type: 'best'; post: Post }
+  | { type: 'live'; startsAt: string };
 
 export interface FeedInput {
   due: CardRow[];
@@ -22,6 +25,8 @@ export interface FeedInput {
   isPro: boolean;
   newLeftToday: number;
   daysSinceInstall: number;
+  daily?: { word: DailyPick['word']; best: Post | null } | null;
+  liveStartsAt?: string | null;
 }
 
 export const FREE_NEW_PER_DAY = 5;
@@ -34,6 +39,7 @@ export const SPONSOR_EVERY = 9;
  */
 export function buildFeed(i: FeedInput): FeedCard[] {
   const out: FeedCard[] = [];
+  if (i.daily?.word) out.push({ type: 'wotd', word: i.daily.word });
   const reviews = i.due.slice(0, 20).map((card) => ({ type: 'review' as const, card, char: i.charByHanzi.get(card.item_id) }));
   const news = i.newChars.slice(0, i.isPro ? 10 : Math.max(0, i.newLeftToday));
   const posts = [...i.posts];
@@ -53,7 +59,12 @@ export function buildFeed(i: FeedInput): FeedCard[] {
   while (r < reviews.length) out.push(reviews[r++]);
   if (posts.length) out.push({ type: 'post', post: posts.shift()! });
   if (creators.length) out.push({ type: 'creator', post: creators.shift()! });
+  if (i.daily?.best) out.push({ type: 'best', post: i.daily.best });
   out.push({ type: 'read', id: 'tet-nha-toi' });
+  if (i.liveStartsAt) {
+    const h = (new Date(i.liveStartsAt).getTime() - Date.now()) / 3600000;
+    if (h < 24 && h > -0.2) out.splice(Math.min(3, out.length), 0, { type: 'live', startsAt: i.liveStartsAt });
+  }
   if (friends.length) out.push({ type: 'friend', ...friends.shift()! });
   while (posts.length && out.length < 40) out.push({ type: 'post', post: posts.shift()! });
 

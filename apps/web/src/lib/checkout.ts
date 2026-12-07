@@ -1,7 +1,7 @@
 'use client';
 import { supabase } from './supabase';
 
-export async function startCheckout(body: { kind: 'class'; classId: string; ref?: string } | { kind: 'pro'; product: 'pro_month' | 'pro_year' }) {
+export async function startCheckout(body: { kind: 'class'; classId: string; ref?: string } | { kind: 'pro'; product: 'pro_month' | 'pro_year' } | { kind: 'cosmetic'; cosmeticId: string; giftTo?: string; note?: string }) {
   const { data } = await supabase().auth.getSession();
   const token = data.session?.access_token;
   if (!token) throw new Error('Cần đăng nhập');

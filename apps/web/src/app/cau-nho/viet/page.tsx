@@ -8,6 +8,8 @@ import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { charMap, requestModeration, uploadMedia } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
+import { hanziIn } from '@/lib/more';
+import { curveOf } from '@/lib/tone';
 
 const KINDS: { id: PostKind; label: string }[] = [
   { id: 'poem', label: 'Thơ' },
@@ -46,7 +48,14 @@ function ComposeInner() {
   const remix = params.get('remix');
   const classId = params.get('lop');
   const [ch, setCh] = useState<Character | null>(null);
-  const [kind, setKind] = useState<PostKind>('poem');
+  const [kind, setKind] = useState<PostKind>((params.get('kind') as PostKind) ?? 'poem');
+  const [files, setFiles] = useState<File[]>([]);
+  const [tagText, setTagText] = useState('');
+  const [pin, setPin] = useState(params.get('ghim') === '1');
+  const [place, setPlace] = useState('');
+  const [city, setCity] = useState('');
+  const [geo, setGeo] = useState<{ lat: number; lng: number } | null>(null);
+  const [geoMsg, setGeoMsg] = useState('');
   const [l1, setL1] = useState('');
   const [l2, setL2] = useState('');
   const [text, setText] = useState('');
@@ -62,7 +71,7 @@ function ComposeInner() {
   const meaningCues = useMemo(() => (ch?.meaning ? ch.meaning.split(' / ').slice(0, 2).map((x) => x.replace(/\(.*?\)/g, '').trim()) : []), [ch]);
   const checks = checkLucBat(l1, l2, soundCues, meaningCues);
 
-  const ready = kind === 'poem' ? (l1.trim() + l2.trim()).length > 0 : kind === 'text' ? text.trim().length > 0 : ['photo', 'video', 'voice'].includes(kind) ? !!file : /^https?:\/\//.test(url.trim());
+  const ready = kind === 'poem' ? (l1.trim() + l2.trim()).length > 0 : kind === 'text' ? text.trim().length > 0 : kind === 'photo' ? files.length > 0 && (!pin || !!geo) : ['video', 'voice'].includes(kind) ? !!file : /^https?:\/\//.test(url.trim());
 
   async function post() {
     if (!uid || !ready) return;
@@ -70,12 +79,20 @@ function ComposeInner() {
     setErr('');
     try {
       const media: { url: string; caption?: string }[] = [];
-      if (['photo', 'video', 'voice'].includes(kind) && file) {
+      if (kind === 'photo') {
+        for (const [i, f] of files.slice(0, 10).entries()) {
+          if (f.size > 20 * 1024 * 1024) throw new Error('Mỗi ảnh tối đa 20 MB');
+          const type = f.type || 'image/jpeg';
+          media.push({ url: await uploadMedia(uid, f, type, type.split('/')[1] ?? 'jpg'), caption: i === 0 ? caption : undefined });
+        }
+      } else if (['video', 'voice'].includes(kind) && file) {
         if (file.size > 100 * 1024 * 1024) throw new Error('Tệp tối đa 100 MB');
-        const type = file.type || (kind === 'voice' ? 'audio/webm' : kind === 'video' ? 'video/mp4' : 'image/jpeg');
+        const type = file.type || (kind === 'voice' ? 'audio/webm' : 'video/mp4');
         const ext = type.split('/')[1]?.split(';')[0] ?? 'bin';
-        media.push({ url: await uploadMedia(uid, file, type.split(';')[0], ext), caption });
+        const curve = kind === 'voice' ? await curveOf(file).catch(() => undefined) : undefined;
+        media.push({ url: await uploadMedia(uid, file, type.split(';')[0], ext), caption, ...(curve?.length ? { curve } : {}) });
       }
+      const tags = hanziIn(tagText + (kind === 'voice' || kind === 'video' || kind === 'photo' ? caption : ''));
       const row = {
         author_id: uid,
         hanzi: ch ? ch.hanzi : null,
@@ -87,6 +104,8 @@ function ComposeInner() {
         media,
         remix_of: remix,
         is_lucbat: kind === 'poem' && isLucBat(l1, l2),
+        tags,
+        ...(kind === 'photo' && pin && geo ? { lat: Math.round(geo.lat * 1e4) / 1e4, lng: Math.round(geo.lng * 1e4) / 1e4, place: place.trim() || null, city: city.trim() || null } : {}),
       };
       const { data, error } = await supabase().from('posts').insert(row).select('id').single();
       if (error) throw error;
@@ -128,7 +147,7 @@ function ComposeInner() {
             <label className="col" style={{ gap: 6, fontSize: 12, color: 'var(--ink-3)' }}>Câu 8 chữ: bộ phận và nghĩa
               <input className="input poem" style={{ fontSize: 20 }} value={l2} onChange={(e) => setL2(e.target.value)} /></label>
             <section className="box col" style={{ padding: 14, gap: 6 }}>
-              <div style={{ fontSize: 13, fontWeight: 700 }}>Gợi ý lục bát <span className="muted" style={{ fontWeight: 500 }}>· không bắt buộc, đạt đủ được huy hiệu "Chuẩn lục bát"</span></div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>Gợi ý lục bát <span className="muted" style={{ fontWeight: 500 }}>· không bắt buộc, đạt đủ được huy hiệu &ldquo;Chuẩn lục bát&rdquo;</span></div>
               {checks.map((c) => <div key={c.key} className="row" style={{ fontSize: 13, color: c.ok ? 'var(--ink)' : 'var(--ink-3)', gap: 8 }}><span className="chip" style={{ background: c.ok ? 'var(--teal)' : '#c9bca8', color: '#fff', padding: '1px 6px' }}>{c.ok ? '✓' : '·'}</span>{c.label}</div>)}
             </section>
           </>
@@ -138,12 +157,41 @@ function ComposeInner() {
             <textarea className="input" rows={6} maxLength={500} value={text} onChange={(e) => setText(e.target.value)} />
             <span>{text.length} / 500</span></label>
         )}
-        {(kind === 'photo' || kind === 'video') && (
+        {kind === 'photo' && (
           <>
-            <input type="file" accept={kind === 'photo' ? 'image/*' : 'video/mp4,video/quicktime,video/webm'} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            <input type="file" accept="image/*" multiple onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 10))} />
+            {files.length > 0 && (
+              <div className="row" style={{ gap: 6, overflowX: 'auto' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {files.map((f) => <img key={f.name + f.size} src={URL.createObjectURL(f)} alt="" style={{ width: 88, height: 88, objectFit: 'cover', borderRadius: 10 }} />)}
+              </div>
+            )}
+            <span className="muted" style={{ fontSize: 12 }}>Tối đa 10 ảnh: biển hiệu, thực đơn, ghi chú tay.</span>
+            <input className="input" placeholder="Chú thích: ảnh tự vẽ, ghi chú tay, biển hiệu thật..." value={caption} onChange={(e) => setCaption(e.target.value)} />
+            <label className="row" style={{ gap: 8 }}><input type="checkbox" checked={pin} onChange={(e) => setPin(e.target.checked)} /> Ghim lên Bản đồ chữ</label>
+            {pin && (
+              <div className="box col" style={{ padding: 12, gap: 8 }}>
+                <div className="row" style={{ gap: 8 }}>
+                  <button type="button" className="btn btn-dark" onClick={() => {
+                    setGeoMsg('Đang lấy vị trí...');
+                    navigator.geolocation?.getCurrentPosition((g) => { setGeo({ lat: g.coords.latitude, lng: g.coords.longitude }); setGeoMsg(''); }, () => setGeoMsg('Không lấy được vị trí. Hãy cho phép trình duyệt truy cập vị trí.'));
+                  }}>Dùng vị trí hiện tại</button>
+                  {geo && <span className="chip chip-teal">Đã có vị trí</span>}
+                </div>
+                {geoMsg && <span className="muted">{geoMsg}</span>}
+                <input className="input" placeholder="Tên chỗ, ví dụ Chùa Bà Thiên Hậu" maxLength={80} value={place} onChange={(e) => setPlace(e.target.value)} />
+                <input className="input" placeholder="Thành phố" maxLength={40} value={city} onChange={(e) => setCity(e.target.value)} />
+                <span className="muted" style={{ fontSize: 12 }}>Vị trí được làm tròn khoảng 10 mét. Chỉ ghim biển hiệu và nơi công cộng, không ghim nhà riêng.</span>
+              </div>
+            )}
+          </>
+        )}
+        {kind === 'video' && (
+          <>
+            <input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             {file && kind === 'video' && <video src={URL.createObjectURL(file)} controls style={{ maxWidth: '100%', borderRadius: 12 }} />}
-            <input className="input" placeholder={kind === 'photo' ? 'Chú thích: ảnh tự vẽ, ghi chú tay, biển hiệu thật...' : 'Chú thích video: bạn dạy hay kể gì?'} value={caption} onChange={(e) => setCaption(e.target.value)} />
-            {kind === 'video' && <span className="muted" style={{ fontSize: 12 }}>Video dọc, tối đa 90 giây và 100 MB.</span>}
+            <input className="input" placeholder="Chú thích video: bạn dạy hay kể gì?" value={caption} onChange={(e) => setCaption(e.target.value)} />
+            <span className="muted" style={{ fontSize: 12 }}>Video dọc, tối đa 90 giây và 100 MB.</span>
           </>
         )}
         {kind === 'voice' && (
@@ -158,6 +206,12 @@ function ComposeInner() {
             <input className="input" placeholder="https://... (TikTok, YouTube, bài hát, bài viết)" value={url} onChange={(e) => setUrl(e.target.value)} />
             <input className="input" placeholder="Vì sao link này giúp nhớ?" value={caption} onChange={(e) => setCaption(e.target.value)} />
           </>
+        )}
+        {['photo', 'video', 'voice', 'text'].includes(kind) && (
+          <label className="col" style={{ gap: 6, fontSize: 12, color: 'var(--ink-3)' }}>Chữ trong bài (người xem bấm để tra, hoặc bấm Ôn để thêm vào lịch ôn)
+            <input className="input han" style={{ fontSize: 20 }} placeholder="Ví dụ: 饭店 欢迎" value={tagText} onChange={(e) => setTagText(e.target.value)} />
+            <span>Chữ Hán trong chú thích được gắn tự động. Đã có: {hanziIn(tagText + caption).join(' ') || 'chưa có'}</span>
+          </label>
         )}
         {err && <div className="chip chip-seal">{err}</div>}
         <p className="muted" style={{ fontSize: 12, lineHeight: 1.5 }}>Thơ, đoạn văn, ảnh hay link đều được thích, bình luận và tính điểm Sáng tác (+1 mỗi lượt thích, +3 khi có người dùng câu của bạn). Câu được thích nhiều nhất tuần được xem xét làm câu mặc định (+50). <Link href="/quy-dinh">Quy định cộng đồng</Link></p>

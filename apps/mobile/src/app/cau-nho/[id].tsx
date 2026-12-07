@@ -1,12 +1,14 @@
 import type { Post } from '@xiu/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { FlatList, Image, KeyboardAvoidingView, Linking, Platform, Pressable, Share, TextInput, View } from 'react-native';
+import { FlatList, KeyboardAvoidingView, Linking, Platform, Pressable, Share, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { comments as loadComments, getPost, myLikes, report, toggleLike, usePost as adoptPost } from '@/lib/data';
 import { supabase, WEB_ORIGIN } from '@/lib/supabase';
 import { C } from '@/lib/theme';
+import { PostMedia } from '@/ui/media';
+import { ToneVote } from '@/ui/extras';
 import { Btn, Chip, Seal, T, styles, tap } from '@/ui';
 
 export default function PostScreen() {
@@ -14,6 +16,7 @@ export default function PostScreen() {
   const { session } = useAuth();
   const uid = session?.user.id;
   const [post, setPost] = useState<Post | null>(null);
+  const [toneOn, setToneOn] = useState(false);
   const [liked, setLiked] = useState(false);
   const [list, setList] = useState<Awaited<ReturnType<typeof loadComments>>>([]);
   const [body, setBody] = useState('');
@@ -41,7 +44,8 @@ export default function PostScreen() {
         {post.hanzi && <T han style={{ fontSize: 64 }}>{post.hanzi}</T>}
         <View style={{ flex: 1, gap: 8 }}>
           {post.lines?.length ? <T style={{ fontSize: 22, fontStyle: 'italic', lineHeight: 30 }}>{post.lines[0]}{'\n'}{post.lines[1]}</T> : post.body ? <T style={{ fontSize: 17, lineHeight: 25 }}>{post.body}</T> : null}
-          {post.media?.map((m) => <Image key={m.url} source={{ uri: m.url }} style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />)}
+          <PostMedia post={post} />
+          <ToneVote post={post} on={toneOn} onChange={setToneOn} />
           {post.url && <Pressable onPress={() => Linking.openURL(post.url!)}><Chip text="Mở link ↗" tone="teal" /></Pressable>}
           {post.is_lucbat && <Chip text="Chuẩn lục bát" tone="teal" />}
         </View>

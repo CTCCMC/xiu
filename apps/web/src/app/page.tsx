@@ -140,14 +140,18 @@ function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean;
 }
 
 function ExamCountdown() {
-  const exam = new Date('2026-12-13T00:00:00+07:00');
+  const { profile } = useAuth();
+  if (!profile?.exam_date) {
+    return <Link href="/toi#ngay-thi" className="box col" style={{ padding: 16, gap: 4, textDecoration: 'none' }}><b>Bạn sắp thi HSK?</b><span className="muted" style={{ fontSize: 13 }}>Đặt ngày thi để Xiu đếm ngược cùng bạn.</span></Link>;
+  }
+  const exam = new Date(profile.exam_date + 'T00:00:00+07:00');
   const days = Math.ceil((exam.getTime() - Date.now()) / 86400000);
   if (days < 0) return null;
   return (
-    <div className="box col" style={{ padding: 16, gap: 6 }}>
-      <div style={{ fontSize: 14, fontWeight: 700 }}>Thi HSK 3.0 đầu tiên · 13/12</div>
-      <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--seal)' }}>còn {days} ngày</div>
-    </div>
+    <Link href="/toi#ngay-thi" className="box col" style={{ padding: 16, gap: 6, textDecoration: 'none' }}>
+      <div style={{ fontSize: 14, fontWeight: 700 }}>Ngày thi HSK · {exam.toLocaleDateString('vi-VN')}</div>
+      <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--seal)' }}>{days === 0 ? 'Hôm nay! Cố lên' : `còn ${days} ngày`}</div>
+    </Link>
   );
 }
 

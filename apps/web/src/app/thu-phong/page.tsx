@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
+import { groupProgress, nudge, openChest } from '@/lib/more';
 
 interface Group { id: string; name: string; seal_char: string; weekly_goal: number; invite_code: string; owner: string }
 interface Member { user_id: string; profile: { handle: string; display_name: string; seal_char: string }; today: boolean; weekCards: number }
@@ -100,7 +101,7 @@ export default function GroupsPage() {
                     <span style={{ fontSize: 11, color: m.today ? '#7fd1c4' : 'var(--gold)' }}>{m.today ? 'Đã học' : 'Chưa học'}</span>
                     {!m.today && m.user_id !== uid && (
                       <button className="btn" style={{ height: 28, padding: '0 8px', fontSize: 11, background: 'var(--flame)', color: '#fff6ee' }} disabled={nudged.has(m.user_id)}
-                        onClick={async () => { await supabase().from('nudges').insert({ from_user: uid, to_user: m.user_id, context: 'group' }); setNudged(new Set([...nudged, m.user_id])); }}>{nudged.has(m.user_id) ? 'Đã nhắc' : 'Nhắc'}</button>
+                        onClick={async () => { await nudge(uid!, m.user_id, 'group'); setNudged(new Set([...nudged, m.user_id])); }}>{nudged.has(m.user_id) ? 'Đã nhắc' : 'Nhắc'}</button>
                     )}
                   </div>
                 ))}
@@ -109,7 +110,7 @@ export default function GroupsPage() {
             <div className="box col" style={{ padding: 16, gap: 8 }}>
               <div className="row" style={{ justifyContent: 'space-between' }}><b>Mục tiêu tuần: {active.weekly_goal.toLocaleString('vi-VN')} thẻ</b><span className="muted">{total.toLocaleString('vi-VN')}</span></div>
               <div style={{ height: 10, borderRadius: 5, background: 'var(--paper-2)', overflow: 'hidden' }}><div style={{ width: `${Math.min(100, (total / active.weekly_goal) * 100)}%`, height: '100%', background: 'var(--teal)' }} /></div>
-              <div className="muted" style={{ fontSize: 12 }}>Đạt mục tiêu: cả nhóm mở Rương Thư phòng.</div>
+              <Chest groupId={active.id} />
             </div>
           </>
         )}
@@ -120,5 +121,29 @@ export default function GroupsPage() {
         {msg && <span className="muted">{msg}</span>}
       </div>
     </Shell>
+  );
+}
+
+function Chest({ groupId }: { groupId: string }) {
+  const [p, setP] = useState<{ cards: number; goal: number; opened: boolean } | null>(null);
+  const [msg, setMsg] = useState('');
+  const [pop, setPop] = useState(false);
+  useEffect(() => { groupProgress(groupId).then(setP); }, [groupId]);
+  if (!p) return null;
+  if (p.opened) return <div className="chip chip-teal" style={{ alignSelf: 'flex-start' }}>Đã mở rương tuần này. Hẹn tuần sau!</div>;
+  const ready = p.cards >= p.goal;
+  return (
+    <div className="row" style={{ gap: 10, alignItems: 'center' }}>
+      <span style={{ fontSize: 34, display: 'inline-block', transform: pop ? 'scale(1.4) rotate(-8deg)' : 'none', transition: 'transform .4s cubic-bezier(.2,.9,.3,1.4)' }} aria-hidden>{ready ? '🎁' : '🔒'}</span>
+      {ready ? (
+        <button className="btn btn-primary" onClick={async () => {
+          const r = await openChest(groupId);
+          setPop(true);
+          setMsg(r === 'ok' ? 'Mở rương! Mỗi người +2 băng giữ chuỗi và Khung Thư phòng.' : r === 'already_opened' ? 'Rương đã được mở.' : 'Chưa đủ mục tiêu.');
+          setTimeout(() => groupProgress(groupId).then(setP), 1500);
+        }}>Mở Rương Thư phòng</button>
+      ) : <span className="muted" style={{ fontSize: 12 }}>Còn {(p.goal - p.cards).toLocaleString('vi-VN')} thẻ nữa để cả nhóm mở Rương: +2 băng giữ chuỗi mỗi người và Khung Thư phòng.</span>}
+      {msg && <span className="chip">{msg}</span>}
+    </div>
   );
 }

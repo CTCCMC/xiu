@@ -5,6 +5,7 @@ import { STREAK_MILESTONES } from '@xiu/core';
 import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
+import { nudge } from '@/lib/more';
 
 interface Pair { id: string; status: string; partner: { id: string; handle: string; display_name: string; seal_char: string }; days: number; partnerToday: boolean; incoming: boolean }
 
@@ -90,7 +91,7 @@ export default function StreakPage() {
                 {p.incoming && <button className="btn btn-primary" onClick={async () => { await supabase().from('pair_streaks').update({ status: 'active', started_on: vnToday() }).eq('id', p.id); load(); }}>Nhận</button>}
                 {p.status === 'active' && !p.partnerToday && (
                   <button className="btn btn-primary" disabled={nudged.has(p.partner.id)} onClick={async () => {
-                    await supabase().from('nudges').insert({ from_user: uid, to_user: p.partner.id, context: 'pair' });
+                    await nudge(uid!, p.partner.id, 'pair');
                     setNudged(new Set([...nudged, p.partner.id]));
                   }}>{nudged.has(p.partner.id) ? 'Đã nhắc' : `Nhắc ${p.partner.display_name.split(' ').pop()}`}</button>
                 )}
