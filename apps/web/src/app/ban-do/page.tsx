@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Map as LMap, LayerGroup } from 'leaflet';
 import type { Post } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { MAP_PLACES, mapPosts } from '@/lib/more';
 
@@ -50,17 +51,12 @@ export default function SignMapPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ gap: 12 }}>
-        <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-          <div className="col" style={{ gap: 2 }}>
-            <h1 style={{ margin: 0 }}>Bản đồ chữ</h1>
-            <span className="muted">Chữ Hán thật trên phố Việt Nam: biển hiệu, câu đối, thực đơn. Chụp, ghim, học.</span>
-          </div>
-          <Link className="btn btn-primary" href="/cau-nho/viet?kind=photo&ghim=1">Ghim biển hiệu</Link>
-        </div>
+      <div className="page page-wide">
+        <PageHeader title="Bản đồ chữ" sub="Chữ Hán thật trên phố Việt Nam: biển hiệu, câu đối, thực đơn. Chụp, ghim, học."
+          actions={<Link className="btn btn-primary" href="/cau-nho/viet?kind=photo&ghim=1">Ghim biển hiệu</Link>} />
         <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-          {MAP_PLACES.map((p) => <button key={p.name} className="chip" onClick={() => go(p)} style={{ cursor: 'pointer', border: 0 }}>{p.name}</button>)}
-          <button className="chip" style={{ cursor: 'pointer', border: 0 }} onClick={() => navigator.geolocation?.getCurrentPosition((g) => map.current?.setView([g.coords.latitude, g.coords.longitude], 16))}>Gần tôi</button>
+          {MAP_PLACES.map((p) => <button key={p.name} className="chip chip-lg" onClick={() => go(p)}>{p.name}</button>)}
+          <button className="chip chip-lg chip-teal" onClick={() => navigator.geolocation?.getCurrentPosition((g) => map.current?.setView([g.coords.latitude, g.coords.longitude], 16))}>Gần tôi</button>
         </div>
         <div className="row" style={{ gap: 16, alignItems: 'stretch', flexWrap: 'wrap' }}>
           <div ref={setNode} style={{ flex: '1 1 520px', height: 560, borderRadius: 16, overflow: 'hidden', zIndex: 0 }} />
@@ -91,7 +87,7 @@ export default function SignMapPage() {
 function Spot({ post, onClose }: { post: Post; onClose: () => void }) {
   return (
     <div className="box col rise" style={{ padding: 14, gap: 10 }}>
-      <button className="btn btn-soft" onClick={onClose} style={{ alignSelf: 'flex-start' }}>← Danh sách</button>
+      <button className="btn btn-soft btn-sm" onClick={onClose} style={{ alignSelf: 'flex-start' }}>← Danh sách</button>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {post.media?.map((m) => <img key={m.url} src={m.url} alt={m.caption ?? ''} style={{ width: '100%', borderRadius: 12 }} />)}
       <b>{post.place ?? 'Biển hiệu'}{post.city ? `, ${post.city}` : ''}</b>

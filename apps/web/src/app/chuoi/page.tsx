@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { STREAK_MILESTONES } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
@@ -62,7 +63,8 @@ export default function StreakPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ maxWidth: 760, gap: 16 }}>
+      <div className="page">
+        <PageHeader title="Chuỗi ngày" sub="Học mỗi ngày để giữ lửa, một mình hoặc cùng bạn." />
         <div className="col" style={{ borderRadius: 22, background: 'var(--ink)', color: 'var(--paper)', padding: 22 }}>
           <div className="row"><Flame size={58} /><div className="grow"><div style={{ fontSize: 44, fontWeight: 700, lineHeight: 1 }}>{streak}</div><div style={{ color: '#cbbfaf' }}>ngày liên tục{next ? ` · còn ${next.days - streak} ngày tới ${next.reward}` : ''}</div></div>
             <button className="btn" style={{ background: '#dceaf2', color: '#1e5a7a' }} onClick={freeze}>Đóng băng ({profile?.streak_freezes ?? 0})</button></div>
@@ -79,7 +81,7 @@ export default function StreakPage() {
         </div>
 
         <section className="col">
-          <h2 style={{ margin: 0, fontSize: 16 }}>Chuỗi đôi</h2>
+          <h2 className="section-title">Chuỗi đôi</h2>
           <div className="box">
             {pairs.length === 0 && <p className="muted" style={{ padding: '0 16px' }}>Chưa có chuỗi đôi. Mời một người bạn bên dưới.</p>}
             {pairs.map((p) => (
@@ -110,7 +112,7 @@ export default function StreakPage() {
         </Link>
 
         <section>
-          <h2 style={{ margin: '0 0 8px', fontSize: 16 }}>Mốc thưởng</h2>
+          <h2 className="section-title">Mốc thưởng</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
             {STREAK_MILESTONES.map((m) => {
               const got = streak >= m.days;

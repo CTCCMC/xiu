@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { formatVnd } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { startCheckout } from '@/lib/checkout';
@@ -36,13 +37,13 @@ export default function GiftsPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ gap: 18, maxWidth: 760 }}>
-        <h1 style={{ margin: 0 }}>Quà và con dấu</h1>
+      <div className="page">
+        <PageHeader title="Quà và con dấu" sub="Tặng bạn bè, đổi con dấu, xem đồ đã mở khoá." />
         {fresh.length > 0 && <div className="box rise" style={{ padding: 16, background: 'var(--gold)' }}>🎉 Bạn vừa mở khoá: <b>{fresh.map(nameOf).join(', ')}</b></div>}
 
         {gifts.length > 0 && (
           <section className="col" style={{ gap: 8 }}>
-            <h2 style={{ margin: 0, fontSize: 18 }}>Quà nhận được</h2>
+            <h2 className="section-title">Quà nhận được</h2>
             {gifts.map((g) => (
               <div key={g.id} className="box row" style={{ padding: 12, gap: 10, outline: g.seen_at ? undefined : '2px solid var(--seal)' }}>
                 <Seal ch={g.from?.seal_char ?? '友'} size={36} />
@@ -57,7 +58,7 @@ export default function GiftsPage() {
         )}
 
         <section className="box col" style={{ padding: 16, gap: 10 }}>
-          <h2 style={{ margin: 0, fontSize: 18 }}>Tặng bạn bè</h2>
+          <h2 className="section-title">Tặng bạn bè</h2>
           {fr.length === 0 ? <span className="muted">Theo dõi nhau, mở chuỗi đôi hoặc vào chung Thư phòng để tặng quà.</span> : (
             <>
               <select className="input" value={to} onChange={(e) => setTo(e.target.value)}>
@@ -65,7 +66,7 @@ export default function GiftsPage() {
                 {fr.map((f) => <option key={f.id} value={f.id}>{f.display_name} (@{f.handle})</option>)}
               </select>
               <input className="input" maxLength={120} placeholder="Lời nhắn (không bắt buộc)" value={note} onChange={(e) => setNote(e.target.value)} />
-              <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <div className="actions">
                 <button className="btn btn-dark" disabled={!to} onClick={async () => {
                   const r = await sendFreeze(to, note);
                   setMsg(r === 'ok' ? 'Đã tặng 1 băng giữ chuỗi.' : GIFT_ERR[r] ?? r);
@@ -79,7 +80,7 @@ export default function GiftsPage() {
         </section>
 
         <section className="col" style={{ gap: 10 }}>
-          <h2 style={{ margin: 0, fontSize: 18 }}>Tủ đồ</h2>
+          <h2 className="section-title">Tủ đồ</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 10 }}>
             {all.map((c) => {
               const own = owned.has(c.id) || c.price_vnd === 0;
@@ -92,13 +93,13 @@ export default function GiftsPage() {
                   <span className="muted" style={{ fontSize: 12 }}>{c.kind === 'seal' ? 'Con dấu' : c.kind === 'frame' ? 'Khung' : 'Giao diện'}</span>
                   {own ? (
                     current(c) ? <span className="chip chip-teal">Đang dùng</span>
-                      : <button className="btn btn-soft" onClick={async () => { await equip(uid!, c); refresh(); }}>Dùng</button>
+                      : <button className="btn btn-soft btn-sm btn-block" onClick={async () => { await equip(uid!, c); refresh(); }}>Dùng</button>
                   ) : c.price_vnd ? (
-                    <div className="row" style={{ gap: 6 }}>
-                      <button className="btn btn-primary" onClick={() => startCheckout({ kind: 'cosmetic', cosmeticId: c.id }).then((r) => r.message && setMsg(r.message)).catch((e) => setMsg(e.message))}>{formatVnd(c.price_vnd)}</button>
+                    <div className="row" style={{ gap: 6, width: '100%' }}>
+                      <button className="btn btn-primary btn-sm btn-block" onClick={() => startCheckout({ kind: 'cosmetic', cosmeticId: c.id }).then((r) => r.message && setMsg(r.message)).catch((e) => setMsg(e.message))}>{formatVnd(c.price_vnd)}</button>
                     </div>
                   ) : <span className="muted" style={{ fontSize: 12 }}>Mở khoá: {EARN_LABEL[c.earned_by ?? ''] ?? c.earned_by}</span>}
-                  {!!c.price_vnd && to && <button className="btn btn-dark" onClick={() => startCheckout({ kind: 'cosmetic', cosmeticId: c.id, giftTo: to, note }).then((r) => r.message && setMsg(r.message)).catch((e) => setMsg(e.message))}>Tặng {fr.find((f) => f.id === to)?.display_name}</button>}
+                  {!!c.price_vnd && to && <button className="btn btn-dark btn-sm btn-block" onClick={() => startCheckout({ kind: 'cosmetic', cosmeticId: c.id, giftTo: to, note }).then((r) => r.message && setMsg(r.message)).catch((e) => setMsg(e.message))}>Tặng {fr.find((f) => f.id === to)?.display_name}</button>}
                 </div>
               );
             })}

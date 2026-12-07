@@ -9,7 +9,7 @@ import { gradeItem } from '@/lib/data';
 import { addTagsToReviews, hanziIn, toggleToneVote } from '@/lib/more';
 import { C } from '@/lib/theme';
 import { scoreReading, type ReadAlong } from '@/lib/tone';
-import { Btn, T, tap } from '@/ui';
+import { Btn, Pill, T, tap } from '@/ui';
 
 const MARK = ['', 'ˉ', 'ˊ', 'ˇ', 'ˋ', '·'];
 
@@ -37,19 +37,12 @@ export function TagBar({ post, dark }: { post: Post; dark?: boolean }) {
   if (!post.tags?.length) return null;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-      {post.tags.map((h) => (
-        <Pressable key={h} onPress={() => router.push(`/hoc/${encodeURIComponent(h)}`)} style={{ backgroundColor: dark ? '#3A3129' : C.paper2, borderRadius: 999, paddingHorizontal: 10, height: 32, justifyContent: 'center' }}>
-          <Text style={{ fontSize: 18, fontFamily: 'serif', color: dark ? '#F6F1E7' : C.ink }}>{h}</Text>
-        </Pressable>
-      ))}
+      {post.tags.map((h) => <Pill key={h} han tone={dark ? 'glass' : 'plain'} text={h} onPress={() => router.push(`/hoc/${encodeURIComponent(h)}`)} />)}
       {session && (
-        <Pressable onPress={async () => {
-          tap();
+        <Btn size="sm" kind={dark ? 'soft' : 'dark'} title="Ôn" onPress={async () => {
           const r = await addTagsToReviews(session.user.id, isPro, post.tags!);
           setMsg(r.added ? `+${r.added} chữ vào ôn tập` : r.skipped ? 'Hết lượt chữ mới hôm nay' : 'Đã học rồi');
-        }} style={{ backgroundColor: C.ink, borderRadius: 999, paddingHorizontal: 14, height: 32, justifyContent: 'center' }}>
-          <Text style={{ color: '#F6F1E7', fontWeight: '700' }}>Ôn</Text>
-        </Pressable>
+        }} />
       )}
       {!!msg && <Text style={{ color: dark ? '#cbbfaf' : C.ink3, fontSize: 12 }}>{msg}</Text>}
     </View>
@@ -79,7 +72,7 @@ export function ReadAlongButton({ text }: { text: string }) {
   }
   return (
     <View style={{ gap: 8 }}>
-      {st.isRecording ? <Btn title="■ Dừng và chấm" onPress={stop} /> : <Btn kind="soft" title={busy ? 'Đang chấm thanh...' : '🎙 Đọc cùng'} disabled={busy} onPress={start} />}
+      {st.isRecording ? <Btn size="sm" block={false} title="■ Dừng và chấm" onPress={stop} /> : <Btn size="sm" block={false} kind="soft" title={busy ? 'Đang chấm thanh...' : '🎙 Đọc cùng'} disabled={busy} onPress={start} />}
       {!!err && <T style={{ color: C.ink3, fontSize: 13 }}>{err}</T>}
       {res && (
         <View style={{ backgroundColor: C.card, borderRadius: 14, padding: 12, gap: 8 }}>
@@ -103,10 +96,7 @@ export function ToneVote({ post, on, onChange }: { post: Post; on: boolean; onCh
   const { session } = useAuth();
   if (post.kind !== 'voice' || !session || session.user.id === post.author_id) return null;
   return (
-    <Pressable onPress={async () => { tap(); onChange(!on); await toggleToneVote(session.user.id, post.id, on); }}
-      style={{ alignSelf: 'flex-start', backgroundColor: on ? C.ink : C.paper2, borderRadius: 999, paddingHorizontal: 14, height: 36, justifyContent: 'center' }}>
-      <Text style={{ color: on ? C.paper : C.ink, fontWeight: '700' }}>Chuẩn thanh {(post.tone_count ?? 0) + (on ? 1 : 0)}</Text>
-    </Pressable>
+    <Btn size="sm" block={false} kind={on ? 'dark' : 'soft'} title={`Chuẩn thanh ${(post.tone_count ?? 0) + (on ? 1 : 0)}`} onPress={async () => { onChange(!on); await toggleToneVote(session.user.id, post.id, on); }} />
   );
 }
 
@@ -119,7 +109,7 @@ export function MiniLesson({ cards }: { cards: MiniCard[] }) {
     <View style={{ alignItems: 'center', gap: 8, padding: 12 }}>
       <T style={{ fontSize: 22, fontWeight: '700' }}>Xong bài mini!</T>
       <T>Đúng {right}/{cards.length} câu. Các chữ đã vào lịch ôn.</T>
-      <Btn kind="soft" title="Làm lại" onPress={() => { setI(0); setPick(null); setRight(0); }} />
+      <Btn size="sm" kind="soft" title="Làm lại" onPress={() => { setI(0); setPick(null); setRight(0); }} />
     </View>
   );
   const c = cards[i];
@@ -135,13 +125,13 @@ export function MiniLesson({ cards }: { cards: MiniCard[] }) {
             <Pressable key={k} disabled={pick != null} onPress={() => {
               setPick(k); const ok = k === c.answer; tap(ok ? 'success' : 'warn'); if (ok) setRight((r) => r + 1);
               if (session) gradeItem(session.user.id, 'char', c.hanzi, ok ? 3 : 1, { mode: 'mini', correct: ok }).catch(() => {});
-            }} style={{ width: '48%', minHeight: 52, borderRadius: 14, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', padding: 8 }}>
+            }} style={{ width: '48%', minHeight: 56, borderRadius: 14, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', padding: 8 }}>
               <Text style={{ color: bg === C.card ? C.ink : '#fff', fontWeight: '600', textAlign: 'center' }}>{o}</Text>
             </Pressable>
           );
         })}
       </View>
-      {pick != null && (<>{!!c.explain && <T>{c.explain}</T>}<Btn title="Tiếp" onPress={() => { setI(i + 1); setPick(null); }} /></>)}
+      {pick != null && (<>{!!c.explain && <T>{c.explain}</T>}<Btn block title="Tiếp" onPress={() => { setI(i + 1); setPick(null); }} /></>)}
     </View>
   );
 }

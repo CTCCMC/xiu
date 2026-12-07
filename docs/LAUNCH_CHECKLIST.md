@@ -12,6 +12,8 @@ Everything below needs Michael's accounts, money or a legal entity. The code is 
   - `ANTHROPIC_API_KEY` = for AI moderation of posts (optional `MODERATION_MODEL`, default claude-haiku-5-5)
   - `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY`
   - `REVENUECAT_WEBHOOK_AUTH`
+  - `OPENAI_API_KEY` = for video subtitles (speech to text, about USD 0.006 per minute of video; optional `STT_MODEL`)
+  - `MEDIA_MODEL` = optional, Claude model for subtitles translation and reading text in photos (default claude-sonnet-5-5)
   - `CRON_SECRET` = any long random string (Vercel sends it to the push cron jobs in `vercel.json`)
   - `EXPO_ACCESS_TOKEN` = optional, from expo.dev, if you turn on enhanced push security
 - [ ] Add domain getxiu.com (and redirect getxiu.app to it).
@@ -53,6 +55,7 @@ Everything below needs Michael's accounts, money or a legal entity. The code is 
 - [ ] Phòng thi Live runs every Sunday 20:00 automatically. Rooms hold 50; extra players open a new room. Practice rooms are always available.
 - [ ] Tone scoring (Đọc cùng, Giọng đọc curve) is a rule-based beta. Have 2 or 3 native speakers record test sentences and check the scores before marketing it.
 - [ ] Seal styles are sold on the web only (Apple rule 3.1.1 would require IAP in the app). Prices: Ngọc bích 25,000đ, Đồng cổ 49,000đ, editable in the `cosmetics` table.
+- [ ] AI media: videos get timed subtitles (Chinese, pinyin, Vietnamese) and photos get tappable boxes around Chinese text a few seconds after posting. Both are labelled "Do AI nhận dạng, có thể sai". Spot-check the first 50 posts.
 - [ ] Verify creators before they can post Bài mini (admin: Quản trị, Người dạy).
 
 ## 6. Content and moderation

@@ -221,3 +221,13 @@ export async function nudge(from: string, to: string, context: 'pair' | 'group' 
   fetch(`${WEB_ORIGIN}/api/push/nudge`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token ?? ''}` }, body: JSON.stringify({ to }) }).catch(() => {});
   return true;
 }
+
+// ---------- AI media: subtitles and text in photos ----------
+/** Asks the server to add subtitles (video) or tappable text boxes (photo). Runs in the background. */
+export async function requestMediaAI(postId: string) {
+  const { data } = await supabase().auth.getSession();
+  fetch(`${WEB_ORIGIN}/api/media`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token ?? ''}` }, body: JSON.stringify({ postId }) }).catch(() => {});
+}
+export interface Sub { s: number; e: number; zh: string; py: string; vi: string }
+export interface OcrBox { zh: string; py: string; vi: string; x: number; y: number; w: number; h: number }
+export const subAt = (subs: Sub[] | undefined, t: number) => subs?.find((x) => t >= x.s && t <= x.e + 0.2) ?? null;

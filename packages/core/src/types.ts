@@ -64,7 +64,7 @@ export interface Post {
   kind: PostKind;
   body: string | null;
   lines: string[] | null;
-  media: { url: string; caption?: string; curve?: number[] }[];
+  media: { url: string; caption?: string; curve?: number[]; subs?: { s: number; e: number; zh: string; py: string; vi: string }[]; ocr?: { zh: string; py: string; vi: string; x: number; y: number; w: number; h: number }[] }[];
   url: string | null;
   is_lucbat: boolean;
   lat?: number | null;

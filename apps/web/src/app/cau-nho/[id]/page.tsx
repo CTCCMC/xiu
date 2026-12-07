@@ -69,7 +69,7 @@ export default function PostPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ maxWidth: 640, gap: 14 }}>
+      <div className="page page-narrow">
         <div className="row">
           <Seal ch={post.author?.seal_char ?? '学'} size={40} />
           <div className="grow"><b>@{post.author?.handle}</b><div className="muted" style={{ fontSize: 12 }}>{new Date(post.created_at).toLocaleDateString('vi-VN')}</div></div>
@@ -85,13 +85,13 @@ export default function PostPage() {
             {post.is_lucbat && <span className="chip chip-teal" style={{ alignSelf: 'flex-start' }}>Chuẩn lục bát</span>}
           </div>
         </div>
-        <div className="row" style={{ flexWrap: 'wrap' }}>
+        <div className="actions">
           <button className={'btn ' + (liked ? 'btn-primary' : 'btn-soft')} onClick={like}>{liked ? 'Đã thích' : 'Thích'} {post.like_count}</button>
           <button className="btn btn-soft" onClick={() => { navigator.clipboard?.writeText(window.location.href); setNote('Đã chép link'); }}>Chia sẻ</button>
           {post.hanzi && uid && <button className="btn btn-soft" disabled={used} onClick={async () => { await adoptPost(uid, post); setUsed(true); }}>{used ? 'Đang dùng câu này' : 'Dùng câu này'}</button>}
           {post.hanzi && <Link className="btn btn-soft" href={`/cau-nho/viet?chu=${encodeURIComponent(post.hanzi)}&remix=${post.id}`}>Viết phiên bản</Link>}
-          {uid && uid !== post.author_id && <button className={'btn ' + (down ? 'btn-dark' : 'btn-soft')} onClick={async () => { setDown(!down); await toggleDownvote(uid, post.id, down); }}>▼ Không hữu ích</button>}
-          {uid && uid !== post.author_id && <button className="btn btn-soft" onClick={async () => { await report(uid, 'post', post.id, 'user_report'); setNote('Đã báo cáo, cảm ơn bạn.'); }}>Báo cáo</button>}
+          {uid && uid !== post.author_id && <button className={'btn btn-sm ' + (down ? 'btn-dark' : 'btn-soft')} style={{ marginLeft: 'auto' }} onClick={async () => { setDown(!down); await toggleDownvote(uid, post.id, down); }}>▼ Không hữu ích</button>}
+          {uid && uid !== post.author_id && <button className="btn btn-soft btn-sm" onClick={async () => { await report(uid, 'post', post.id, 'user_report'); setNote('Đã báo cáo, cảm ơn bạn.'); }}>Báo cáo</button>}
           {note && <span className="muted" style={{ fontSize: 13 }}>{note}</span>}
         </div>
         <section className="box col" style={{ padding: 16 }}>

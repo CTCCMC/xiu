@@ -511,14 +511,14 @@ grant execute on function public.push_targets(text, text) to anon;
 -- Nudge push: quiet hours 22:00 to 07:00, daily cap, and people under 18 only hear from people they follow.
 create or replace function public.push_for_nudge(p_secret text, p_from uuid, p_to uuid) returns table (token text, from_name text)
 language plpgsql security definer set search_path = public as $$
-declare h int := extract(hour from now() at time zone 'Asia/Ho_Chi_Minh'); by int;
+declare h int := extract(hour from now() at time zone 'Asia/Ho_Chi_Minh'); byr int;
 begin
   perform private.check_secret(p_secret);
   if h >= 22 or h < 7 then return; end if;
   if not exists (select 1 from public.nudges n where n.from_user = p_from and n.to_user = p_to and n.day = (now() at time zone 'Asia/Ho_Chi_Minh')::date) then return; end if;
   if public.pushes_today(p_to) >= 2 then return; end if;
-  select birth_year into by from public.profiles where id = p_to;
-  if by is not null and extract(year from now())::int - by < 18
+  select birth_year into byr from public.profiles where id = p_to;
+  if byr is not null and extract(year from now())::int - byr < 18
      and not exists (select 1 from public.follows where follower = p_to and followee = p_from) then return; end if;
   return query select t.token, (select display_name from public.profiles where id = p_from) from public.push_tokens t where t.user_id = p_to;
 end $$;

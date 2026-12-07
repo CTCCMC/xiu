@@ -68,7 +68,7 @@ function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean;
       <div className="col grow" style={{ gap: 18, minWidth: 320 }}>
         <div>
           <div className="muted" style={{ fontSize: 14 }}>{scholarTitle(level)} · HSK {level}{isPro ? ' · Pro' : ''}</div>
-          <h1 style={{ margin: '2px 0 0', fontSize: 28 }}>Chào {name}, hôm nay học khoảng {Math.max(mins, 3)} phút</h1>
+          <h1 style={{ margin: '2px 0 0', fontSize: 26 }}>Chào {name}, hôm nay học khoảng {Math.max(mins, 3)} phút</h1>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
           <Link href="/on-tap" style={{ borderRadius: 18, background: 'var(--ink)', color: 'var(--paper)', padding: 20, textDecoration: 'none' }} className="col">
@@ -94,10 +94,10 @@ function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean;
         </div>
         <section className="box col" style={{ padding: 20 }}>
           <div className="row">
-            <h2 style={{ margin: 0, fontSize: 18 }} className="grow">Con đường HSK {level}</h2>
-            <div className="row" style={{ gap: 4, padding: 3, borderRadius: 10, background: 'var(--paper-2)' }} role="tablist">
+            <h2 className="section-title grow">Con đường HSK {level}</h2>
+            <div className="seg" role="tablist">
               {[1, 2].map((l) => (
-                <button key={l} role="tab" aria-selected={level === l} onClick={() => setLevel(l)} style={{ height: 30, padding: '0 12px', border: 0, borderRadius: 8, background: level === l ? 'var(--card)' : 'transparent', fontWeight: 600, cursor: 'pointer' }}>HSK {l}</button>
+                <button key={l} role="tab" aria-selected={level === l} onClick={() => setLevel(l)}>HSK {l}</button>
               ))}
             </div>
           </div>
@@ -165,7 +165,7 @@ function Landing() {
         <p className="muted" style={{ fontSize: 16, lineHeight: 1.6, margin: 0 }}>
           Học chữ Hán qua bộ phận, âm và câu nhớ lục bát. Ôn tập đúng lúc sắp quên. Lướt như mạng xã hội, giữ chuỗi cùng bạn bè. HSK 1 đến 9.
         </p>
-        <div className="row"><Link className="btn btn-primary" href="/dang-nhap">Bắt đầu miễn phí</Link><Link className="btn btn-soft" href="/lop">Xem lớp học</Link></div>
+        <div className="actions"><Link className="btn btn-primary btn-lg" href="/dang-nhap">Bắt đầu miễn phí</Link><Link className="btn btn-soft btn-lg" href="/lop">Xem lớp học</Link></div>
       </div>
     </div>
   );

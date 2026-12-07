@@ -9,7 +9,7 @@ import { supabase, WEB_ORIGIN } from '@/lib/supabase';
 import { C } from '@/lib/theme';
 import { PostMedia } from '@/ui/media';
 import { ToneVote } from '@/ui/extras';
-import { Btn, Chip, Seal, T, styles, tap } from '@/ui';
+import { Btn, Chip, IconBtn, Seal, styles, T, tap } from '@/ui';
 
 export default function PostScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -35,7 +35,7 @@ export default function PostScreen() {
   const header = (
     <View style={{ gap: 12, paddingBottom: 12 }}>
       <View style={styles.row}>
-        <Pressable onPress={() => router.back()} hitSlop={12}><T style={{ fontSize: 22 }}>‹</T></Pressable>
+        <IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} />
         <Seal ch={post.author?.seal_char ?? '学'} size={36} />
         <T style={{ fontWeight: '700', flex: 1 }}>@{post.author?.handle}</T>
         {uid && uid !== post.author_id && <Btn kind="dark" title="Theo dõi" onPress={async () => { await supabase().from('follows').insert({ follower: uid, followee: post.author_id }); setNote('Đã theo dõi'); }} />}

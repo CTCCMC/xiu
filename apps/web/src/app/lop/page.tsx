@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { formatVnd } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { supabase } from '@/lib/supabase';
 
@@ -15,9 +16,8 @@ export default function ClassesPage() {
   }, []);
   return (
     <Shell requireAuth={false}>
-      <div className="col">
-        <h1 style={{ margin: 0, fontSize: 22 }}>Lớp học</h1>
-        <p className="muted" style={{ margin: 0 }}>Lớp của người dạy đã xác minh. Mỗi bài có thẻ ôn tự vào lịch ôn tập của bạn.</p>
+      <div className="page page-wide">
+        <PageHeader title="Lớp học" sub="Lớp của người dạy đã xác minh. Mỗi bài có thẻ ôn tự vào lịch ôn tập của bạn." />
         {rows === null ? <p className="muted">Đang tải...</p> : rows.length === 0 ? (
           <div className="box" style={{ padding: 20 }}>Chưa có lớp nào đang mở. Bạn là người dạy? <Link href="/xuong">Mở lớp đầu tiên</Link></div>
         ) : (

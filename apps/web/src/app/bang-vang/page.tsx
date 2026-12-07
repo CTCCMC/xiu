@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { creatorTitle } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
@@ -46,13 +47,14 @@ export default function LeaderboardPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ maxWidth: 680 }}>
-        <h1 style={{ margin: 0, fontSize: 22 }}>Bảng vàng</h1>
-        <div className="row" role="tablist">
-          {([['week', 'Tuần'], ['friends', 'Bạn bè'], ['creators', 'Sáng tác']] as [Tab, string][]).map(([t, l]) => (
-            <button key={t} role="tab" aria-selected={tab === t} className={'btn ' + (tab === t ? 'btn-dark' : 'btn-soft')} onClick={() => setTab(t)}>{l}</button>
-          ))}
-        </div>
+      <div className="page">
+        <PageHeader title="Bảng vàng" actions={
+          <div className="seg" role="tablist">
+            {([['week', 'Tuần'], ['friends', 'Bạn bè'], ['creators', 'Sáng tác']] as [Tab, string][]).map(([t, l]) => (
+              <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{l}</button>
+            ))}
+          </div>
+        } />
         <div className="muted" style={{ fontSize: 13 }}>{tab === 'creators' ? 'Điểm Sáng tác: +1 mỗi lượt thích, +3 khi có người dùng câu của bạn, +50 khi được chọn làm mặc định.' : 'Đặt lại mỗi thứ Hai.'}</div>
         <div className="box">
           {rows.length === 0 && <p className="muted" style={{ padding: 16 }}>Chưa có ai trên bảng tuần này.</p>}

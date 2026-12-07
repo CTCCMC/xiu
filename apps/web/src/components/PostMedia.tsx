@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import type { Post } from '@xiu/core';
 import { MiniLesson, ReadAlongButton, TagBar, ToneCurve } from './Extras';
+import { OcrPhoto, SubtitledVideo } from './AiMedia';
 
 /** Renders a post's media: photos (swipeable, up to 10), video, voice with its tone curve, Bài mini, tags and class promotion. */
 export function PostMedia({ post, inFeed = false }: { post: Post; inFeed?: boolean }) {
@@ -11,17 +12,12 @@ export function PostMedia({ post, inFeed = false }: { post: Post; inFeed?: boole
     <>
       {post.kind === 'photo' && !!post.media?.length && (
         <div style={{ display: 'flex', gap: 8, overflowX: 'auto', scrollSnapType: 'x mandatory', borderRadius: 12 }}>
-          {post.media.map((p, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.url} src={p.url} alt={p.caption ?? ''} loading="lazy" style={{ flex: '0 0 100%', maxHeight: inFeed ? 380 : 620, objectFit: 'cover', borderRadius: 12, scrollSnapAlign: 'center' }} title={post.media.length > 1 ? `${i + 1}/${post.media.length}` : undefined} />
-          ))}
+          {post.media.map((p) => <OcrPhoto key={p.url} url={p.url} boxes={p.ocr} alt={p.caption} maxHeight={inFeed ? 380 : 620} />)}
         </div>
       )}
       {post.kind === 'photo' && (post.media?.length ?? 0) > 1 && <span className="muted" style={{ fontSize: 12 }}>{post.media.length} ảnh, vuốt ngang để xem</span>}
       {m && post.kind === 'video' && (
-        <video src={m.url} controls={!inFeed} autoPlay={inFeed} muted={inFeed} loop={inFeed} playsInline
-          onClick={(e) => { const v = e.currentTarget; v.muted = !v.muted; }}
-          style={{ width: '100%', maxHeight: inFeed ? 460 : 560, borderRadius: 12, background: '#000', objectFit: 'contain' }} />
+        <SubtitledVideo url={m.url} subs={m.subs} inFeed={inFeed} />
       )}
       {m && post.kind === 'voice' && (
         <div className="col" style={{ gap: 6 }} onClick={(e) => e.stopPropagation()}>

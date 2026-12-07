@@ -7,7 +7,7 @@ import { supabase, vnToday } from '@/lib/supabase';
 import { groupProgress, nudge, openChest } from '@/lib/more';
 import Animated, { BounceIn } from 'react-native-reanimated';
 import { C } from '@/lib/theme';
-import { Btn, Flame, Seal, T, styles, tap } from '@/ui';
+import { Btn, Flame, IconBtn, Seal, styles, T, tap } from '@/ui';
 
 interface Group { id: string; name: string; weekly_goal: number; invite_code: string }
 interface Member { user_id: string; seal: string; name: string; today: boolean; week: number }
@@ -64,7 +64,7 @@ export default function Groups() {
   return (
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 14 }}>
-        <View style={styles.row}><Pressable onPress={() => router.back()} hitSlop={12}><T style={{ fontSize: 22 }}>‹</T></Pressable><T style={styles.h1}>Thư phòng</T></View>
+        <View style={styles.row}><IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} /><T style={styles.h1}>Thư phòng</T></View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
           {groups.map((g) => <Btn key={g.id} kind={active?.id === g.id ? 'dark' : 'soft'} title={g.name} onPress={() => setActive(g)} />)}
         </ScrollView>

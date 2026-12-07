@@ -81,17 +81,16 @@ export default function ReviewPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ gap: 16 }}>
+      <div className="page">
         <div className="row" style={{ flexWrap: 'wrap' }}>
-          <h1 style={{ margin: 0, fontSize: 20 }}>Ôn tập</h1>
+          <h1 style={{ margin: 0, fontSize: 26 }}>Ôn tập</h1>
           <div className="grow" style={{ height: 6, borderRadius: 3, background: 'var(--paper-2)', overflow: 'hidden', minWidth: 120 }}>
             <div style={{ width: total ? `${(idx / total) * 100}%` : '0%', height: '100%', background: 'var(--seal)', transition: 'width .3s' }} />
           </div>
           <b>{Math.min(idx + 1, total)} / {total}</b>
-          <div className="row" role="tablist" style={{ gap: 4, padding: 3, borderRadius: 10, background: 'var(--paper-2)' }}>
+          <div className="seg" role="tablist">
             {MODES.map((x) => (
-              <button key={x.id} role="tab" aria-selected={mode === x.id} onClick={() => { setMode(x.id); setVal(''); setResult(null); }}
-                style={{ height: 30, padding: '0 12px', border: 0, borderRadius: 8, background: mode === x.id ? 'var(--card)' : 'transparent', fontWeight: 600, cursor: 'pointer' }}>{x.label}</button>
+              <button key={x.id} role="tab" aria-selected={mode === x.id} onClick={() => { setMode(x.id); setVal(''); setResult(null); }}>{x.label}</button>
             ))}
           </div>
         </div>
@@ -116,7 +115,7 @@ export default function ReviewPage() {
                     key={result ? 'r' + anim : 'q'} className={result && !result.ok ? 'shake' : ''}
                     style={{ width: 'min(340px, 60vw)', height: 60, borderRadius: 14, border: `2px solid ${result ? (result.ok ? 'var(--teal)' : 'var(--gold)') : 'var(--line)'}`, background: result ? (result.ok ? '#eef8f5' : '#fbf4e4') : 'var(--card)', padding: '0 20px', fontSize: 24, fontWeight: 600, textAlign: 'center', outline: 'none' }} />
                 </label>
-                {!result && <button className="btn btn-dark" style={{ height: 60 }}>Kiểm tra ↵</button>}
+                {!result && <button className="btn btn-dark btn-lg">Kiểm tra ↵</button>}
               </form>
               <div style={{ minHeight: 56, textAlign: 'center' }}>
                 {result && (

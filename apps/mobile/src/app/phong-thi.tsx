@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Share, Text, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
@@ -7,7 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { type QuizState, nextLive, quizAnswer, quizClock, quizJoin, quizState } from '@/lib/more';
 import { WEB_ORIGIN } from '@/lib/supabase';
 import { C } from '@/lib/theme';
-import { Btn, Seal, T, tap } from '@/ui';
+import { Btn, ScreenHeader, Seal, T, tap } from '@/ui';
 
 const fmt = (d: Date) => d.toLocaleString('vi-VN', { weekday: 'long', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
 
@@ -30,14 +29,14 @@ export default function LiveQuiz() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.ink }}>
       <ScrollView contentContainerStyle={{ padding: 22, gap: 14 }}>
-        <Pressable onPress={() => router.back()}><Text style={{ color: C.mute, fontSize: 16 }}>← Quay lại</Text></Pressable>
-        <Text style={{ color: C.paper, fontSize: 32, fontWeight: '800' }}>Phòng thi Live</Text>
+        <ScreenHeader dark title="Phòng thi Live" sub="Đấu nhanh chữ Hán với cả nước mỗi tối Chủ nhật." />
         <Text style={{ color: C.gold, fontWeight: '700' }}>Tối Chủ nhật, 20:00</Text>
         <Text style={{ color: C.paper, fontSize: 20, fontWeight: '700' }}>30 câu, 10 phút, tối đa 50 người một phòng</Text>
         <Text style={{ color: '#cbbfaf', lineHeight: 22 }}>Mỗi câu 15 giây. Đúng và nhanh thì điểm cao hơn. Mỗi câu đúng ở trận tuần được +2 điểm Bảng vàng.</Text>
         {next && <Text style={{ color: C.paper }}>Trận tới: <Text style={{ fontWeight: '800' }}>{fmt(new Date(next))}</Text></Text>}
-        <Btn title="Vào trận tuần" onPress={() => join(false)} />
-        <Btn kind="soft" title="Phòng luyện (bắt đầu sau 20 giây)" onPress={() => join(true)} />
+        <Btn size="lg" title="Vào trận tuần" onPress={() => join(false)} />
+        <Btn size="lg" kind="soft" title="Phòng luyện" onPress={() => join(true)} />
+        <Text style={{ color: '#cbbfaf', fontSize: 13 }}>Phòng luyện mở bất cứ lúc nào, bắt đầu sau 20 giây.</Text>
         {!!msg && <Text style={{ color: C.gold }}>{msg}</Text>}
       </ScrollView>
     </SafeAreaView>

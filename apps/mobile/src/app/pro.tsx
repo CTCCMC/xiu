@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { proPackages, restorePurchases, type ProPackage } from '@/lib/purchases';
 import { C } from '@/lib/theme';
-import { Btn, Seal, T, styles, tap } from '@/ui';
+import { Btn, IconBtn, Seal, styles, T, tap } from '@/ui';
 
 const BENEFITS = ['Không quảng cáo', 'HSK 2 đến 9', 'Chữ mới không giới hạn', 'Đọc ngắn và Nghe không giới hạn', 'Chấm thanh điệu khi đọc câu', 'Giảm 20% mọi lớp học', '2 lượt đóng băng chuỗi mỗi tuần'];
 
@@ -19,7 +19,7 @@ export default function Pro() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: C.ink }]}>
       <ScrollView contentContainerStyle={{ padding: 22, gap: 16 }}>
-        <Pressable onPress={() => router.back()} hitSlop={12}><Text style={{ color: C.paper, fontSize: 26 }}>×</Text></Pressable>
+        <IconBtn icon="✕" label="Đóng" size="sm" onPress={() => router.back()} />
         <View style={styles.row}><Seal ch="秀" size={40} /><Text style={{ color: C.paper, fontSize: 26, fontWeight: '700' }}>Xiu Pro</Text></View>
         {BENEFITS.map((b) => <Text key={b} style={{ color: '#CBBFAF', fontSize: 16 }}>✓  {b}</Text>)}
         {isPro ? <T style={{ color: '#7FD1C4', fontSize: 17, fontWeight: '700' }}>Bạn đang dùng Pro.</T> : pkgs === null ? <ActivityIndicator color={C.paper} /> : pkgs.length === 0 ? (

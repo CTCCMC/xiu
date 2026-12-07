@@ -208,20 +208,20 @@ function PostCard({ post, uid, liked, setLiked, down, setDown }: { post: Post; u
       {post.kind === 'voice' && <div style={{ marginTop: 8 }}><ToneVoteButton post={post} on={toneOn} onChange={setToneOn} /></div>}
       {post.url && <a href={post.url} target="_blank" rel="noopener noreferrer nofollow" className="chip" onClick={(e) => e.stopPropagation()}>Mở link ↗</a>}
       <div style={{ position: 'absolute', left: 26, right: 90, bottom: 30, fontSize: 15 }}><Link href={`/cau-nho/${post.id}`} onClick={(e) => e.stopPropagation()}><b>@{post.author?.handle}</b></Link></div>
-      <div className="col" style={{ position: 'absolute', right: 14, bottom: 110, alignItems: 'center', gap: 16, fontSize: 12, fontWeight: 600 }}>
-        <button onClick={(e) => { e.stopPropagation(); like(); }} aria-label="Thích" className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: isLiked ? 'var(--seal)' : 'var(--card)', color: isLiked ? '#fff6ee' : 'var(--ink)' }}>♥</button>{count}
-        <Link href={`/cau-nho/${post.id}`} onClick={(e) => e.stopPropagation()} className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--card)', color: 'var(--ink)' }} aria-label="Bình luận">评</Link>{post.comment_count}
-        <Link href={`/cau-nho/viet?chu=${encodeURIComponent(post.hanzi ?? '')}&remix=${post.id}`} onClick={(e) => e.stopPropagation()} className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--card)', color: 'var(--ink)' }} aria-label="Viết phiên bản">写</Link>Viết
+      <div className="rail">
+        <button onClick={(e) => { e.stopPropagation(); like(); }} aria-label="Thích" className={'btn btn-icon' + (isLiked ? ' on' : '')}>♥</button><span className="lbl">{count}</span>
+        <Link href={`/cau-nho/${post.id}`} onClick={(e) => e.stopPropagation()} className="btn btn-icon han" aria-label="Bình luận">评</Link><span className="lbl">{post.comment_count}</span>
+        <Link href={`/cau-nho/viet?chu=${encodeURIComponent(post.hanzi ?? '')}&remix=${post.id}`} onClick={(e) => e.stopPropagation()} className="btn btn-icon han" aria-label="Viết phiên bản">写</Link><span className="lbl">Viết</span>
         <button onClick={(e) => {
           e.stopPropagation();
           const url = `${location.origin}/cau-nho/${post.id}`;
           if (navigator.share) navigator.share({ title: 'Xiu', text: post.lines?.join(' / ') ?? post.body ?? 'Câu nhớ trên Xiu', url }).catch(() => {});
           else navigator.clipboard?.writeText(url);
-        }} aria-label="Chia sẻ" className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--card)', color: 'var(--ink)' }}>↗</button>Chia sẻ
+        }} aria-label="Chia sẻ" className="btn btn-icon">↗</button><span className="lbl">Chia sẻ</span>
         <button onClick={async (e) => { e.stopPropagation(); const s = new Set(down); if (isDown) s.delete(post.id); else s.add(post.id); setDown(s); await toggleDownvote(uid, post.id, isDown); }}
-          aria-label="Không hữu ích" title="Không hữu ích" className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: isDown ? 'var(--ink)' : 'var(--card)', color: isDown ? 'var(--paper)' : 'var(--ink)' }}>▼</button>Không hợp
+          aria-label="Không hữu ích" title="Không hữu ích" className={'btn btn-icon btn-sm' + (isDown ? ' on-dark' : '')}>▼</button><span className="lbl">Không hợp</span>
         <button onClick={async (e) => { e.stopPropagation(); if (reported) return; await report(uid, 'post', post.id, 'user_report'); setReported(true); }}
-          aria-label="Báo cáo" className="btn" style={{ width: 52, height: 52, borderRadius: '50%', background: 'var(--card)', color: reported ? 'var(--seal)' : 'var(--ink)' }}>⚑</button>{reported ? 'Đã báo' : 'Báo cáo'}
+          aria-label="Báo cáo" className="btn btn-icon btn-sm" style={{ color: reported ? 'var(--seal)' : undefined }}>⚑</button><span className="lbl">{reported ? 'Đã báo' : 'Báo cáo'}</span>
       </div>
     </div>
   );

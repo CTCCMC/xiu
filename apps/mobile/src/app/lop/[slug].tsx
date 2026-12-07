@@ -9,7 +9,7 @@ import { gradeItem } from '@/lib/data';
 import { buyClassInApp } from '@/lib/purchases';
 import { supabase } from '@/lib/supabase';
 import { C } from '@/lib/theme';
-import { Btn, Chip, T, styles } from '@/ui';
+import { Btn, Chip, IconBtn, styles, T } from '@/ui';
 
 interface Cls { id: string; title: string; description: string | null; price_vnd: number; price_iap_vnd: number | null; iap_product_id: string | null; creator_id: string }
 interface Lesson { id: string; position: number; title: string; is_trial: boolean }
@@ -59,7 +59,7 @@ export default function ClassScreen() {
   return (
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 12 }}>
-        <Pressable onPress={() => router.back()} hitSlop={12}><T style={{ fontSize: 22 }}>‹</T></Pressable>
+        <IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} />
         <T style={styles.h1}>{c.title}</T>
         {c.description && <T style={{ color: C.ink2, lineHeight: 22 }}>{c.description}</T>}
         {open && (

@@ -83,10 +83,10 @@ export default function LessonPage() {
             <div style={{ width: `${step * 25}%`, height: '100%', background: 'var(--seal)', transition: 'width .4s' }} />
           </div>
         </div>
-        <div className="row" role="tablist" style={{ flexWrap: 'wrap' }}>
+        <div className="seg" role="tablist" style={{ alignSelf: 'flex-start' }}>
           {STEPS.map((l, i) => (
-            <button key={l} role="tab" aria-selected={step === i + 1} onClick={() => setStep(i + 1)} className="btn"
-              style={{ background: step === i + 1 ? 'var(--ink)' : i + 1 < step ? 'var(--seal-soft)' : 'var(--paper-2)', color: step === i + 1 ? 'var(--paper)' : 'var(--ink)' }}>{l}</button>
+            <button key={l} role="tab" aria-selected={step === i + 1} onClick={() => setStep(i + 1)}
+              style={i + 1 < step && step !== i + 1 ? { color: 'var(--seal)' } : undefined}>{i + 1 < step ? '✓ ' : ''}{l}</button>
           ))}
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
@@ -102,7 +102,7 @@ export default function LessonPage() {
           <section className="box col" style={{ padding: '26px 28px', gap: 16 }}>
             {step === 1 && (
               <>
-                <h2 style={{ margin: 0, fontSize: 20 }}>Bộ phận: {ch.hanzi}{ch.components.length ? ' = ' + ch.components.map((c) => c.glyph).join(' + ') : ''}</h2>
+                <h2 className="section-title" style={{ fontSize: 20 }}>Bộ phận: {ch.hanzi}{ch.components.length ? ' = ' + ch.components.map((c) => c.glyph).join(' + ') : ''}</h2>
                 {ch.components.length ? (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
                     {ch.components.map((c) => (
@@ -117,7 +117,7 @@ export default function LessonPage() {
             )}
             {step === 2 && sc && (
               <>
-                <h2 style={{ margin: 0, fontSize: 20 }}>Âm: {ch.pinyin} = {sc.person} + {sc.place} + {sc.spot?.toLowerCase()}</h2>
+                <h2 className="section-title" style={{ fontSize: 20 }}>Âm: {ch.pinyin} = {sc.person} + {sc.place} + {sc.spot?.toLowerCase()}</h2>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
                   <Tile label={`Phụ âm đầu ${sc.initial || '(không có)'}`} value={sc.person ?? ''} />
                   <Tile label={`Vần ${sc.final}`} value={sc.place ?? ''} />
@@ -128,7 +128,7 @@ export default function LessonPage() {
             )}
             {step === 3 && (
               <>
-                <h2 style={{ margin: 0, fontSize: 20 }}>Câu nhớ</h2>
+                <h2 className="section-title" style={{ fontSize: 20 }}>Câu nhớ</h2>
                 {mn ? (
                   <>
                     {mn.lines?.length ? <p className="poem" style={{ fontSize: 28, lineHeight: 1.35, margin: 0 }}>{mn.lines[0]}<br />{mn.lines[1]}</p>
@@ -144,7 +144,7 @@ export default function LessonPage() {
             )}
             {step === 4 && (
               <>
-                <h2 style={{ margin: 0, fontSize: 20 }}>Từ và câu</h2>
+                <h2 className="section-title" style={{ fontSize: 20 }}>Từ và câu</h2>
                 {words.length ? words.map((w) => (
                   <div key={w.word} className="row" style={{ padding: '12px 14px', borderRadius: 12, background: 'var(--paper)' }}>
                     <span className="han" style={{ fontSize: 26, width: 90 }}>{w.word}</span>
@@ -154,10 +154,10 @@ export default function LessonPage() {
                 )) : <p className="muted">Chưa có từ ghép HSK 1 đến 2 cho chữ này.</p>}
               </>
             )}
-            <div className="row" style={{ marginTop: 'auto' }}>
+            <div className="actions" style={{ marginTop: 'auto' }}>
               <span className="muted grow" style={{ fontSize: 12 }}><kbd>←</kbd> <kbd>→</kbd> chuyển bước · <kbd>P</kbd> nghe</span>
-              {step < 4 ? <button className="btn btn-primary" onClick={() => setStep(step + 1)}>Tiếp →</button>
-                : <button className={'btn btn-primary' + (done ? ' stamp' : '')} onClick={finish} disabled={done}>{done ? '已 Đã thêm vào ôn tập' : 'Xong, thêm vào ôn tập'}</button>}
+              {step < 4 ? <button className="btn btn-primary btn-lg" onClick={() => setStep(step + 1)}>Tiếp →</button>
+                : <button className={'btn btn-primary btn-lg' + (done ? ' stamp' : '')} onClick={finish} disabled={done}>{done ? '已 Đã thêm vào ôn tập' : 'Xong, thêm vào ôn tập'}</button>}
             </div>
           </section>
         </div>

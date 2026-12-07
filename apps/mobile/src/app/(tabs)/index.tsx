@@ -15,7 +15,7 @@ import { dailyPick, nextLive } from '@/lib/more';
 import { WEB_ORIGIN } from '@/lib/supabase';
 import { speak } from '@/lib/speech';
 import { C } from '@/lib/theme';
-import { Btn, Chip, Flame, InkBlot, Stamp, StrokeChar, T, tap, useShake } from '@/ui';
+import { Btn, Chip, Flame, IconBtn, InkBlot, Stamp, StrokeChar, T, tap, useShake } from '@/ui';
 
 export default function FeedScreen() {
   const { session, isPro, streak } = useAuth();
@@ -222,19 +222,17 @@ function PostCard({ post, uid, liked, setLiked, down, setDown, active }: { post:
         <PostMedia post={post} active={active} />
         <ToneVote post={post} on={toneOn} onChange={setToneOn} />
         <Link href={`/cau-nho/${post.id}`} style={{ position: 'absolute', left: 26, bottom: 30, fontWeight: '700', color: C.ink }}>@{post.author?.handle}</Link>
-        <View style={{ position: 'absolute', right: 14, bottom: 110, alignItems: 'center', gap: 6 }}>
-          <Pressable onPress={() => like()} style={{ width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: isLiked ? C.seal : C.card }}><Text style={{ fontSize: 20, color: isLiked ? '#FFF6EE' : C.ink }}>♥</Text></Pressable>
-          <T style={{ fontSize: 12, fontWeight: '600' }}>{count}</T>
-          <Pressable onPress={() => router.push(`/cau-nho/${post.id}`)} style={{ width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, marginTop: 10 }}><T han style={{ fontSize: 18, fontWeight: '700' }}>评</T></Pressable>
-          <T style={{ fontSize: 12, fontWeight: '600' }}>{post.comment_count}</T>
-          <Pressable onPress={() => router.push({ pathname: '/viet', params: { chu: post.hanzi ?? '', remix: post.id } })} style={{ width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, marginTop: 10 }}><T han style={{ fontSize: 18, fontWeight: '700' }}>写</T></Pressable>
-          <T style={{ fontSize: 12, fontWeight: '600' }}>Viết</T>
-          <Pressable onPress={() => { tap(); Share.share({ message: `${post.lines?.join(' / ') ?? post.body ?? 'Câu nhớ trên Xiu'} ${WEB_ORIGIN}/cau-nho/${post.id}` }); }}
-            accessibilityLabel="Chia sẻ" style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, marginTop: 10 }}><Text style={{ fontSize: 18 }}>↗</Text></Pressable>
-          <Pressable onPress={async () => { tap(); const s = new Set(down); if (isDown) s.delete(post.id); else s.add(post.id); setDown(s); await toggleDownvote(uid, post.id, isDown); }}
-            accessibilityLabel="Không hữu ích" style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: isDown ? C.ink : C.card, marginTop: 10 }}><Text style={{ color: isDown ? C.paper : C.ink }}>▼</Text></Pressable>
-          <Pressable onPress={async () => { if (reported) return; tap(); await report(uid, 'post', post.id, 'user_report'); setReported(true); }}
-            accessibilityLabel="Báo cáo" style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, marginTop: 6 }}><Text style={{ color: reported ? C.seal : C.ink }}>⚑</Text></Pressable>
+        <View style={{ position: 'absolute', right: 14, bottom: 96, alignItems: 'center', gap: 4 }}>
+          <IconBtn size="rail" icon="♥" label="Thích" on={isLiked} onPress={() => like()} />
+          <T style={{ fontSize: 12, fontWeight: '600', marginBottom: 8 }}>{count}</T>
+          <IconBtn size="rail" han icon="评" label="Bình luận" onPress={() => router.push(`/cau-nho/${post.id}`)} />
+          <T style={{ fontSize: 12, fontWeight: '600', marginBottom: 8 }}>{post.comment_count}</T>
+          <IconBtn size="rail" han icon="写" label="Viết phiên bản" onPress={() => router.push({ pathname: '/viet', params: { chu: post.hanzi ?? '', remix: post.id } })} />
+          <T style={{ fontSize: 12, fontWeight: '600', marginBottom: 8 }}>Viết</T>
+          <IconBtn size="rail" icon="↗" label="Chia sẻ" onPress={() => Share.share({ message: `${post.lines?.join(' / ') ?? post.body ?? 'Câu nhớ trên Xiu'} ${WEB_ORIGIN}/cau-nho/${post.id}` })} />
+          <T style={{ fontSize: 12, fontWeight: '600', marginBottom: 8 }}>Chia sẻ</T>
+          <IconBtn icon="▼" label="Không hữu ích" dark={isDown} onPress={async () => { const s = new Set(down); if (isDown) s.delete(post.id); else s.add(post.id); setDown(s); await toggleDownvote(uid, post.id, isDown); }} />
+          <IconBtn icon="⚑" label={reported ? 'Đã báo cáo' : 'Báo cáo'} on={reported} onPress={async () => { if (reported) return; await report(uid, 'post', post.id, 'user_report'); setReported(true); }} />
         </View>
       </View>
     </GestureDetector>

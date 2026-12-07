@@ -38,7 +38,7 @@ export function TagBar({ post }: { post: Post }) {
     <div className="row" style={{ gap: 6, flexWrap: 'wrap', alignItems: 'center' }} onClick={(e) => e.stopPropagation()}>
       {tags.map((h) => <Link key={h} href={`/hoc/${encodeURIComponent(h)}`} className="chip han" style={{ fontSize: 18 }}>{h}</Link>)}
       {session && (
-        <button className="btn btn-dark" style={{ height: 32, padding: '0 12px' }} onClick={async () => {
+        <button className="btn btn-dark btn-sm" onClick={async () => {
           const r = await addTagsToReviews(session.user.id, isPro, tags);
           setMsg(r.added ? `Đã thêm ${r.added} chữ vào ôn tập` + (r.skipped ? `, ${r.skipped} chữ để mai (hết lượt mới hôm nay)` : '') : r.skipped ? 'Hết lượt chữ mới hôm nay' : 'Bạn đã học các chữ này rồi');
         }}>Ôn</button>
@@ -74,8 +74,8 @@ export function ReadAlongButton({ text }: { text: string }) {
   return (
     <div className="col" style={{ gap: 8 }} onClick={(e) => e.stopPropagation()}>
       {state === 'rec'
-        ? <button className="btn btn-primary" onClick={() => { rec?.stop(); setRec(null); }}>■ Dừng và chấm</button>
-        : <button className="btn btn-soft" disabled={state === 'scoring'} onClick={start}>{state === 'scoring' ? 'Đang chấm thanh...' : '🎙 Đọc cùng'}</button>}
+        ? <button className="btn btn-primary btn-sm" style={{ alignSelf: 'flex-start' }} onClick={() => { rec?.stop(); setRec(null); }}>■ Dừng và chấm</button>
+        : <button className="btn btn-soft btn-sm" style={{ alignSelf: 'flex-start' }} disabled={state === 'scoring'} onClick={start}>{state === 'scoring' ? 'Đang chấm thanh...' : '🎙 Đọc cùng'}</button>}
       {state === 'none' && <span className="muted" style={{ fontSize: 13 }}>Chưa nghe rõ, đọc to và chậm hơn chút nhé.</span>}
       {res && (
         <div className="box col" style={{ padding: 12, gap: 8 }}>
@@ -99,7 +99,7 @@ export function ToneVoteButton({ post, on, onChange }: { post: Post; on: boolean
   const { session } = useAuth();
   if (post.kind !== 'voice' || !session || session.user.id === post.author_id) return null;
   return (
-    <button className={'btn ' + (on ? 'btn-dark' : 'btn-soft')} onClick={async (e) => { e.stopPropagation(); onChange(!on); await toggleToneVote(session.user.id, post.id, on); }}>
+    <button className={'btn btn-sm ' + (on ? 'btn-dark' : 'btn-soft')} style={{ alignSelf: 'flex-start' }} onClick={async (e) => { e.stopPropagation(); onChange(!on); await toggleToneVote(session.user.id, post.id, on); }}>
       Chuẩn thanh {(post.tone_count ?? 0) + (on ? 1 : 0)}
     </button>
   );
@@ -115,7 +115,7 @@ export function MiniLesson({ cards }: { cards: MiniCard[] }) {
     <div className="col" style={{ gap: 8, alignItems: 'center', padding: 12 }}>
       <b style={{ fontSize: 22 }}>Xong bài mini!</b>
       <span>Đúng {right}/{cards.length} câu. Các chữ đã vào lịch ôn tập của bạn.</span>
-      <button className="btn btn-soft" onClick={() => { setI(0); setPick(null); setRight(0); }}>Làm lại</button>
+      <button className="btn btn-soft btn-sm" onClick={() => { setI(0); setPick(null); setRight(0); }}>Làm lại</button>
     </div>
   );
   const c = cards[i];
@@ -126,7 +126,7 @@ export function MiniLesson({ cards }: { cards: MiniCard[] }) {
       <b style={{ textAlign: 'center' }}>{c.question}</b>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         {c.options.map((o, k) => (
-          <button key={k} className="btn" disabled={pick != null} onClick={async () => {
+          <button key={k} className="btn btn-lg" disabled={pick != null} onClick={async () => {
             setPick(k);
             const ok = k === c.answer;
             if (ok) setRight((r) => r + 1);
@@ -137,7 +137,7 @@ export function MiniLesson({ cards }: { cards: MiniCard[] }) {
       {pick != null && (
         <>
           {c.explain && <p style={{ margin: 0 }}>{c.explain}</p>}
-          <button className="btn btn-primary" onClick={() => { setI(i + 1); setPick(null); }}>Tiếp</button>
+          <button className="btn btn-primary btn-block" onClick={() => { setI(i + 1); setPick(null); }}>Tiếp</button>
         </>
       )}
     </div>

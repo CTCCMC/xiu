@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
@@ -85,11 +86,12 @@ export default function GroupsPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ maxWidth: 760, gap: 16 }}>
-        <div className="row" style={{ flexWrap: 'wrap' }}>
-          <h1 style={{ margin: 0, fontSize: 22 }} className="grow">Thư phòng</h1>
-          {groups.map((g) => <button key={g.id} className={'btn ' + (active?.id === g.id ? 'btn-dark' : 'btn-soft')} onClick={() => setActive(g)}>{g.name}</button>)}
-        </div>
+      <div className="page">
+        <PageHeader title="Thư phòng" sub="Học nhóm 3 đến 5 người, giữ chuỗi chung" actions={groups.length > 1 ? (
+          <div className="seg" role="tablist">
+            {groups.map((g) => <button key={g.id} role="tab" aria-selected={active?.id === g.id} onClick={() => setActive(g)}>{g.name}</button>)}
+          </div>
+        ) : undefined} />
         {active && (
           <>
             <div className="col" style={{ borderRadius: 20, background: 'var(--ink)', color: 'var(--paper)', padding: 18 }}>
@@ -100,7 +102,7 @@ export default function GroupsPage() {
                     <Seal ch={m.profile.seal_char} size={44} bg={m.today ? 'var(--seal)' : 'transparent'} fg={m.today ? '#fff6ee' : 'var(--mute)'} />
                     <span style={{ fontSize: 11, color: m.today ? '#7fd1c4' : 'var(--gold)' }}>{m.today ? 'Đã học' : 'Chưa học'}</span>
                     {!m.today && m.user_id !== uid && (
-                      <button className="btn" style={{ height: 28, padding: '0 8px', fontSize: 11, background: 'var(--flame)', color: '#fff6ee' }} disabled={nudged.has(m.user_id)}
+                      <button className="btn btn-sm btn-warm" disabled={nudged.has(m.user_id)}
                         onClick={async () => { await nudge(uid!, m.user_id, 'group'); setNudged(new Set([...nudged, m.user_id])); }}>{nudged.has(m.user_id) ? 'Đã nhắc' : 'Nhắc'}</button>
                     )}
                   </div>

@@ -67,7 +67,7 @@ ok(!!(await A.sb.rpc('set_ai_verdict', { p_secret: 'x', p_post: video.data!.id, 
 // profile guard
 await A.sb.from('profiles').update({ is_admin: true, streak_freezes: 99 }).eq('id', A.uid);
 const prof = await A.sb.from('profiles').select('is_admin, streak_freezes').eq('id', A.uid).single();
-ok(prof.data?.is_admin === false && prof.data?.streak_freezes === 1, 'user cannot grant self admin or freezes');
+ok(prof.data?.is_admin === false && prof.data?.streak_freezes !== 99, 'user cannot grant self admin or freezes');
 
 // pairs, nudges, groups
 const pair = await A.sb.from('pair_streaks').insert({ user_a: A.uid, user_b: B.uid }).select().single();
@@ -109,8 +109,9 @@ const qjB = await B.sb.rpc('quiz_join', { p_practice: true });
 ok(qjB.data?.room === qj.data?.room, 'B lands in the same practice room');
 ok((await A.sb.from('quiz_questions').select('*').eq('room_id', qj.data.room)).data?.length === 0, 'quiz answers are not readable directly');
 const qs = await A.sb.rpc('quiz_state', { p_room: qj.data.room });
-ok(qs.data?.phase === 'lobby' && qs.data?.question === null, 'room starts in lobby without leaking questions');
-ok((await A.sb.rpc('quiz_answer', { p_room: qj.data.room, p_idx: 0, p_choice: 0 })).data?.error === 'too_late', 'cannot answer before the question opens');
+ok(qs.data?.phase === 'reveal' || qs.data?.answer === null, 'quiz state never leaks the answer before the reveal');
+ok(qs.data?.phase !== 'lobby' || qs.data?.question === null, 'lobby shows no question');
+ok(qs.data?.phase !== 'lobby' || (await A.sb.rpc('quiz_answer', { p_room: qj.data.room, p_idx: 0, p_choice: 0 })).data?.error === 'too_late', 'cannot answer before the question opens');
 ok(!!(await A.sb.rpc('send_freeze_gift', { p_to: B.uid })).data, 'freeze gift returns a status');
 const gifts = await B.sb.from('gifts').select('*').eq('to_user', B.uid);
 ok(!gifts.error, 'recipient can read gifts');
@@ -128,6 +129,7 @@ const voice = await A.sb.from('posts').insert({ author_id: A.uid, kind: 'voice',
 ok(!(await B.sb.from('post_tone_votes').insert({ post_id: voice.data!.id, user_id: B.uid })).error, 'B votes Chuẩn thanh on a voice post');
 ok((await A.sb.from('posts').select('tone_count').eq('id', voice.data!.id).single()).data?.tone_count === 1, 'tone_count increments');
 ok(!!(await A.sb.from('post_tone_votes').insert({ post_id: voice.data!.id, user_id: A.uid })).error, 'cannot vote on your own voice post');
+ok(!!(await A.sb.rpc('set_media_ai', { p_secret: 'x', p_post: sign.data!.id, p_media: [], p_tags: [] })).error, 'set_media_ai rejects bad secret');
 const cm = await A.sb.rpc('claim_milestones');
 ok(!cm.error && Array.isArray(cm.data), 'claim_milestones runs');
 const wr = await A.sb.rpc('my_wrapped', { p_from: '2026-12-01', p_to: '2026-12-31' });

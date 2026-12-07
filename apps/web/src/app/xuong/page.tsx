@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { MiniBuilder } from '@/components/MiniBuilder';
 import { formatMillions, formatVnd } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
@@ -50,7 +51,7 @@ export default function StudioPage() {
           setMsg(error ? error.message : 'Đã gửi. Xiu sẽ xem trong 2 đến 3 ngày.');
           load();
         }}>
-          <h1 style={{ margin: 0, fontSize: 22 }}>Xưởng sáng tạo</h1>
+          <h1 style={{ margin: 0, fontSize: 26 }}>Xưởng sáng tạo</h1>
           <p className="muted" style={{ margin: 0 }}>Ai cũng đăng câu nhớ, ảnh, link được. Để đăng video và mở lớp có phí, bạn cần xác minh người dạy.</p>
           {app ? <span className="chip chip-warn">Hồ sơ: {app.status === 'pending' ? 'đang chờ duyệt' : app.status === 'rejected' ? 'chưa đạt, có thể gửi lại' : 'đã duyệt'}</span> : null}
           <label className="col" style={{ gap: 4, fontSize: 13 }}>Chứng chỉ hoặc kinh nghiệm dạy (HSK, nơi dạy, số năm)<textarea className="input" name="proof" rows={4} required /></label>
@@ -67,13 +68,13 @@ export default function StudioPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ gap: 18 }}>
-        <div className="row"><h1 style={{ margin: 0, fontSize: 24 }} className="grow">Xưởng sáng tạo</h1>
+      <div className="page page-wide">
+        <PageHeader title="Xưởng sáng tạo" sub="Lớp có phí, bài mini, doanh thu." actions={
           <button className="btn btn-primary" onClick={async () => {
             const slug = `lop-${Date.now().toString(36)}`;
             const { data, error } = await supabase().from('classes').insert({ creator_id: uid, slug, title: 'Lớp mới', price_vnd: 299000, price_iap_vnd: 349000 }).select().single();
             if (error) setMsg(error.message); else { await load(); setSel(data as Cls); }
-          }}>+ Tạo lớp mới</button></div>
+          }}>+ Tạo lớp mới</button>} />
         <MiniBuilder uid={uid!} />
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
@@ -84,7 +85,7 @@ export default function StudioPage() {
         </div>
 
         <section className="box" style={{ padding: 18 }}>
-          <h2 style={{ margin: '0 0 10px', fontSize: 17 }}>Doanh thu theo kênh</h2>
+          <h2 className="section-title" style={{ marginBottom: 10 }}>Doanh thu theo kênh</h2>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <thead><tr style={{ color: 'var(--ink-3)', textAlign: 'right' }}><th style={{ textAlign: 'left' }}>Tháng · kênh</th><th>Học viên</th><th>Thu</th><th>Phí kênh</th><th>Xiu 30%</th><th>Bạn nhận</th></tr></thead>
             <tbody>
@@ -150,7 +151,7 @@ function ClassEditor({ cls, lessons, uid, reload }: { cls: Cls; lessons: Lesson[
 
   return (
     <section className="box col" style={{ padding: 18 }}>
-      <div className="row"><b className="grow">{STATUS[c.status]}</b>
+      <div className="row" style={{ flexWrap: 'wrap' }}><b className="grow">{STATUS[c.status]}</b>
         {c.status === 'draft' && <button className="btn btn-dark" onClick={() => save({ status: 'review' })}>Gửi duyệt</button>}
         {c.status === 'live' && <button className="btn btn-soft" onClick={() => { navigator.clipboard?.writeText(link); setMsg('Đã chép link bán lớp'); }}>Chép link bán lớp</button>}
         {c.status === 'live' && <a className="btn btn-primary" href={`/cau-nho/viet?lop=${c.id}`}>Quảng bá lên feed</a>}
@@ -189,7 +190,7 @@ function LessonRow({ l, reload }: { l: Lesson; reload: () => Promise<void> }) {
     <div style={{ padding: 12, borderRadius: 12, background: 'var(--paper)' }}>
       <div className="row"><b style={{ width: 28 }}>{l.position}</b><input className="input grow" value={t} onChange={(e) => setT(e.target.value)} />
         <span className={'chip ' + (l.is_trial ? 'chip-teal' : '')}>{l.is_trial ? 'Học thử' : 'Trả phí'}</span>
-        <button className="btn btn-soft" onClick={() => setOpen(!open)}>{open ? 'Thu gọn' : 'Sửa'}</button></div>
+        <button className="btn btn-soft btn-sm" onClick={() => setOpen(!open)}>{open ? 'Thu gọn' : 'Sửa'}</button></div>
       {open && (
         <div className="col" style={{ marginTop: 10 }}>
           <label className="col" style={{ gap: 4, fontSize: 12 }}>Phụ đề, lời thoại<textarea className="input" rows={4} value={tr} onChange={(e) => setTr(e.target.value)} /></label>

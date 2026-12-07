@@ -3,7 +3,7 @@ import { checkLucBat, isLucBat } from '@xiu/core';
 import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioPlayer, useAudioRecorder, useAudioRecorderState } from 'expo-audio';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
-import { hanziIn } from '@/lib/more';
+import { hanziIn, requestMediaAI } from '@/lib/more';
 import { curveOf } from '@/lib/tone';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
@@ -13,7 +13,7 @@ import { useAuth } from '@/lib/auth';
 import { charMap, requestModeration, uploadMedia } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
 import { C } from '@/lib/theme';
-import { Btn, Chip, T, styles } from '@/ui';
+import { Btn, Chip, Seg, T, styles } from '@/ui';
 
 const KINDS: [PostKind, string][] = [['poem', 'Thơ'], ['text', 'Văn'], ['photo', 'Ảnh'], ['video', 'Video'], ['voice', 'Giọng'], ['link', 'Link']];
 
@@ -102,6 +102,7 @@ export default function Compose() {
       }).select('id').single();
       if (error) throw error;
       requestModeration(data.id);
+      if (kind === 'photo' || kind === 'video') requestMediaAI(data.id);
       setL1(''); setL2(''); setText(''); setUrl(''); setCaption(''); setPhoto(null); setPhotos([]); setTagText(''); setPin(false); setGeo(null);
       router.push(`/cau-nho/${data.id}`);
     } catch (e) {
@@ -114,7 +115,7 @@ export default function Compose() {
     <SafeAreaView style={styles.screen} edges={['top']}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={{ padding: 18, gap: 12 }} keyboardShouldPersistTaps="handled">
-          <View style={styles.row}><T style={[styles.h1, { flex: 1 }]}>Viết câu nhớ</T><Btn title={busy ? '...' : 'Đăng'} disabled={!ready || busy} onPress={post} /></View>
+          <View style={styles.row}><T style={[styles.h1, { flex: 1 }]}>Đăng bài</T><Btn title={busy ? '...' : 'Đăng'} disabled={!ready || busy} onPress={post} /></View>
           <View style={[styles.box, styles.row]}>
             <TextInput value={hanzi} onChangeText={(t) => setHanzi(t.trim())} maxLength={2} placeholder="字" style={[styles.input, { width: 70, height: 64, fontSize: 34, textAlign: 'center', fontFamily: 'serif' }]} />
             <View style={{ flex: 1, gap: 6 }}>
@@ -123,13 +124,7 @@ export default function Compose() {
                 : <T style={styles.muted}>Nhập một chữ HSK để có gợi ý âm và bộ phận.</T>}
             </View>
           </View>
-          <View style={{ flexDirection: 'row', gap: 6 }}>
-            {KINDS.map(([k, l]) => (
-              <Pressable key={k} onPress={() => { setKind(k); setPhoto(null); }} style={{ flex: 1, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: kind === k ? C.ink : C.paper2 }}>
-                <Text style={{ fontWeight: '700', color: kind === k ? C.paper : C.ink }}>{l}</Text>
-              </Pressable>
-            ))}
-          </View>
+          <Seg items={KINDS} value={kind} onChange={(k) => { setKind(k); setPhoto(null); }} />
           {kind === 'poem' && (
             <>
               <T style={styles.muted}>Câu 6 chữ: người, thanh, nơi</T>

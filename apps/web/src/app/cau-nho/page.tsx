@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { Post } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { postsFor, recentPosts } from '@/lib/data';
 
@@ -12,8 +13,8 @@ function ListInner() {
   useEffect(() => { (chu ? postsFor(chu, 50) : recentPosts(50)).then(setPosts); }, [chu]);
   return (
     <Shell>
-      <div className="col" style={{ maxWidth: 720 }}>
-        <div className="row"><h1 style={{ margin: 0, fontSize: 22 }} className="grow">{chu ? `Câu nhớ cho ${chu}` : 'Câu nhớ mới'}</h1><Link className="btn btn-primary" href={`/cau-nho/viet${chu ? `?chu=${encodeURIComponent(chu)}` : ''}`}>Viết</Link></div>
+      <div className="page">
+        <PageHeader title={chu ? `Câu nhớ cho ${chu}` : 'Câu nhớ mới'} actions={<Link className="btn btn-primary" href={`/cau-nho/viet${chu ? `?chu=${encodeURIComponent(chu)}` : ''}`}>Viết</Link>} />
         {posts === null ? <p className="muted">Đang tải...</p> : posts.length === 0 ? <p className="muted">Chưa có câu nào. Bạn viết câu đầu tiên nhé.</p> : posts.map((p) => (
           <Link key={p.id} href={`/cau-nho/${p.id}`} className="box row" style={{ padding: 16, textDecoration: 'none' }}>
             {p.hanzi && <span className="han" style={{ fontSize: 44 }}>{p.hanzi}</span>}

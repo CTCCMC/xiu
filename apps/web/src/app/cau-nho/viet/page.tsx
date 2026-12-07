@@ -4,11 +4,12 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { Character, PostKind } from '@xiu/core';
 import { checkLucBat, isLucBat } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { charMap, requestModeration, uploadMedia } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
-import { hanziIn } from '@/lib/more';
+import { hanziIn, requestMediaAI } from '@/lib/more';
 import { curveOf } from '@/lib/tone';
 
 const KINDS: { id: PostKind; label: string }[] = [
@@ -110,6 +111,7 @@ function ComposeInner() {
       const { data, error } = await supabase().from('posts').insert(row).select('id').single();
       if (error) throw error;
       requestModeration(data.id);
+      if (kind === 'photo' || kind === 'video') requestMediaAI(data.id);
       router.push(`/cau-nho/${data.id}`);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'Không đăng được, thử lại sau.');
@@ -119,11 +121,8 @@ function ComposeInner() {
 
   return (
     <Shell>
-      <div className="col" style={{ maxWidth: 640, gap: 14 }}>
-        <div className="row">
-          <h1 style={{ margin: 0, fontSize: 22 }} className="grow">Viết câu nhớ</h1>
-          <button className="btn btn-primary" disabled={!ready || busy} onClick={post}>{busy ? 'Đang đăng...' : 'Đăng'}</button>
-        </div>
+      <div className="page page-narrow">
+        <PageHeader title={classId ? 'Quảng bá lớp học' : 'Đăng bài'} sub="Câu nhớ, ảnh, video, giọng đọc hay link: miễn giúp học tiếng Trung." />
         <div className="box row" style={{ padding: 14 }}>
           <input className="input han" style={{ width: 80, fontSize: 36, height: 64, textAlign: 'center' }} maxLength={2} value={hanzi} onChange={(e) => setHanzi(e.target.value.trim())} aria-label="Chữ" placeholder="字" />
           {ch ? (
@@ -137,8 +136,8 @@ function ComposeInner() {
           ) : <span className="muted">Nhập một chữ HSK để có gợi ý âm và bộ phận.</span>}
         </div>
         {classId && <span className="chip chip-teal">Bài quảng bá lớp học của bạn</span>}
-        <div role="tablist" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: 6 }}>
-          {KINDS.map((k) => <button key={k.id} role="tab" aria-selected={kind === k.id} onClick={() => setKind(k.id)} className="btn" style={{ background: kind === k.id ? 'var(--ink)' : 'var(--paper-2)', color: kind === k.id ? 'var(--paper)' : 'var(--ink)' }}>{k.label}</button>)}
+        <div className="seg" role="tablist" style={{ alignSelf: 'flex-start' }}>
+          {KINDS.map((k) => <button key={k.id} role="tab" aria-selected={kind === k.id} onClick={() => setKind(k.id)}>{k.label}</button>)}
         </div>
         {kind === 'poem' && (
           <>
@@ -159,7 +158,8 @@ function ComposeInner() {
         )}
         {kind === 'photo' && (
           <>
-            <input type="file" accept="image/*" multiple onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 10))} />
+            <label className="btn btn-dark" style={{ alignSelf: 'flex-start' }}>{files.length ? `Đã chọn ${files.length} ảnh · chọn lại` : 'Chọn ảnh'}
+              <input type="file" accept="image/*" multiple hidden onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 10))} /></label>
             {files.length > 0 && (
               <div className="row" style={{ gap: 6, overflowX: 'auto' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -188,7 +188,8 @@ function ComposeInner() {
         )}
         {kind === 'video' && (
           <>
-            <input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            <label className="btn btn-dark" style={{ alignSelf: 'flex-start' }}>{file ? 'Chọn video khác' : 'Chọn video'}
+              <input type="file" accept="video/mp4,video/quicktime,video/webm" hidden onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
             {file && kind === 'video' && <video src={URL.createObjectURL(file)} controls style={{ maxWidth: '100%', borderRadius: 12 }} />}
             <input className="input" placeholder="Chú thích video: bạn dạy hay kể gì?" value={caption} onChange={(e) => setCaption(e.target.value)} />
             <span className="muted" style={{ fontSize: 12 }}>Video dọc, tối đa 90 giây và 100 MB.</span>
@@ -196,7 +197,7 @@ function ComposeInner() {
         )}
         {kind === 'voice' && (
           <>
-            <div className="row"><VoiceRecorder onDone={setFile} /><span className="muted">hoặc</span><input type="file" accept="audio/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></div>
+            <div className="actions"><VoiceRecorder onDone={setFile} /><label className="btn btn-soft">Tải tệp ghi âm<input type="file" accept="audio/*" hidden onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label></div>
             {file && <audio src={URL.createObjectURL(file)} controls />}
             <input className="input" placeholder="Bạn đọc câu gì? Ví dụ: 你好吗 nǐ hǎo ma" value={caption} onChange={(e) => setCaption(e.target.value)} />
           </>
@@ -214,6 +215,7 @@ function ComposeInner() {
           </label>
         )}
         {err && <div className="chip chip-seal">{err}</div>}
+        <button className="btn btn-primary btn-lg btn-block" style={{ position: 'sticky', bottom: 16, zIndex: 2, boxShadow: '0 8px 20px rgba(184,50,31,.25)' }} disabled={!ready || busy} onClick={post}>{busy ? 'Đang đăng...' : 'Đăng'}</button>
         <p className="muted" style={{ fontSize: 12, lineHeight: 1.5 }}>Thơ, đoạn văn, ảnh hay link đều được thích, bình luận và tính điểm Sáng tác (+1 mỗi lượt thích, +3 khi có người dùng câu của bạn). Câu được thích nhiều nhất tuần được xem xét làm câu mặc định (+50). <Link href="/quy-dinh">Quy định cộng đồng</Link></p>
       </div>
     </Shell>

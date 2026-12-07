@@ -29,7 +29,7 @@ export default function ProfilePage() {
 
   return (
     <Shell>
-      <div className="col" style={{ maxWidth: 640, gap: 16 }}>
+      <div className="page page-narrow">
         <div className="row"><Seal ch={profile.seal_char} size={64} bg={sealBg(profile.seal_style)} /><div><h1 style={{ margin: 0, fontSize: 24 }}>{profile.display_name}</h1>
           <div className="poem" style={{ fontSize: 22, color: 'var(--seal)', fontStyle: 'normal', fontWeight: 600 }}>{scholarTitle(known >= 300 ? 2 : 1)}</div>
           <div className="muted" style={{ fontSize: 13 }}>@{profile.handle}{isPro ? ' · Pro' : ''} · {creatorTitle(points)} ({points} điểm Sáng tác)</div></div></div>
@@ -39,7 +39,7 @@ export default function ProfilePage() {
           <div className="box" style={{ padding: 12 }}><div style={{ fontSize: 22, fontWeight: 600 }}>{profile.streak_freezes}</div><div className="muted" style={{ fontSize: 12 }}>lượt đóng băng</div></div>
         </div>
         <section className="box col" style={{ padding: 18 }}>
-          <h2 style={{ margin: 0, fontSize: 17 }}>Mời bạn học cùng</h2>
+          <h2 className="section-title">Mời bạn học cùng</h2>
           <p className="muted" style={{ margin: 0 }}>Bạn bè nhận <b style={{ color: 'var(--ink)' }}>14 ngày Pro</b>. Bạn nhận <b style={{ color: 'var(--ink)' }}>1 tháng Pro</b> khi họ đăng ký.</p>
           <div className="row"><b style={{ fontSize: 18, letterSpacing: '.08em' }} className="grow">{profile.invite_code}</b>
             <button className="btn btn-dark" onClick={() => { navigator.clipboard?.writeText(link); setCopied(true); }}>{copied ? 'Đã chép link' : 'Chép link mời'}</button></div>
@@ -50,7 +50,7 @@ export default function ProfilePage() {
           <Link href="/phong-thi" className="box col" style={{ padding: 14, textDecoration: 'none', gap: 4 }}><b>Phòng thi Live</b><span className="muted" style={{ fontSize: 12 }}>Chủ nhật 20:00</span></Link>
         </div>
         <section id="ngay-thi" className="box col" style={{ padding: 18, gap: 8 }}>
-          <h2 style={{ margin: 0, fontSize: 17 }}>Ngày thi HSK của bạn</h2>
+          <h2 className="section-title">Ngày thi HSK của bạn</h2>
           <div className="row" style={{ gap: 8 }}>
             <input type="date" className="input" style={{ maxWidth: 200 }} defaultValue={profile.exam_date ?? ''} onChange={async (e) => { await setExamDate(profile.id, e.target.value || null); refresh(); }} />
             {profile.exam_date && <button className="btn btn-soft" onClick={async () => { await setExamDate(profile.id, null); refresh(); }}>Xoá</button>}
@@ -65,12 +65,12 @@ export default function ProfilePage() {
           await supabase().from('profiles').update({ display_name: name.trim() || profile.display_name, seal_char: [...seal.trim()][0] ?? profile.seal_char }).eq('id', profile.id);
           refresh();
         }}>
-          <h2 style={{ margin: 0, fontSize: 17 }}>Hồ sơ</h2>
+          <h2 className="section-title">Hồ sơ</h2>
           <label className="col" style={{ gap: 4, fontSize: 13 }}>Tên hiển thị<input className="input" value={name} onChange={(e) => setName(e.target.value)} /></label>
           <label className="col" style={{ gap: 4, fontSize: 13 }}>Chữ trên con dấu<input className="input han" value={seal} onChange={(e) => setSeal(e.target.value)} maxLength={2} style={{ width: 90, fontSize: 24 }} /></label>
-          <div className="row"><button className="btn btn-primary">Lưu</button>{!isPro && <Link className="btn btn-soft" href="/pro">Xiu Pro</Link>}
+          <div className="actions"><button className="btn btn-primary">Lưu</button>{!isPro && <Link className="btn btn-soft" href="/pro">Xiu Pro</Link>}
             {profile.is_admin && <Link className="btn btn-soft" href="/quan-tri">Quản trị</Link>}
-            <button type="button" className="btn btn-soft" onClick={() => supabase().auth.signOut()}>Đăng xuất</button></div>
+            <button type="button" className="btn btn-soft" style={{ marginLeft: 'auto' }} onClick={() => supabase().auth.signOut()}>Đăng xuất</button></div>
         </form>
       </div>
     </Shell>

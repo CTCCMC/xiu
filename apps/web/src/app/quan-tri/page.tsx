@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { Character, Post } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { allCharacters, postsFor } from '@/lib/data';
@@ -16,11 +17,11 @@ export default function AdminPage() {
   if (!profile.is_admin) return <Shell><p>Trang này chỉ dành cho quản trị.</p></Shell>;
   return (
     <Shell>
-      <div className="col">
-        <h1 style={{ margin: 0, fontSize: 22 }}>Quản trị</h1>
-        <div className="row" style={{ flexWrap: 'wrap' }}>
+      <div className="page page-wide">
+        <PageHeader title="Quản trị" />
+        <div className="seg" role="tablist">
           {([['content', 'Duyệt nội dung'], ['defaults', 'Câu nhớ mặc định'], ['creators', 'Người dạy'], ['classes', 'Lớp chờ duyệt'], ['reports', 'Báo cáo']] as [Tab, string][]).map(([t, l]) => (
-            <button key={t} className={'btn ' + (tab === t ? 'btn-dark' : 'btn-soft')} onClick={() => setTab(t)}>{l}</button>
+            <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{l}</button>
           ))}
         </div>
         {tab === 'content' && <ContentReview />}

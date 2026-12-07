@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
@@ -17,19 +18,76 @@ export function T({ children, style, han, numberOfLines }: { children: React.Rea
   return <Text numberOfLines={numberOfLines} style={[{ color: C.ink, fontSize: 15 }, han && { fontFamily: 'serif' }, style as TextStyle]}>{children}</Text>;
 }
 
+/** Size scale shared by every tappable thing: sm 36, md 48, lg 56; icons 44 (52 on the feed rail); pills 32. */
+export const SIZE = { sm: 36, md: 48, lg: 56, icon: 44, rail: 52, pill: 32 } as const;
+
 /** Button with a spring press-scale and a light haptic. */
-export function Btn({ title, onPress, kind = 'primary', disabled, style }: { title: string; onPress?: () => void; kind?: 'primary' | 'dark' | 'soft'; disabled?: boolean; style?: ViewStyle }) {
+export function Btn({ title, onPress, kind = 'primary', size = 'md', block, disabled, style }: { title: string; onPress?: () => void; kind?: 'primary' | 'dark' | 'soft' | 'gold'; size?: 'sm' | 'md' | 'lg'; block?: boolean; disabled?: boolean; style?: ViewStyle }) {
   const s = useSharedValue(1);
   const a = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
-  const bg = kind === 'primary' ? C.seal : kind === 'dark' ? C.ink : C.paper2;
-  const fg = kind === 'soft' ? C.ink : '#FFF6EE';
+  const bg = kind === 'primary' ? C.seal : kind === 'dark' ? C.ink : kind === 'gold' ? C.gold : C.paper2;
+  const fg = kind === 'soft' || kind === 'gold' ? C.ink : '#FFF6EE';
+  const h = SIZE[size];
+  const { flex, width, alignSelf, ...inner } = StyleSheet.flatten(style) ?? {};
   return (
-    <Pressable disabled={disabled} accessibilityRole="button" onPressIn={() => (s.value = withSpring(0.96, { damping: 15, stiffness: 400 }))}
+    <Pressable disabled={disabled} accessibilityRole="button" style={{ flex, width, alignSelf: alignSelf ?? (block ? 'stretch' : block === false ? 'flex-start' : undefined) }} onPressIn={() => (s.value = withSpring(0.96, { damping: 15, stiffness: 400 }))}
       onPressOut={() => (s.value = withSpring(1, { damping: 12, stiffness: 300 }))} onPress={() => { tap(); onPress?.(); }}>
-      <Animated.View style={[styles.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1 }, a, style]}>
-        <Text style={{ color: fg, fontWeight: '700', fontSize: 15 }}>{title}</Text>
+      <Animated.View style={[styles.btn, { height: h, paddingHorizontal: size === 'sm' ? 12 : 18, borderRadius: size === 'sm' ? 10 : 14, backgroundColor: bg, opacity: disabled ? 0.45 : 1 }, a, inner]}>
+        <Text numberOfLines={1} style={{ color: fg, fontWeight: '700', fontSize: size === 'sm' ? 13 : size === 'lg' ? 17 : 15 }}>{title}</Text>
       </Animated.View>
     </Pressable>
+  );
+}
+
+/** Round icon button. `on` fills it with the seal colour, `dark` with ink. */
+export function IconBtn({ icon, onPress, label, size = 'icon', on, dark, han }: { icon: string; onPress?: () => void; label: string; size?: 'icon' | 'rail' | 'sm'; on?: boolean; dark?: boolean; han?: boolean }) {
+  const d = SIZE[size];
+  const bg = on ? C.seal : dark ? C.ink : C.card;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} hitSlop={6} onPress={() => { tap(); onPress?.(); }}
+      style={({ pressed }) => ({ width: d, height: d, borderRadius: d / 2, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', borderWidth: on || dark ? 0 : 1, borderColor: C.line, transform: [{ scale: pressed ? 0.94 : 1 }] })}>
+      <Text style={{ fontSize: d * 0.38, color: on || dark ? '#FFF6EE' : C.ink, fontFamily: han ? 'serif' : undefined, fontWeight: han ? '700' : '400' }}>{icon}</Text>
+    </Pressable>
+  );
+}
+
+/** Tappable pill for filters and quick choices. */
+export function Pill({ text, onPress, active, tone = 'plain', han }: { text: string; onPress?: () => void; active?: boolean; tone?: 'plain' | 'dark' | 'glass'; han?: boolean }) {
+  const bg = active ? C.ink : tone === 'dark' ? C.ink : tone === 'glass' ? 'rgba(20,16,13,.6)' : C.card;
+  const fg = active || tone !== 'plain' ? C.paper : C.ink;
+  return (
+    <Pressable accessibilityRole="button" onPress={() => { tap(); onPress?.(); }}
+      style={({ pressed }) => ({ height: SIZE.pill, paddingHorizontal: 12, borderRadius: 999, backgroundColor: bg, justifyContent: 'center', borderWidth: active || tone !== 'plain' ? 0 : 1, borderColor: C.line, opacity: pressed ? 0.8 : 1 })}>
+      <Text style={{ color: fg, fontWeight: '600', fontSize: han ? 18 : 13, fontFamily: han ? 'serif' : undefined }}>{text}</Text>
+    </Pressable>
+  );
+}
+
+/** Segmented control (tabs). */
+export function Seg<T extends string>({ items, value, onChange }: { items: [T, string][]; value: T; onChange: (v: T) => void }) {
+  return (
+    <View style={{ flexDirection: 'row', padding: 4, gap: 4, backgroundColor: C.paper2, borderRadius: 12, alignSelf: 'flex-start', flexWrap: 'wrap' }}>
+      {items.map(([k, l]) => (
+        <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: value === k }} onPress={() => { tap(); onChange(k); }}
+          style={{ height: SIZE.sm, paddingHorizontal: 14, borderRadius: 9, justifyContent: 'center', backgroundColor: value === k ? C.card : 'transparent' }}>
+          <Text style={{ fontWeight: '700', fontSize: 13, color: value === k ? C.ink : C.ink3 }}>{l}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+/** Screen header for stack screens: back, title, optional subtitle and action. */
+export function ScreenHeader({ title, sub, action, dark }: { title: string; sub?: string; action?: React.ReactNode; dark?: boolean }) {
+  return (
+    <View style={{ gap: 4 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} dark={dark} />
+        <Text style={{ flex: 1, fontSize: 24, fontWeight: '800', color: dark ? C.paper : C.ink }} numberOfLines={1}>{title}</Text>
+        {action}
+      </View>
+      {!!sub && <Text style={{ color: dark ? '#cbbfaf' : C.ink3, fontSize: 14, lineHeight: 20 }}>{sub}</Text>}
+    </View>
   );
 }
 
@@ -156,7 +214,7 @@ export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.paper },
   box: { backgroundColor: C.card, borderRadius: 18, borderWidth: 1, borderColor: C.line, padding: 16 },
   input: { height: 48, borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.card, paddingHorizontal: 14, fontSize: 16, color: C.ink },
-  h1: { fontSize: 24, fontWeight: '700', color: C.ink },
+  h1: { fontSize: 24, fontWeight: '800', color: C.ink },
   h2: { fontSize: 17, fontWeight: '700', color: C.ink },
   muted: { color: C.ink3, fontSize: 13 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },

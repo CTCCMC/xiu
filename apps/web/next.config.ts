@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["ffmpeg-static"],
   outputFileTracingIncludes: {
     "/api/tone": ["../../node_modules/ffmpeg-static/ffmpeg"],
+    "/api/media": ["../../node_modules/ffmpeg-static/ffmpeg"],
   },
 };
 

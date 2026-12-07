@@ -66,12 +66,12 @@ export default function ClassPage() {
               <>
                 <div className="row" style={{ alignItems: 'baseline' }}><span style={{ fontSize: 30, fontWeight: 700 }}>{formatVnd(price)}</span>{isPro && <span className="muted" style={{ textDecoration: 'line-through' }}>{formatVnd(c.price_vnd)}</span>}</div>
                 <div className="muted" style={{ fontSize: 13 }}>Trọn đời · {lessons.length} bài · thẻ ôn vào lịch FSRS{isPro ? ' · đã giảm 20% cho Pro' : ''}</div>
-                <button className="btn btn-primary" style={{ height: 54 }} disabled={busy || !uid} onClick={async () => {
+                <button className="btn btn-primary btn-lg btn-block" disabled={busy || !uid} onClick={async () => {
                   setBusy(true); setMsg('');
                   try { const r = await startCheckout({ kind: 'class', classId: c.id, ref }); if (r.pending) setMsg(r.message ?? ''); } catch (e) { setMsg(e instanceof Error ? e.message : 'Lỗi'); }
                   setBusy(false);
                 }}>{uid ? `Thanh toán ${formatVnd(price)}` : 'Đăng nhập để mua'}</button>
-                {!uid && <Link className="btn btn-soft" href={`/dang-nhap?next=/lop/${c.slug}`}>Đăng nhập</Link>}
+                {!uid && <Link className="btn btn-soft btn-block" href={`/dang-nhap?next=/lop/${c.slug}`}>Đăng nhập</Link>}
                 <div className="muted" style={{ fontSize: 12, lineHeight: 1.5 }}>Chuyển khoản VietQR, ví hoặc thẻ. Hoàn tiền trong 14 ngày nếu học chưa quá 3 bài. Mua xong, mở app Xiu cùng tài khoản là thấy lớp.</div>
                 {msg && <div className="chip chip-warn">{msg}</div>}
               </>

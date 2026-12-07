@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
@@ -6,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { type Cosmetic, type Friend, type Gift, EARN_LABEL, GIFT_ERR, claimMilestones, cosmetics, equip, friends, markGiftsSeen, myGifts, sealBg, sendFreeze } from '@/lib/more';
 import { C } from '@/lib/theme';
-import { Btn, Seal, T, styles, tap } from '@/ui';
+import { Btn, ScreenHeader, Seal, T, styles, tap } from '@/ui';
 
 /** Gifts and the wardrobe. Paid seal styles are only sold on the web, so the app shows owned and earned items only. */
 export default function GiftsScreen() {
@@ -42,8 +41,7 @@ export default function GiftsScreen() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.paper }}>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 16 }}>
-        <Pressable onPress={() => router.back()}><T style={{ color: C.ink3 }}>← Quay lại</T></Pressable>
-        <T style={{ fontSize: 28, fontWeight: '800' }}>Quà và con dấu</T>
+        <ScreenHeader title="Quà và con dấu" sub="Tặng bạn bè, đổi con dấu, xem đồ đã mở khoá." />
         {fresh.length > 0 && <Animated.View entering={BounceIn} style={{ backgroundColor: C.gold, borderRadius: 16, padding: 14 }}><T style={{ fontWeight: '700' }}>🎉 Bạn vừa mở khoá: {fresh.map(nameOf).join(', ')}</T></Animated.View>}
 
         {gifts.length > 0 && (
@@ -95,7 +93,7 @@ export default function GiftsScreen() {
                   : <View style={{ width: 52, height: 52, borderRadius: 14, borderWidth: c.kind === 'frame' ? 4 : 0, borderColor: C.gold, backgroundColor: c.kind === 'theme' ? (short === 'muc-dem' ? C.ink : C.paper2) : 'transparent' }} />}
                 <T style={{ fontWeight: '700', textAlign: 'center' }}>{c.name}</T>
                 {own ? (isCurrent(c) ? <T style={{ color: C.teal, fontWeight: '700' }}>Đang dùng</T>
-                  : <Btn kind="soft" title="Dùng" onPress={async () => { await equip(uid!, c); refresh(); }} />)
+                  : <Btn kind="soft" size="sm" title="Dùng" onPress={async () => { await equip(uid!, c); refresh(); }} />)
                   : <T style={{ color: C.ink3, fontSize: 12, textAlign: 'center' }}>Mở khoá: {EARN_LABEL[c.earned_by ?? ''] ?? c.earned_by}</T>}
               </View>
             );

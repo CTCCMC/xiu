@@ -8,7 +8,7 @@ import { captureRef } from 'react-native-view-shot';
 import { useAuth } from '@/lib/auth';
 import { myWrapped, storiesFor, type Wrapped, wrappedRange } from '@/lib/more';
 import { C } from '@/lib/theme';
-import { Btn, tap } from '@/ui';
+import { Btn, IconBtn, Pill } from '@/ui';
 
 export default function WrappedScreen() {
   const { session, profile } = useAuth();
@@ -32,20 +32,16 @@ export default function WrappedScreen() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#0F0C0A', alignItems: 'center', gap: 12 }}>
       <View style={{ flexDirection: 'row', width: cw, alignItems: 'center', gap: 8, paddingTop: 6 }}>
-        <Pressable onPress={() => router.back()}><Text style={{ color: C.mute, fontSize: 22 }}>✕</Text></Pressable>
+        <IconBtn icon="✕" label="Đóng" size="sm" dark onPress={() => router.back()} />
         <View style={{ flex: 1 }} />
-        {(['month', 'year'] as const).map((k) => (
-          <Pressable key={k} onPress={() => { tap(); setKind(k); }} style={{ backgroundColor: kind === k ? C.paper : '#2A2420', borderRadius: 999, paddingHorizontal: 14, height: 34, justifyContent: 'center' }}>
-            <Text style={{ color: kind === k ? C.ink : C.paper, fontWeight: '700' }}>{k === 'month' ? 'Tháng này' : 'Năm nay'}</Text>
-          </Pressable>
-        ))}
+        {(['month', 'year'] as const).map((k) => <Pill key={k} tone="glass" active={kind === k} text={k === 'month' ? 'Tháng này' : 'Năm nay'} onPress={() => setKind(k)} />)}
       </View>
       {!s ? <Text style={{ color: C.mute, marginTop: 80 }}>Đang tổng kết...</Text> : (
         <>
           <View style={{ flexDirection: 'row', gap: 4, width: cw }}>
             {stories.map((_, k) => <View key={k} style={{ flex: 1, height: 3, borderRadius: 2, backgroundColor: k <= i ? C.paper : '#3A3129' }} />)}
           </View>
-          <Pressable onPress={(e) => { tap(); setI(e.nativeEvent.locationX < cw / 3 ? Math.max(0, i - 1) : Math.min(stories.length - 1, i + 1)); }}>
+          <Pressable onPress={(e) => { setI(e.nativeEvent.locationX < cw / 3 ? Math.max(0, i - 1) : Math.min(stories.length - 1, i + 1)); }}>
             <View ref={card} collapsable={false} style={{ width: cw, aspectRatio: 9 / 16, borderRadius: 24, backgroundColor: s.bg, padding: 28, justifyContent: 'space-between' }}>
               <Animated.Text key={'k' + i + kind} entering={FadeIn.duration(400)} style={{ color: s.fg, opacity: 0.8, letterSpacing: 1, fontSize: 13, textTransform: 'uppercase' }}>{s.kicker}</Animated.Text>
               <View style={{ gap: 12 }}>
@@ -58,7 +54,7 @@ export default function WrappedScreen() {
               </View>
             </View>
           </Pressable>
-          <Btn title="Chia sẻ thẻ này" onPress={share} style={{ width: cw }} />
+          <Btn size="lg" title="Chia sẻ thẻ này" onPress={share} style={{ width: cw }} />
         </>
       )}
     </SafeAreaView>

@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
 import { nudge } from '@/lib/more';
 import { C } from '@/lib/theme';
-import { Btn, Flame, Seal, T, styles, tap } from '@/ui';
+import { Btn, Flame, IconBtn, Seal, styles, T, tap } from '@/ui';
 
 interface Pair { id: string; status: string; incoming: boolean; partner: { id: string; handle: string; display_name: string; seal_char: string }; days: number; today: boolean }
 
@@ -46,7 +46,7 @@ export default function Streak() {
   return (
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 14 }}>
-        <Pressable onPress={() => router.back()} hitSlop={12}><T style={{ fontSize: 22 }}>‹</T></Pressable>
+        <IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} />
         <View style={{ backgroundColor: C.ink, borderRadius: 22, padding: 20, gap: 14 }}>
           <View style={styles.row}><Flame size={56} /><View><Text style={{ color: C.paper, fontSize: 44, fontWeight: '700' }}>{streak}</Text><Text style={{ color: '#CBBFAF' }}>ngày liên tục</Text></View></View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>

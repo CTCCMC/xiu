@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { C } from '@/lib/theme';
-import { T, styles } from '@/ui';
+import { IconBtn, styles, T } from '@/ui';
 
 interface Row { id: string; slug: string; title: string; cover_glyph: string; price_iap_vnd: number | null; price_vnd: number; student_count: number; iap_product_id: string | null }
 
@@ -30,7 +30,7 @@ export default function Classes() {
   return (
     <SafeAreaView style={styles.screen}>
       <FlatList data={visible} keyExtractor={(r) => r.id} contentContainerStyle={{ padding: 18, gap: 12 }}
-        ListHeaderComponent={<View style={[styles.row, { marginBottom: 6 }]}><Pressable onPress={() => router.back()} hitSlop={12}><T style={{ fontSize: 22 }}>‹</T></Pressable><T style={styles.h1}>Lớp học</T></View>}
+        ListHeaderComponent={<View style={[styles.row, { marginBottom: 6 }]}><IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} /><T style={styles.h1}>Lớp học</T></View>}
         ListEmptyComponent={<T style={styles.muted}>Chưa có lớp nào.</T>}
         renderItem={({ item }) => (
           <Pressable onPress={() => router.push(`/lop/${item.slug}`)} style={[styles.box, styles.row, { padding: 0, overflow: 'hidden' }]}>

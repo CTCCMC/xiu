@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { myWrapped, storiesFor, type Wrapped, wrappedRange } from '@/lib/more';
@@ -30,11 +31,14 @@ export default function WrappedPage() {
 
   return (
     <Shell>
-      <div className="col" style={{ gap: 14, alignItems: 'center' }}>
-        <div className="row" style={{ gap: 8 }}>
-          <button className={'btn ' + (kind === 'month' ? 'btn-dark' : 'btn-soft')} onClick={() => setKind('month')}>Tháng này</button>
-          <button className={'btn ' + (kind === 'year' ? 'btn-dark' : 'btn-soft')} onClick={() => setKind('year')}>Năm nay</button>
-        </div>
+      <div className="page page-narrow">
+        <PageHeader title="Xiu Wrapped" sub={`${range.label}: hành trình chữ Hán của bạn. Chạm bên phải thẻ để xem tiếp.`} actions={
+          <div className="seg" role="tablist">
+            <button role="tab" aria-selected={kind === 'month'} onClick={() => setKind('month')}>Tháng này</button>
+            <button role="tab" aria-selected={kind === 'year'} onClick={() => setKind('year')}>Năm nay</button>
+          </div>
+        } />
+        <div className="col" style={{ alignItems: 'center', gap: 14 }}>
         {!s ? <p className="muted">Đang tổng kết...</p> : (
           <>
             <div className="row" style={{ gap: 4, width: 360 }}>
@@ -52,14 +56,17 @@ export default function WrappedPage() {
                 <span style={{ opacity: 0.7, fontSize: 13 }}>{i + 1}/{stories.length}</span>
               </div>
             </div>
-            <div className="row" style={{ gap: 8 }}>
-              <button className="btn btn-soft" disabled={i === 0} onClick={() => setI(i - 1)}>←</button>
-              <button className="btn btn-primary" onClick={() => save(true)}>Chia sẻ thẻ này</button>
-              <button className="btn btn-soft" onClick={() => save(false)}>Tải ảnh</button>
-              <button className="btn btn-soft" disabled={i === stories.length - 1} onClick={() => setI(i + 1)}>→</button>
+            <div className="actions" style={{ width: 360, justifyContent: 'space-between' }}>
+              <button className="btn btn-icon btn-sm" aria-label="Thẻ trước" disabled={i === 0} onClick={() => setI(i - 1)}>←</button>
+              <div className="actions">
+                <button className="btn btn-primary" onClick={() => save(true)}>Chia sẻ thẻ này</button>
+                <button className="btn btn-soft" onClick={() => save(false)}>Tải ảnh</button>
+              </div>
+              <button className="btn btn-icon btn-sm" aria-label="Thẻ sau" disabled={i === stories.length - 1} onClick={() => setI(i + 1)}>→</button>
             </div>
           </>
         )}
+        </div>
       </div>
     </Shell>
   );
