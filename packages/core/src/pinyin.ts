@@ -131,7 +131,7 @@ export function transferChip(code: string | null | undefined): { label: string; 
     case 'Giống': return { label: 'Đoán ra ngay', tip: 'Âm Hán Việt nói luôn nghĩa, như tiếng Việt.', tone: 'teal' };
     case 'Gần giống': return { label: 'Gần nghĩa', tip: 'Âm Hán Việt gợi gần đúng nghĩa, chỉ lệch một chút.', tone: 'warn' };
     case 'Bẫy': return { label: 'Coi chừng bẫy', tip: 'Nghe quen trong tiếng Việt nhưng nghĩa khác hẳn.', tone: 'seal' };
-    case 'Không gợi ý': return { label: 'Nhớ thẳng nghĩa', tip: 'Âm Hán Việt không giúp đoán nghĩa, nhớ thẳng nghĩa của từ.', tone: 'plain' };
+    case 'Không gợi ý': return { label: 'Học như từ mới', tip: 'Âm Hán Việt không giúp đoán nghĩa, học từ này như một từ hoàn toàn mới.', tone: 'plain' };
     default: return null;
   }
 }
