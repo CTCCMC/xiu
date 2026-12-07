@@ -333,10 +333,11 @@ function flipTiming(): KeyframeAnimationOptions {
 const REVEAL = ['.page-head', '.box', '.tile', '.card', 'section', '[data-reveal]'].join(', ');
 
 /** Mounted once in the Shell: no page opts in. `data-no-reveal` opts a subtree out. */
-export function PageReveal() {
+/** `root`: the element whose blocks rise in; the dashboard's `.main` by default, the landing page passes its own. */
+export function PageReveal({ root = '.main' }: { root?: string } = {}) {
   const pathname = usePathname();
   useEffect(() => {
-    const main = document.querySelector('.main');
+    const main = document.querySelector(root);
     if (!main || typeof IntersectionObserver === 'undefined' || reducedMotion()) return;
     const io = new IntersectionObserver((entries) => {
       let i = 0;
@@ -369,6 +370,6 @@ export function PageReveal() {
     const mo = new MutationObserver(soon);
     mo.observe(main, { childList: true, subtree: true });
     return () => { mo.disconnect(); io.disconnect(); if (f) cancelAnimationFrame(f); };
-  }, [pathname]);
+  }, [pathname, root]);
   return null;
 }

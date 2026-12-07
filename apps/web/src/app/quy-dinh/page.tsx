@@ -1,10 +1,12 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { LegalPage } from '@/components/Site';
+import { COMPANY } from '@/lib/company';
+
+export const metadata: Metadata = { title: 'Quy định cộng đồng · Xiu' };
 
 export default function RulesPage() {
   return (
-    <div style={{ maxWidth: 680, margin: '0 auto', padding: '40px 20px', lineHeight: 1.7 }}>
-      <Link href="/">← Xiu</Link>
-      <h1>Quy định cộng đồng</h1>
+    <LegalPage title="Quy định cộng đồng" updated="07/12/2026" intro="Xiu là nơi mọi người cùng học. Các quy định này giữ cho câu nhớ, bài viết và lớp học hữu ích và an toàn cho tất cả.">
       <ol>
         <li>Câu nhớ, ảnh và link phải giúp học tiếng Trung. Không quảng cáo, không spam link bán khoá học ngoài Xiu.</li>
         <li>Không nội dung tục tĩu, xúc phạm, phân biệt, bạo lực hay khiêu dâm. Không đăng thông tin cá nhân của người khác.</li>
@@ -13,6 +15,7 @@ export default function RulesPage() {
         <li>Mỗi bài và bình luận đều có nút Báo cáo. Bài bị báo cáo được ẩn trong lúc kiểm tra.</li>
         <li>Câu nhớ mặc định luôn được Xiu duyệt trước khi hiện trên bài học của mọi người.</li>
       </ol>
-    </div>
+      <p>Vi phạm nhiều lần có thể bị tạm khoá tài khoản. Thấy nội dung vi phạm, bấm Báo cáo hoặc gửi email tới <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
+    </LegalPage>
   );
 }

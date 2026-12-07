@@ -9,6 +9,7 @@ import { allCharacters, dueCards, myCards, newAllowance, nextNewChars } from '@/
 import { supabase } from '@/lib/supabase';
 import { RollingNumber, Ring, TravelBar } from '@/components/motion';
 import { HUE, masteryColour, mixColour } from '@xiu/core';
+import { Landing } from '@/components/Landing';
 
 type Cell = { ch: string; state: 'known' | 'learning' | 'new' | 'today' };
 
@@ -160,21 +161,5 @@ function ExamCountdown() {
       <div style={{ fontSize: 14, fontWeight: 700 }}>Ngày thi HSK · {exam.toLocaleDateString('vi-VN')}</div>
       <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--seal)' }}>{days === 0 ? 'Hôm nay! Cố lên' : <>còn <RollingNumber value={days} /> ngày</>}</div>
     </Link>
-  );
-}
-
-function Landing() {
-  return (
-    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 24 }}>
-      <div className="col" style={{ maxWidth: 560, gap: 18, textAlign: 'center', alignItems: 'center' }}>
-        <Seal ch="秀" size={84} />
-        <h1 style={{ fontSize: 44, margin: 0 }}>Xiu</h1>
-        <p className="poem" style={{ fontSize: 26, margin: 0 }}>Tiếng Trung, kiểu người Việt.</p>
-        <p className="muted" style={{ fontSize: 16, lineHeight: 1.6, margin: 0 }}>
-          Học chữ Hán qua bộ phận, âm và câu nhớ lục bát. Ôn tập đúng lúc sắp quên. Lướt như mạng xã hội, giữ chuỗi cùng bạn bè. HSK 1 đến 9.
-        </p>
-        <div className="actions"><Link className="btn btn-primary btn-lg" href="/dang-nhap">Bắt đầu miễn phí</Link><Link className="btn btn-soft btn-lg" href="/lop">Xem lớp học</Link></div>
-      </div>
-    </div>
   );
 }
