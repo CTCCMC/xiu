@@ -14,7 +14,7 @@ export default function AdminPage() {
   const { profile } = useAuth();
   const [tab, setTab] = useState<Tab>('content');
   if (!profile) return <Shell><p className="muted">Đang tải...</p></Shell>;
-  if (!profile.is_admin) return <Shell><p>Trang này chỉ dành cho quản trị.</p></Shell>;
+  if (!profile.is_admin) return <Shell><div className="page"><PageHeader title="Quản trị" sub="Trang này chỉ dành cho quản trị viên của Xiu." /></div></Shell>;
   return (
     <Shell>
       <div className="page page-wide">

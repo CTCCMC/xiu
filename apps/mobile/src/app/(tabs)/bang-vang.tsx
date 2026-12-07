@@ -1,12 +1,12 @@
 import { creatorTitle } from '@xiu/core';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { FlatList, Pressable, Text, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { C } from '@/lib/theme';
-import { Seal, T, styles } from '@/ui';
+import { Seal, T, styles, Seg } from '@/ui';
 
 type Tab = 'week' | 'friends' | 'creators';
 interface Row { user_id: string; handle: string; display_name: string; seal_char: string; score: number; sub: string }
@@ -49,13 +49,7 @@ export default function Board() {
     <SafeAreaView style={styles.screen} edges={['top']}>
       <View style={{ padding: 18, gap: 12 }}>
         <T style={styles.h1}>Bảng vàng</T>
-        <View style={{ flexDirection: 'row', gap: 6 }}>
-          {([['week', 'Tuần'], ['friends', 'Bạn bè'], ['creators', 'Sáng tác']] as [Tab, string][]).map(([t, l]) => (
-            <Pressable key={t} onPress={() => setTab(t)} style={{ paddingHorizontal: 16, height: 38, borderRadius: 12, justifyContent: 'center', backgroundColor: tab === t ? C.ink : C.paper2 }}>
-              <Text style={{ fontWeight: '700', color: tab === t ? C.paper : C.ink }}>{l}</Text>
-            </Pressable>
-          ))}
-        </View>
+        <Seg items={[['week', 'Tuần'], ['friends', 'Bạn bè'], ['creators', 'Sáng tác']] as [Tab, string][]} value={tab} onChange={setTab} />
       </View>
       <FlatList data={rows} keyExtractor={(r) => r.user_id} contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 40 }}
         ListEmptyComponent={<T style={styles.muted}>Chưa có ai trên bảng.</T>}

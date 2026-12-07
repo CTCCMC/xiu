@@ -31,7 +31,7 @@ export async function registerPush(uid: string) {
 export function usePushNavigation() {
   const last = Notifications.useLastNotificationResponse();
   useEffect(() => {
-    const url = last?.notification.request.content.data?.url;
+    const url = last?.notification?.request?.content?.data?.url;
     if (typeof url === 'string' && last?.actionIdentifier === Notifications.DEFAULT_ACTION_IDENTIFIER) {
       router.push(url as never);
       Notifications.clearLastNotificationResponse();

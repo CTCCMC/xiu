@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View, type TextStyle, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type TextStyle, type ViewStyle, ScrollView } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import Svg, { ClipPath, Defs, G, Path, Polyline } from 'react-native-svg';
 import { WEB_ORIGIN } from '@/lib/supabase';
@@ -66,13 +66,46 @@ export function Pill({ text, onPress, active, tone = 'plain', han }: { text: str
 /** Segmented control (tabs). */
 export function Seg<T extends string>({ items, value, onChange }: { items: [T, string][]; value: T; onChange: (v: T) => void }) {
   return (
-    <View style={{ flexDirection: 'row', padding: 4, gap: 4, backgroundColor: C.paper2, borderRadius: 12, alignSelf: 'flex-start', flexWrap: 'wrap' }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, alignSelf: 'flex-start', maxWidth: '100%' }}
+      contentContainerStyle={{ flexDirection: 'row', padding: 4, gap: 4, backgroundColor: C.paper2, borderRadius: 12 }}>
       {items.map(([k, l]) => (
         <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: value === k }} onPress={() => { tap(); onChange(k); }}
           style={{ height: SIZE.sm, paddingHorizontal: 14, borderRadius: 9, justifyContent: 'center', backgroundColor: value === k ? C.card : 'transparent' }}>
           <Text style={{ fontWeight: '700', fontSize: 13, color: value === k ? C.ink : C.ink3 }}>{l}</Text>
         </Pressable>
       ))}
+    </ScrollView>
+  );
+}
+
+/** Grid of link tiles with a glyph, two per row (Tôi > Khám phá). */
+export function Tiles({ items }: { items: { to: string; g: string; title: string; sub: string }[] }) {
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+      {items.map((it) => (
+        <Pressable key={it.to} accessibilityRole="link" onPress={() => { tap(); router.push(it.to as never); }}
+          style={({ pressed }) => ({ width: '48.8%', minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, opacity: pressed ? 0.85 : 1 })}>
+          <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: C.paper2, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontFamily: 'serif', fontWeight: '700', fontSize: 18, color: C.seal }}>{it.g}</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text numberOfLines={1} style={{ fontWeight: '700', color: C.ink }}>{it.title}</Text>
+            <Text numberOfLines={2} style={{ fontSize: 12, color: C.ink3 }}>{it.sub}</Text>
+          </View>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+/** Empty state: a glyph, one line saying why it is empty, an optional next step. */
+export function Empty({ g, title, sub, action }: { g: string; title: string; sub?: string; action?: React.ReactNode }) {
+  return (
+    <View style={[styles.box, { alignItems: 'center', gap: 8, paddingVertical: 28 }]}>
+      <Seal ch={g} size={52} />
+      <Text style={{ fontSize: 17, fontWeight: '700', color: C.ink, textAlign: 'center' }}>{title}</Text>
+      {!!sub && <Text style={{ color: C.ink3, textAlign: 'center', lineHeight: 20 }}>{sub}</Text>}
+      {action}
     </View>
   );
 }

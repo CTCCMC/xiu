@@ -43,7 +43,7 @@ export default function ClassPage() {
 
   return (
     <Shell requireAuth={false}>
-      <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap', maxWidth: 1100 }}>
         <div className="col grow" style={{ minWidth: 320, gap: 16 }}>
           <div className="han" style={{ height: 280, borderRadius: 20, background: 'linear-gradient(160deg,#3a3129,#1f1a16)', color: '#f6f1e7', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', padding: 24 }}>
             <span style={{ position: 'absolute', right: 30, top: 20, fontSize: 170, opacity: .14 }}>{c.cover_glyph}</span>

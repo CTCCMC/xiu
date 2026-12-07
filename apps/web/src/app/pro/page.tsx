@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { formatVnd } from '@xiu/core';
+import { PageHeader } from '@/components/PageHeader';
 import { Shell, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { startCheckout } from '@/lib/checkout';
@@ -14,9 +15,10 @@ export default function ProPage() {
   const [busy, setBusy] = useState(false);
   return (
     <Shell>
-      <div className="col" style={{ maxWidth: 520 }}>
+      <div className="page page-narrow">
+        <PageHeader title="Xiu Pro" sub="Học không giới hạn, không quảng cáo. Huỷ bất cứ lúc nào." />
         <div className="col" style={{ borderRadius: 22, background: 'var(--ink)', color: 'var(--paper)', padding: 22, gap: 14 }}>
-          <div className="row"><Seal ch="秀" size={36} /><h1 style={{ margin: 0, fontSize: 22 }}>Xiu Pro</h1>{isPro && <span className="chip chip-teal">Đang dùng</span>}</div>
+          <div className="row"><Seal ch="秀" size={36} /><b style={{ fontSize: 18 }}>Bạn nhận được</b>{isPro && <span className="chip chip-teal">Đang dùng</span>}</div>
           <ul style={{ margin: 0, paddingLeft: 18, color: '#cbbfaf', lineHeight: 1.8 }}>{BENEFITS.map((b) => <li key={b}>{b}</li>)}</ul>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             {([['pro_year', 'Theo năm', 2490000, 'Tiết kiệm nhất'], ['pro_month', 'Theo tháng', 249000, '']] as const).map(([id, label, price, tag]) => (
@@ -26,7 +28,7 @@ export default function ProPage() {
               </button>
             ))}
           </div>
-          <button className="btn btn-primary" disabled={busy} onClick={async () => {
+          <button className="btn btn-primary btn-lg btn-block" disabled={busy} onClick={async () => {
             setBusy(true); setMsg('');
             try { const r = await startCheckout({ kind: 'pro', product: plan }); if (r.pending) setMsg(r.message ?? ''); } catch (e) { setMsg(e instanceof Error ? e.message : 'Lỗi'); }
             setBusy(false);

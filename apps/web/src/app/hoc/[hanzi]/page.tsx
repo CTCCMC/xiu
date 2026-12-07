@@ -63,7 +63,7 @@ export default function LessonPage() {
   if (!ch) return <Shell><p className="muted">Đang tải...</p></Shell>;
   if (locked) return (
     <Shell>
-      <div className="box col" style={{ padding: 28, maxWidth: 520 }}>
+      <div className="box col" style={{ padding: 28, maxWidth: 520, marginTop: 40 }}>
         <h1 style={{ margin: 0 }}>{ch.hanzi} thuộc HSK {ch.level}</h1>
         <p className="muted">Bản miễn phí gồm HSK 1 và ôn tập không giới hạn. Pro mở HSK 2 đến 9.</p>
         <Link className="btn btn-primary" href="/pro">Dùng thử Pro 7 ngày</Link>
@@ -74,7 +74,7 @@ export default function LessonPage() {
   const sc = ch.scene;
   return (
     <Shell>
-      <div className="col" style={{ gap: 16 }}>
+      <div className="page page-wide">
         <div className="row">
           <Link href="/" className="muted" style={{ textDecoration: 'none' }}>Học</Link><span className="muted">/</span>
           <span style={{ fontWeight: 600 }}>HSK {ch.level} · chữ thứ {ch.ord}</span>

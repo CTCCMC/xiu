@@ -44,11 +44,26 @@ export default function ProfilePage() {
           <div className="row"><b style={{ fontSize: 18, letterSpacing: '.08em' }} className="grow">{profile.invite_code}</b>
             <button className="btn btn-dark" onClick={() => { navigator.clipboard?.writeText(link); setCopied(true); }}>{copied ? 'Đã chép link' : 'Chép link mời'}</button></div>
         </section>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-          <Link href="/wrapped" className="box col" style={{ padding: 14, textDecoration: 'none', gap: 4 }}><b>Xiu Wrapped</b><span className="muted" style={{ fontSize: 12 }}>Tổng kết tháng và năm</span></Link>
-          <Link href="/qua" className="box col" style={{ padding: 14, textDecoration: 'none', gap: 4 }}><b>Quà và con dấu</b><span className="muted" style={{ fontSize: 12 }}>Tặng bạn, đổi con dấu</span></Link>
-          <Link href="/phong-thi" className="box col" style={{ padding: 14, textDecoration: 'none', gap: 4 }}><b>Phòng thi Live</b><span className="muted" style={{ fontSize: 12 }}>Chủ nhật 20:00</span></Link>
-        </div>
+        <section className="col" style={{ gap: 8 }}>
+          <h2 className="section-title">Khám phá</h2>
+          <div className="tiles">
+            {[
+              ['/chuoi', '火', 'Chuỗi ngày', 'Chuỗi đôi, đóng băng'],
+              ['/thu-phong', '书', 'Thư phòng', 'Học nhóm 3 đến 5 người'],
+              ['/phong-thi', '试', 'Phòng thi Live', 'Chủ nhật 20:00'],
+              ['/ban-do', '图', 'Bản đồ chữ', 'Biển hiệu quanh bạn'],
+              ['/lop', '班', 'Lớp học', 'Lớp của người dạy'],
+              ['/cau-nho', '诗', 'Câu nhớ', 'Câu mới của mọi người'],
+              ['/qua', '礼', 'Quà và con dấu', 'Tặng bạn, đổi con dấu'],
+              ['/wrapped', '秀', 'Xiu Wrapped', 'Tổng kết tháng và năm'],
+            ].map(([href, g, t, sub]) => (
+              <Link key={href} href={href} className="tile">
+                <span className="g" aria-hidden>{g}</span>
+                <span className="col" style={{ gap: 2, minWidth: 0 }}><b>{t}</b><span className="muted" style={{ fontSize: 12 }}>{sub}</span></span>
+              </Link>
+            ))}
+          </div>
+        </section>
         <section id="ngay-thi" className="box col" style={{ padding: 18, gap: 8 }}>
           <h2 className="section-title">Ngày thi HSK của bạn</h2>
           <div className="row" style={{ gap: 8 }}>

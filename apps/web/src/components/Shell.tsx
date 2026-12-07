@@ -6,7 +6,16 @@ import { claimMilestones } from '@/lib/more';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth';
 
-const NAV = [
+/** Phone-width bottom bar: the same 5 places as the app's tabs. Everything else is reached from Tôi. */
+const TABS = [
+  { href: '/', label: 'Học', g: '学' },
+  { href: '/on-tap', label: 'Ôn tập', g: '温' },
+  { href: '/luot', label: 'Lướt', g: '滑' },
+  { href: '/bang-vang', label: 'Bảng vàng', g: '榜' },
+  { href: '/toi', label: 'Tôi', g: '我' },
+];
+
+export const NAV = [
   { href: '/', label: 'Học', g: '学' },
   { href: '/on-tap', label: 'Ôn tập', g: '温' },
   { href: '/lop', label: 'Lớp học', g: '班' },
@@ -51,6 +60,23 @@ export function Shell({ children, requireAuth = true }: { children: React.ReactN
         <div className="note" style={{ marginTop: 'auto', padding: 14, borderRadius: 14, background: 'var(--ink)', color: 'var(--paper)', fontSize: 13, lineHeight: 1.5 }}>
           Cùng tài khoản trên app và web. Tiến độ, chuỗi ngày và lớp đã mua đồng bộ ngay.
         </div>
+      </nav>
+      <header className="topbar">
+        <Link href="/" className="row" style={{ gap: 8, textDecoration: 'none' }}>
+          <span className="seal" style={{ width: 30, height: 30, fontSize: 17 }} aria-hidden>秀</span>
+          <b style={{ fontSize: 18 }}>Xiu</b>
+        </Link>
+        {session && <Link href="/chuoi" className="chip chip-lg"><Flame size={16} /> {streak} ngày</Link>}
+      </header>
+      <nav className="tabbar" aria-label="Điều hướng nhanh">
+        {TABS.map((n) => {
+          const on = n.href === '/' ? path === '/' : path.startsWith(n.href);
+          return (
+            <Link key={n.href} href={n.href} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>
+              <span className="g" aria-hidden>{n.g}</span>{n.label}
+            </Link>
+          );
+        })}
       </nav>
       {session && <Toasts uid={session.user.id} />}
       <main className="main">{requireAuth && !session ? <p className="muted">Đang tải...</p> : children}</main>

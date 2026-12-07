@@ -126,12 +126,12 @@ export function MiniLesson({ cards }: { cards: MiniCard[] }) {
       <b style={{ textAlign: 'center' }}>{c.question}</b>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         {c.options.map((o, k) => (
-          <button key={k} className="btn btn-lg" disabled={pick != null} onClick={async () => {
+          <button key={k} className={'btn opt ' + (pick == null ? '' : k === c.answer ? 'right' : k === pick ? 'wrong' : 'dim')} disabled={pick != null} onClick={async () => {
             setPick(k);
             const ok = k === c.answer;
             if (ok) setRight((r) => r + 1);
             if (session) gradeItem(session.user.id, 'char', c.hanzi, ok ? 3 : 1, { mode: 'mini', correct: ok }).catch(() => {});
-          }} style={{ background: pick == null ? 'var(--card)' : k === c.answer ? 'var(--teal, #2F7D6D)' : k === pick ? 'var(--seal)' : 'var(--card)', color: pick != null && (k === c.answer || k === pick) ? '#fff' : 'var(--ink)' }}>{o}</button>
+          }}>{o}</button>
         ))}
       </div>
       {pick != null && (

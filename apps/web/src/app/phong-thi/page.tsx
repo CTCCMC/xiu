@@ -85,8 +85,8 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
   }
 
   return (
-    <div className="row" style={{ gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-      <div className="col" style={{ flex: '1 1 420px', maxWidth: 560, gap: 14 }}>
+    <div className="page page-wide quiz-grid">
+      <div className="col" style={{ gap: 14, minWidth: 0 }}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
           <span className="chip">{s.kind === 'weekly' ? 'Trận tuần' : 'Phòng luyện'} · {s.players} người</span>
           {s.me && <span className="chip chip-teal">{s.me.score} điểm · hạng {s.me.rank}</span>}
@@ -101,7 +101,7 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
         )}
 
         {(s.phase === 'question' || s.phase === 'reveal') && s.question && (
-          <div className="box col rise" key={s.idx} style={{ padding: 24, gap: 14 }}>
+          <div className="box col rise" key={s.idx} style={{ padding: 28, gap: 16 }}>
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <span className="muted">Câu {s.idx + 1}/{s.count}</span>
               <span style={{ fontWeight: 700, color: clock.left < 5 && s.phase === 'question' ? 'var(--seal)' : undefined }}>{s.phase === 'question' ? `${Math.ceil(clock.left)}s` : 'Đáp án'}</span>
@@ -109,17 +109,15 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
             <div style={{ height: 6, borderRadius: 3, background: 'var(--paper2, #eee)' }}>
               <div style={{ height: 6, borderRadius: 3, background: 'var(--seal)', width: `${s.phase === 'question' ? (clock.left / 15) * 100 : 0}%`, transition: 'width .2s linear' }} />
             </div>
-            <div className="han" style={{ fontSize: 96, textAlign: 'center', lineHeight: 1.1 }}>{s.question.hanzi}</div>
-            <b style={{ textAlign: 'center', fontSize: 20 }}>{s.question.prompt}</b>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="han" style={{ fontSize: 120, textAlign: 'center', lineHeight: 1.1 }}>{s.question.hanzi}</div>
+            <b style={{ textAlign: 'center', fontSize: 22 }}>{s.question.prompt}</b>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
               {s.question.options.map((o, i) => {
                 const right = s.phase === 'reveal' && s.answer === i;
                 const wrong = s.phase === 'reveal' && myChoice === i && s.answer !== i;
+                const cls = right ? 'right' : wrong ? 'wrong' : myChoice === i ? 'picked' : s.phase === 'reveal' || myChoice != null ? 'dim' : '';
                 return (
-                  <button key={i} onClick={() => answer(i)} disabled={s.phase !== 'question' || myChoice != null} className="btn"
-                    style={{ height: 64, fontSize: 18, background: right ? 'var(--teal, #2F7D6D)' : wrong ? 'var(--seal)' : myChoice === i ? 'var(--ink)' : 'var(--card)', color: right || wrong || myChoice === i ? '#fff' : 'var(--ink)' }}>
-                    {o}
-                  </button>
+                  <button key={i} onClick={() => answer(i)} disabled={s.phase !== 'question' || myChoice != null} className={'btn opt ' + cls}>{o}</button>
                 );
               })}
             </div>
@@ -143,7 +141,7 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
         )}
       </div>
 
-      <div className="box col" style={{ flex: '0 1 300px', padding: 16, gap: 6 }}>
+      <div className="box col" style={{ padding: 18, gap: 6, position: 'sticky', top: 24 }}>
         <b>Bảng xếp hạng</b>
         {s.board.map((b, i) => (
           <div key={b.user_id} className="row" style={{ gap: 10, padding: '6px 0', fontWeight: b.user_id === uid ? 700 : 400 }}>

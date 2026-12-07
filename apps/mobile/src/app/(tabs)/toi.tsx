@@ -8,17 +8,10 @@ import { myCards } from '@/lib/data';
 import { restorePurchases } from '@/lib/purchases';
 import { supabase, WEB_ORIGIN } from '@/lib/supabase';
 import { C } from '@/lib/theme';
-import { Btn, Flame, Seal, T, styles } from '@/ui';
+import { Btn, Flame, Seal, T, styles, Tiles } from '@/ui';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { sealBg, setExamDate } from '@/lib/more';
 
-function Item({ title, sub, to }: { title: string; sub: string; to: string }) {
-  return (
-    <Pressable onPress={() => router.push(to as never)} style={[styles.box, styles.row]}>
-      <View style={{ flex: 1 }}><T style={{ fontWeight: '700' }}>{title}</T><T style={styles.muted}>{sub}</T></View><T>›</T>
-    </Pressable>
-  );
-}
 
 export default function Me() {
   const { session, profile, streak, isPro, refresh } = useAuth();
@@ -53,14 +46,17 @@ export default function Me() {
           <View style={styles.row}><T style={{ flex: 1, fontSize: 18, fontWeight: '700', letterSpacing: 2 }}>{profile.invite_code}</T>
             <Btn kind="dark" title="Chia sẻ" onPress={() => Share.share({ message: `Học tiếng Trung cùng mình trên Xiu, nhận 14 ngày Pro: ${WEB_ORIGIN}/dang-nhap?moi=${profile.invite_code}` })} /></View>
         </View>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Pressable onPress={() => router.push('/wrapped')} style={[styles.box, { flex: 1, backgroundColor: C.ink }]}><T style={{ color: C.paper, fontWeight: '800' }}>Wrapped</T><T style={{ color: '#cbbfaf', fontSize: 12 }}>Tổng kết tháng, năm</T></Pressable>
-          <Pressable onPress={() => router.push('/qua')} style={[styles.box, { flex: 1 }]}><T style={{ fontWeight: '800' }}>Quà</T><T style={styles.muted}>Tặng bạn, con dấu</T></Pressable>
-        </View>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Pressable onPress={() => router.push('/phong-thi')} style={[styles.box, { flex: 1 }]}><T style={{ fontWeight: '800' }}>Phòng thi Live</T><T style={styles.muted}>Chủ nhật 20:00</T></Pressable>
-          <Pressable onPress={() => router.push('/ban-do')} style={[styles.box, { flex: 1 }]}><T style={{ fontWeight: '800' }}>Bản đồ chữ</T><T style={styles.muted}>Biển hiệu quanh bạn</T></Pressable>
-        </View>
+        <T style={styles.h2}>Khám phá</T>
+        <Tiles items={[
+          { to: '/chuoi', g: '火', title: 'Chuỗi ngày', sub: 'Chuỗi đôi, đóng băng' },
+          { to: '/thu-phong', g: '书', title: 'Thư phòng', sub: 'Học nhóm 3 đến 5 người' },
+          { to: '/phong-thi', g: '试', title: 'Phòng thi Live', sub: 'Chủ nhật 20:00' },
+          { to: '/ban-do', g: '图', title: 'Bản đồ chữ', sub: 'Biển hiệu quanh bạn' },
+          { to: '/lop', g: '班', title: 'Lớp học', sub: 'Lớp của người dạy' },
+          { to: '/qua', g: '礼', title: 'Quà, con dấu', sub: 'Tặng bạn, đổi con dấu' },
+          { to: '/wrapped', g: '秀', title: 'Xiu Wrapped', sub: 'Tổng kết tháng và năm' },
+          ...(!isPro ? [{ to: '/pro', g: '星', title: 'Xiu Pro', sub: 'Không quảng cáo, HSK 2 đến 9' }] : []),
+        ]} />
         <View style={[styles.box, { gap: 8 }]}>
           <T style={styles.h2}>Ngày thi HSK</T>
           {profile.exam_date && <T>Còn {Math.max(0, Math.ceil((new Date(profile.exam_date + 'T00:00:00+07:00').getTime() - Date.now()) / 86400000))} ngày · {new Date(profile.exam_date).toLocaleDateString('vi-VN')}</T>}
@@ -76,12 +72,8 @@ export default function Me() {
             </View>
           )}
         </View>
-        <Item title="Chuỗi ngày và chuỗi đôi" sub="Giữ lửa cùng bạn bè" to="/chuoi" />
-        <Item title="Thư phòng" sub="Học nhóm 3 đến 5 người" to="/thu-phong" />
-        <Item title="Lớp học" sub="Lớp của người dạy đã xác minh" to="/lop" />
-        {!isPro && <Item title="Xiu Pro" sub="Không quảng cáo, HSK 2 đến 9" to="/pro" />}
         <Pressable onPress={async () => { await restorePurchases(); refresh(); }}><Text style={{ color: C.ink3, textAlign: 'center', marginTop: 6 }}>Khôi phục giao dịch</Text></Pressable>
-        <Btn kind="soft" title="Đăng xuất" onPress={() => supabase().auth.signOut()} />
+        <Btn kind="soft" block title="Đăng xuất" onPress={() => supabase().auth.signOut()} />
         <T style={[styles.muted, { textAlign: 'center' }]}>Xưởng sáng tạo cho người dạy dùng trên máy tính.</T>
       </ScrollView>
     </SafeAreaView>

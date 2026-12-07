@@ -1,14 +1,14 @@
 import { STREAK_MILESTONES } from '@xiu/core';
-import { router } from 'expo-router';
+
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { showRewarded } from '@/lib/ads';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
 import { nudge } from '@/lib/more';
 import { C } from '@/lib/theme';
-import { Btn, Flame, IconBtn, Seal, styles, T, tap } from '@/ui';
+import { Btn, Flame, Seal, styles, T, tap, ScreenHeader } from '@/ui';
 
 interface Pair { id: string; status: string; incoming: boolean; partner: { id: string; handle: string; display_name: string; seal_char: string }; days: number; today: boolean }
 
@@ -46,7 +46,7 @@ export default function Streak() {
   return (
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 14 }}>
-        <IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} />
+        <ScreenHeader title="Chuỗi ngày" sub="Học mỗi ngày để giữ lửa, một mình hoặc cùng bạn." />
         <View style={{ backgroundColor: C.ink, borderRadius: 22, padding: 20, gap: 14 }}>
           <View style={styles.row}><Flame size={56} /><View><Text style={{ color: C.paper, fontSize: 44, fontWeight: '700' }}>{streak}</Text><Text style={{ color: '#CBBFAF' }}>ngày liên tục</Text></View></View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -59,9 +59,9 @@ export default function Streak() {
               </View>
             ))}
           </View>
-          <View style={styles.row}>
-            <Btn kind="soft" title={`Đóng băng hôm qua (${profile?.streak_freezes ?? 0})`} onPress={async () => { const { data } = await supabase().rpc('use_freeze'); setMsg(data ? 'Đã dùng 1 lượt đóng băng.' : 'Hôm qua không cần hoặc đã hết lượt.'); refresh(); load(); }} />
-            {!isPro && <Btn kind="dark" title="+1 qua quảng cáo" onPress={async () => { const r = await showRewarded(uid!, 'freeze'); setMsg(r === 'earned' ? 'Nhận 1 lượt đóng băng (tối đa 1 mỗi tuần).' : 'Chưa nhận được thưởng.'); setTimeout(refresh, 2500); }} />}
+          <View style={{ gap: 8 }}>
+            <Btn kind="soft" block title={`Đóng băng hôm qua (${profile?.streak_freezes ?? 0})`} onPress={async () => { const { data } = await supabase().rpc('use_freeze'); setMsg(data ? 'Đã dùng 1 lượt đóng băng.' : 'Hôm qua không cần hoặc đã hết lượt.'); refresh(); load(); }} />
+            {!isPro && <Btn kind="gold" block title="Nhận 1 lượt qua quảng cáo" onPress={async () => { const r = await showRewarded(uid!, 'freeze'); setMsg(r === 'earned' ? 'Nhận 1 lượt đóng băng (tối đa 1 mỗi tuần).' : 'Chưa nhận được thưởng.'); setTimeout(refresh, 2500); }} />}
           </View>
         </View>
         <T style={styles.h2}>Chuỗi đôi</T>

@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { C } from '@/lib/theme';
-import { IconBtn, styles, T } from '@/ui';
+import { styles, T, Empty, ScreenHeader } from '@/ui';
 
 interface Row { id: string; slug: string; title: string; cover_glyph: string; price_iap_vnd: number | null; price_vnd: number; student_count: number; iap_product_id: string | null }
 
@@ -30,8 +30,8 @@ export default function Classes() {
   return (
     <SafeAreaView style={styles.screen}>
       <FlatList data={visible} keyExtractor={(r) => r.id} contentContainerStyle={{ padding: 18, gap: 12 }}
-        ListHeaderComponent={<View style={[styles.row, { marginBottom: 6 }]}><IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} /><T style={styles.h1}>Lớp học</T></View>}
-        ListEmptyComponent={<T style={styles.muted}>Chưa có lớp nào.</T>}
+        ListHeaderComponent={<View style={{ marginBottom: 6 }}><ScreenHeader title="Lớp học" sub="Lớp của người dạy đã xác minh." /></View>}
+        ListEmptyComponent={<Empty g="班" title="Chưa có lớp nào đang mở" sub="Lớp của người dạy đã xác minh sẽ hiện ở đây. Bài học trong lớp tự vào lịch ôn tập của bạn." />}
         renderItem={({ item }) => (
           <Pressable onPress={() => router.push(`/lop/${item.slug}`)} style={[styles.box, styles.row, { padding: 0, overflow: 'hidden' }]}>
             <View style={{ width: 90, height: 90, backgroundColor: '#2A241F', alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.paper, fontSize: 34, fontFamily: 'serif' }}>{item.cover_glyph}</Text></View>

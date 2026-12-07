@@ -42,7 +42,7 @@ export default function LessonPlayer() {
 
   return (
     <Shell>
-      <div className="col" style={{ gap: 14 }}>
+      <div className="page">
         <Link href={`/lop/${slug}`} className="muted" style={{ textDecoration: 'none' }}>← Về lớp</Link>
         <h1 style={{ margin: 0, fontSize: 22 }}>{title}</h1>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 20 }}>

@@ -109,11 +109,11 @@ export default function ReviewPage() {
               <div className="muted" style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.08em' }}>{m.prompt}</div>
               <div className="han" style={{ fontSize: 170, lineHeight: 1 }}>{ch.hanzi}</div>
               {hint && <div className="poem" style={{ fontSize: 18 }}>{hint}</div>}
-              <form className="row" onSubmit={(e) => { e.preventDefault(); if (!result) check(); }}>
-                <label><span style={{ position: 'absolute', left: -9999 }}>Câu trả lời</span>
+              <form className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', width: '100%' }} onSubmit={(e) => { e.preventDefault(); if (!result) check(); }}>
+                <label style={{ flex: '1 1 220px', maxWidth: 340 }}><span style={{ position: 'absolute', left: -9999 }}>Câu trả lời</span>
                   <input ref={input} autoFocus value={val} onChange={(e) => { setVal(e.target.value); }} placeholder={m.ph} autoComplete="off"
                     key={result ? 'r' + anim : 'q'} className={result && !result.ok ? 'shake' : ''}
-                    style={{ width: 'min(340px, 60vw)', height: 60, borderRadius: 14, border: `2px solid ${result ? (result.ok ? 'var(--teal)' : 'var(--gold)') : 'var(--line)'}`, background: result ? (result.ok ? '#eef8f5' : '#fbf4e4') : 'var(--card)', padding: '0 20px', fontSize: 24, fontWeight: 600, textAlign: 'center', outline: 'none' }} />
+                    style={{ width: '100%', height: 60, borderRadius: 14, border: `2px solid ${result ? (result.ok ? 'var(--teal)' : 'var(--gold)') : 'var(--line)'}`, background: result ? (result.ok ? '#eef8f5' : '#fbf4e4') : 'var(--card)', padding: '0 20px', fontSize: 24, fontWeight: 600, textAlign: 'center', outline: 'none' }} />
                 </label>
                 {!result && <button className="btn btn-dark btn-lg">Kiểm tra ↵</button>}
               </form>

@@ -66,7 +66,7 @@ export default function StreakPage() {
       <div className="page">
         <PageHeader title="Chuỗi ngày" sub="Học mỗi ngày để giữ lửa, một mình hoặc cùng bạn." />
         <div className="col" style={{ borderRadius: 22, background: 'var(--ink)', color: 'var(--paper)', padding: 22 }}>
-          <div className="row"><Flame size={58} /><div className="grow"><div style={{ fontSize: 44, fontWeight: 700, lineHeight: 1 }}>{streak}</div><div style={{ color: '#cbbfaf' }}>ngày liên tục{next ? ` · còn ${next.days - streak} ngày tới ${next.reward}` : ''}</div></div>
+          <div className="row" style={{ flexWrap: 'wrap' }}><Flame size={58} /><div className="grow" style={{ minWidth: 160 }}><div style={{ fontSize: 44, fontWeight: 700, lineHeight: 1 }}>{streak}</div><div style={{ color: '#cbbfaf' }}>ngày liên tục{next ? ` · còn ${next.days - streak} ngày tới ${next.reward}` : ''}</div></div>
             <button className="btn" style={{ background: '#dceaf2', color: '#1e5a7a' }} onClick={freeze}>Đóng băng ({profile?.streak_freezes ?? 0})</button></div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6, textAlign: 'center' }}>
             {week.map((d) => (

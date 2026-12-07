@@ -44,21 +44,23 @@ export default function StudioPage() {
   if (!profile.creator_verified) {
     return (
       <Shell>
-        <form className="box col" style={{ padding: 22, maxWidth: 560 }} onSubmit={async (e) => {
+        <div className="page page-narrow">
+        <PageHeader title="Xưởng sáng tạo" sub="Ai cũng đăng câu nhớ, ảnh, link được. Để mở lớp có phí và đăng Bài mini, bạn cần xác minh người dạy." />
+        <form className="box col" style={{ padding: 22 }} onSubmit={async (e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
           const { error } = await supabase().from('creator_applications').upsert({ user_id: uid, proof: String(f.get('proof')), links: String(f.get('links')), status: 'pending' });
           setMsg(error ? error.message : 'Đã gửi. Xiu sẽ xem trong 2 đến 3 ngày.');
           load();
         }}>
-          <h1 style={{ margin: 0, fontSize: 26 }}>Xưởng sáng tạo</h1>
-          <p className="muted" style={{ margin: 0 }}>Ai cũng đăng câu nhớ, ảnh, link được. Để đăng video và mở lớp có phí, bạn cần xác minh người dạy.</p>
+          <h2 className="section-title">Hồ sơ người dạy</h2>
           {app ? <span className="chip chip-warn">Hồ sơ: {app.status === 'pending' ? 'đang chờ duyệt' : app.status === 'rejected' ? 'chưa đạt, có thể gửi lại' : 'đã duyệt'}</span> : null}
           <label className="col" style={{ gap: 4, fontSize: 13 }}>Chứng chỉ hoặc kinh nghiệm dạy (HSK, nơi dạy, số năm)<textarea className="input" name="proof" rows={4} required /></label>
           <label className="col" style={{ gap: 4, fontSize: 13 }}>Kênh của bạn (TikTok, YouTube, Facebook)<input className="input" name="links" /></label>
           <button className="btn btn-primary">Gửi hồ sơ</button>
           {msg && <span className="muted">{msg}</span>}
         </form>
+        </div>
       </Shell>
     );
   }

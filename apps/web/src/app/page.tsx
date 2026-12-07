@@ -64,7 +64,7 @@ function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean;
   const mins = Math.round(((due ?? 0) * 15 + Math.min(allow, 5) * 100) / 60);
 
   return (
-    <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', maxWidth: 1200 }}>
       <div className="col grow" style={{ gap: 18, minWidth: 320 }}>
         <div>
           <div className="muted" style={{ fontSize: 14 }}>{scholarTitle(level)} · HSK {level}{isPro ? ' · Pro' : ''}</div>
