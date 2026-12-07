@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { CardRow, Character, FeedCard, Post } from '@xiu/core';
-import { buildFeed, pinyinMatches } from '@xiu/core';
+import { buildFeed, pinyinMatches, sceneLine } from '@xiu/core';
 import { Shell, Seal } from '@/components/Shell';
 import { StrokeChar } from '@/components/StrokeChar';
 import { useAuth } from '@/lib/auth';
@@ -127,7 +127,7 @@ function NewChar({ ch, uid }: { ch: Character; uid: string }) {
       <span className="chip">Chữ mới · HSK {ch.level}</span>
       <div onClick={() => setReplay((r) => r + 1)} style={{ cursor: 'pointer' }}><StrokeChar hanzi={ch.hanzi} size={230} replayKey={replay} /></div>
       <div className="rise" style={{ textAlign: 'center' }}><div style={{ fontSize: 30, fontWeight: 700 }}>{ch.pinyin} · {ch.hanviet}</div><div className="muted">{ch.meaning?.split(' / ').slice(0, 2).join(', ')}</div></div>
-      {ch.scene && <div className="muted" style={{ fontSize: 14 }}>{ch.scene.person} ở {ch.scene.spot?.toLowerCase()} {ch.scene.place?.toLowerCase()}</div>}
+      {ch.scene && <div className="muted" style={{ fontSize: 14 }}>{sceneLine(ch.scene)}</div>}
       <div className="row" style={{ marginTop: 'auto' }}>
         <button className="btn btn-soft" onClick={() => speak(ch.hanzi)}>Nghe</button>
         <Link className="btn btn-soft" href={`/hoc/${encodeURIComponent(ch.hanzi)}`}>Học kỹ</Link>
@@ -154,7 +154,7 @@ function ToneQuiz({ ch }: { ch: Character }) {
         ))}
       </div>
       <div style={{ marginTop: 16, fontSize: 15, color: pick === right ? 'var(--teal)' : 'var(--warn)' }}>
-        {pick === null ? '' : pick === right ? `Đúng rồi: ${ch.pinyin}. Lướt tiếp nhé.` : `Chưa đúng. ${ch.scene?.person} ở ${ch.scene?.spot?.toLowerCase()} ${ch.scene?.place?.toLowerCase()}.`}
+        {pick === null ? '' : pick === right ? `Đúng rồi: ${ch.pinyin}. Lướt tiếp nhé.` : `Chưa đúng. ${sceneLine(ch.scene)}.`}
       </div>
     </div>
   );

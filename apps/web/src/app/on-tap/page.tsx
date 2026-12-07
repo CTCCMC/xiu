@@ -2,11 +2,12 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CardRow, Character, Grade } from '@xiu/core';
-import { GRADES, gradeFromAnswer, meaningMatches, pinyinMatches, previewIntervals } from '@xiu/core';
+import { GRADES, gradeFromAnswer, meaningMatches, pinyinMatches, previewIntervals, sceneLine } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { charMap, dueCards, gradeItem, myMnemonic } from '@/lib/data';
 import { speak } from '@/lib/speech';
+import { RollingNumber, TravelBar } from '@/components/motion';
 
 type Mode = 'py' | 'hv' | 'nghia';
 const MODES: { id: Mode; label: string; prompt: string; ph: string }[] = [
@@ -84,10 +85,8 @@ export default function ReviewPage() {
       <div className="page">
         <div className="row" style={{ flexWrap: 'wrap' }}>
           <h1 style={{ margin: 0, fontSize: 26 }}>Ôn tập</h1>
-          <div className="grow" style={{ height: 6, borderRadius: 3, background: 'var(--paper-2)', overflow: 'hidden', minWidth: 120 }}>
-            <div style={{ width: total ? `${(idx / total) * 100}%` : '0%', height: '100%', background: 'var(--seal)', transition: 'width .3s' }} />
-          </div>
-          <b>{Math.min(idx + 1, total)} / {total}</b>
+          <div className="grow" style={{ minWidth: 120 }}><TravelBar share={total ? idx / total : 0} height={6} interactive={false} /></div>
+          <b className="tabular"><RollingNumber value={Math.min(idx + 1, total)} /> / {total}</b>
           <div className="seg" role="tablist">
             {MODES.map((x) => (
               <button key={x.id} role="tab" aria-selected={mode === x.id} onClick={() => { setMode(x.id); setVal(''); setResult(null); }}>{x.label}</button>
@@ -123,7 +122,7 @@ export default function ReviewPage() {
                     <div style={{ fontSize: 18, fontWeight: 700, color: result.ok ? 'var(--teal)' : 'var(--warn)' }}>
                       {result.ok ? 'Đúng: ' : result.toneOnly ? 'Đúng âm, sai thanh: ' : 'Chưa đúng: '}{ch.pinyin} · {ch.hanviet} · {ch.meaning?.split(' / ')[0]}
                     </div>
-                    {ch.scene && <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>{ch.scene.person} ở {ch.scene.spot?.toLowerCase()} {ch.scene.place?.toLowerCase()}</div>}
+                    {ch.scene && <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>{sceneLine(ch.scene)}</div>}
                   </>
                 )}
               </div>

@@ -1,5 +1,5 @@
 import type { CardRow, Character, FeedCard, Post } from '@xiu/core';
-import { buildFeed, pinyinMatches } from '@xiu/core';
+import { buildFeed, pinyinMatches, sceneLine } from '@xiu/core';
 import { Link, router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, Share, Text, TextInput, View, useWindowDimensions } from 'react-native';
@@ -16,6 +16,7 @@ import { WEB_ORIGIN } from '@/lib/supabase';
 import { speak } from '@/lib/speech';
 import { C } from '@/lib/theme';
 import { Btn, Chip, Flame, IconBtn, InkBlot, Stamp, StrokeChar, T, tap, useShake } from '@/ui';
+import { RollingNumber } from '@/ui/motion';
 
 export default function FeedScreen() {
   const { session, isPro, streak } = useAuth();
@@ -77,7 +78,7 @@ export default function FeedScreen() {
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
           <Pressable onPress={() => router.push('/chuoi')} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, height: 32, paddingHorizontal: 10, borderRadius: 999, backgroundColor: 'rgba(31,26,22,.08)' }}>
-            <Flame size={16} /><Text style={{ fontWeight: '700', color: C.ink }}>{streak} ngày</Text>
+            <Flame size={16} /><RollingNumber value={streak} style={{ fontWeight: '700', color: C.ink, fontSize: 15 }} /><Text style={{ fontWeight: '700', color: C.ink }}> ngày</Text>
           </Pressable>
         </View>
       </View>
@@ -134,7 +135,7 @@ function NewChar({ ch, uid }: { ch: Character; uid: string }) {
       <Animated.View entering={FadeInDown.duration(500).springify()} style={{ alignItems: 'center' }}>
         <T style={{ fontSize: 30, fontWeight: '700' }}>{ch.pinyin} · {ch.hanviet}</T>
         <T style={{ color: C.ink2 }}>{ch.meaning?.split(' / ').slice(0, 2).join(', ')}</T>
-        {ch.scene && <T style={{ color: C.ink3, fontSize: 14, marginTop: 4 }}>{ch.scene.person} ở {ch.scene.spot?.toLowerCase()} {ch.scene.place?.toLowerCase()}</T>}
+        {ch.scene && <T style={{ color: C.ink3, fontSize: 14, marginTop: 4 }}>{sceneLine(ch.scene)}</T>}
       </Animated.View>
       <Stamp trigger={stamp} ch="记" />
       <View style={{ flexDirection: 'row', gap: 8, marginTop: 'auto', marginBottom: 28 }}>
@@ -166,7 +167,7 @@ function ToneQuiz({ ch }: { ch: Character }) {
           </Pressable>
         ))}
       </Animated.View>
-      <T style={{ marginTop: 16, color: pick === right ? C.teal : C.warn }}>{pick === null ? '' : pick === right ? `Đúng rồi: ${ch.pinyin}. Lướt tiếp nhé.` : `Chưa đúng. ${ch.scene?.person} ở ${ch.scene?.spot?.toLowerCase()} ${ch.scene?.place?.toLowerCase()}.`}</T>
+      <T style={{ marginTop: 16, color: pick === right ? C.teal : C.warn }}>{pick === null ? '' : pick === right ? `Đúng rồi: ${ch.pinyin}. Lướt tiếp nhé.` : `Chưa đúng. ${sceneLine(ch.scene)}.`}</T>
     </View>
   );
 }

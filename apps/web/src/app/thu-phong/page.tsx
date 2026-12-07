@@ -5,6 +5,7 @@ import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
 import { groupProgress, nudge, openChest } from '@/lib/more';
+import { TravelBar } from '@/components/motion';
 
 interface Group { id: string; name: string; seal_char: string; weekly_goal: number; invite_code: string; owner: string }
 interface Member { user_id: string; profile: { handle: string; display_name: string; seal_char: string }; today: boolean; weekCards: number }
@@ -110,8 +111,8 @@ export default function GroupsPage() {
               </div>
             </div>
             <div className="box col" style={{ padding: 16, gap: 8 }}>
-              <div className="row" style={{ justifyContent: 'space-between' }}><b>Mục tiêu tuần: {active.weekly_goal.toLocaleString('vi-VN')} thẻ</b><span className="muted">{total.toLocaleString('vi-VN')}</span></div>
-              <div style={{ height: 10, borderRadius: 5, background: 'var(--paper-2)', overflow: 'hidden' }}><div style={{ width: `${Math.min(100, (total / active.weekly_goal) * 100)}%`, height: '100%', background: 'var(--teal)' }} /></div>
+              <TravelBar label={<b style={{ color: 'var(--ink)' }}>Mục tiêu tuần: {active.weekly_goal.toLocaleString('vi-VN')} thẻ</b>}
+                share={Math.min(1, total / active.weekly_goal)} value={total} format={(n) => Math.round(n).toLocaleString('vi-VN')} />
               <Chest groupId={active.id} />
             </div>
           </>

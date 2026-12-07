@@ -9,6 +9,7 @@ import { charMap, gradeItem, myMnemonic, newAllowance, nextNewChars, wordsFor } 
 import { speak } from '@/lib/speech';
 import { C } from '@/lib/theme';
 import { Btn, Chip, IconBtn, Stamp, StrokeChar, styles, T } from '@/ui';
+import { TravelBar } from '@/ui/motion';
 
 const STEPS = ['Bộ phận', 'Âm', 'Câu nhớ', 'Từ'];
 const TRANSFER: Record<string, 'teal' | 'warn' | 'seal'> = { 'Giống': 'teal', 'Gần giống': 'warn', 'Bẫy': 'seal' };
@@ -60,9 +61,7 @@ export default function Lesson() {
       <Stamp trigger={stamp} ch="记" />
       <View style={[styles.row, { paddingHorizontal: 18, paddingTop: 6 }]}>
         <IconBtn icon="←" label="Quay lại" size="sm" onPress={() => router.back()} />
-        <View style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: C.paper2, overflow: 'hidden' }}>
-          <View style={{ width: `${(step + 1) * 25}%`, height: '100%', backgroundColor: C.seal }} />
-        </View>
+        <View style={{ flex: 1 }}><TravelBar share={(step + 1) / 4} height={6} live /></View>
         {ch.status === 'draft' && <Chip text="Nháp" tone="warn" />}
       </View>
       <ScrollView contentContainerStyle={{ padding: 18, gap: 14 }}>

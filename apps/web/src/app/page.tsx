@@ -7,6 +7,8 @@ import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { allCharacters, dueCards, myCards, newAllowance, nextNewChars } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
+import { RollingNumber, Ring, TravelBar } from '@/components/motion';
+import { HUE, masteryColour, mixColour } from '@xiu/core';
 
 type Cell = { ch: string; state: 'known' | 'learning' | 'new' | 'today' };
 
@@ -73,7 +75,7 @@ function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean;
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
           <Link href="/on-tap" style={{ borderRadius: 18, background: 'var(--ink)', color: 'var(--paper)', padding: 20, textDecoration: 'none' }} className="col">
             <span style={{ fontSize: 13, color: 'var(--gold)', fontWeight: 700 }}>1 · ÔN TẬP</span>
-            <span style={{ fontSize: 34, fontWeight: 700 }}>{due ?? '...'} thẻ</span>
+            <span style={{ fontSize: 34, fontWeight: 700 }}>{due === null ? '...' : <RollingNumber value={due} />} thẻ</span>
             <span style={{ fontSize: 14, color: '#cbbfaf' }}>{due ? `khoảng ${Math.max(1, Math.round(due / 4))} phút · gõ pinyin` : 'Hết thẻ đến hạn, quay lại sau'}</span>
             {due ? <span className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>Bắt đầu ôn</span> : null}
           </Link>
@@ -101,18 +103,24 @@ function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean;
               ))}
             </div>
           </div>
-          <div className="row muted" style={{ fontSize: 13, gap: 18 }}>
-            <span><b style={{ color: 'var(--ink)' }}>{counts.known}</b> chữ đã thuộc</span>
-            <span><b style={{ color: 'var(--ink)' }}>{counts.learning}</b> đang học</span>
-            <span><b style={{ color: 'var(--ink)' }}>{counts.left}</b> chưa học</span>
+          <div className="row" style={{ gap: 20, flexWrap: 'wrap' }}>
+            <Ring size={112} stroke={11} label={`${counts.known} chữ đã thuộc, ${counts.learning} đang học`}
+              rings={[{ share: counts.known / (counts.known + counts.learning + counts.left || 1), colour: () => HUE.jade }, { share: counts.learning / (counts.known + counts.learning + counts.left || 1), colour: () => HUE.gold }]}>
+              {(k) => <><div style={{ fontSize: 24, fontWeight: 700 }}>{Math.round(counts.known * k[0])}</div><div className="muted" style={{ fontSize: 11 }}>đã thuộc</div></>}
+            </Ring>
+            <div className="col grow" style={{ gap: 10, minWidth: 200 }}>
+              <TravelBar label="Đã thuộc" share={counts.known / (counts.known + counts.learning + counts.left || 1)} value={counts.known} colour={() => HUE.jade} />
+              <TravelBar label="Đang học" share={counts.learning / (counts.known + counts.learning + counts.left || 1)} value={counts.learning} colour={() => HUE.gold} delayMs={120} />
+              <TravelBar label="Chưa học" share={counts.left / (counts.known + counts.learning + counts.left || 1)} value={counts.left} colour={() => '#cdbfa9'} delayMs={240} />
+            </div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(34px, 1fr))', gap: 6 }}>
-            {cells.map((c) => (
-              <Link key={c.ch} href={`/hoc/${encodeURIComponent(c.ch)}`} className="han" title={c.ch} style={{
+            {cells.map((c, i) => (
+              <Link key={c.ch} href={`/hoc/${encodeURIComponent(c.ch)}`} className="han cell" title={c.ch} style={{ ['--i' as string]: Math.min(i, 150),
                 aspectRatio: '1', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 17, textDecoration: 'none',
-                background: c.state === 'known' ? 'var(--seal)' : c.state === 'learning' ? 'var(--warn-soft)' : 'var(--paper)',
-                color: c.state === 'known' ? '#fff6ee' : c.state === 'learning' ? 'var(--warn)' : '#b7aa97',
-                boxShadow: c.state === 'today' ? 'inset 0 0 0 2px var(--seal)' : 'none',
+                background: c.state === 'known' ? masteryColour('known') : c.state === 'learning' ? mixColour(HUE.paleGold, '#fffdf8', 0.2) : 'var(--paper)',
+                color: c.state === 'known' ? '#f4fbf9' : c.state === 'learning' ? HUE.goldDeep : '#b7aa97',
+                boxShadow: c.state === 'today' ? `inset 0 0 0 2px ${HUE.flame}` : 'none',
               }}>{c.ch}</Link>
             ))}
           </div>
@@ -121,12 +129,12 @@ function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean;
       <aside className="col" style={{ width: 320, flex: 'none', gap: 14 }}>
         <Link href="/chuoi" className="box row" style={{ padding: 16, textDecoration: 'none' }}>
           <Flame size={40} />
-          <div className="grow"><div style={{ fontSize: 22, fontWeight: 700 }}>{streak} ngày</div><div className="muted" style={{ fontSize: 13 }}>Xong ôn tập hoặc lướt 5 thẻ là giữ chuỗi</div></div>
+          <div className="grow"><div style={{ fontSize: 22, fontWeight: 700 }}><RollingNumber value={streak} /> ngày</div><div className="muted" style={{ fontSize: 13 }}>Xong ôn tập hoặc lướt 5 thẻ là giữ chuỗi</div></div>
         </Link>
         <div className="box" style={{ padding: 16 }}>
           <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 10 }}>12 tuần gần đây</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gridAutoFlow: 'column', gridTemplateRows: 'repeat(7, 14px)', gap: 4 }}>
-            {heat.map((v, i) => <span key={i} style={{ borderRadius: 3, background: v === 0 ? 'var(--paper-2)' : v < 10 ? '#f2c9bd' : v < 30 ? 'var(--flame)' : 'var(--seal)' }} />)}
+            {heat.map((v, i) => <span key={i} className="cell" title={`${v} thẻ`} style={{ ['--i' as string]: i, borderRadius: 3, background: v === 0 ? 'var(--paper-2)' : mixColour(HUE.paleGold, HUE.flame, Math.min(1, v / 40)) }} />)}
           </div>
         </div>
         <ExamCountdown />
@@ -150,7 +158,7 @@ function ExamCountdown() {
   return (
     <Link href="/toi#ngay-thi" className="box col" style={{ padding: 16, gap: 6, textDecoration: 'none' }}>
       <div style={{ fontSize: 14, fontWeight: 700 }}>Ngày thi HSK · {exam.toLocaleDateString('vi-VN')}</div>
-      <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--seal)' }}>{days === 0 ? 'Hôm nay! Cố lên' : `còn ${days} ngày`}</div>
+      <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--seal)' }}>{days === 0 ? 'Hôm nay! Cố lên' : <>còn <RollingNumber value={days} /> ngày</>}</div>
     </Link>
   );
 }

@@ -7,6 +7,8 @@ import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase, vnToday } from '@/lib/supabase';
 import { nudge } from '@/lib/more';
+import { RollingNumber, TravelBar } from '@/components/motion';
+import { HUE, mixColour } from '@xiu/core';
 
 interface Pair { id: string; status: string; partner: { id: string; handle: string; display_name: string; seal_char: string }; days: number; partnerToday: boolean; incoming: boolean }
 
@@ -66,7 +68,8 @@ export default function StreakPage() {
       <div className="page">
         <PageHeader title="Chuỗi ngày" sub="Học mỗi ngày để giữ lửa, một mình hoặc cùng bạn." />
         <div className="col" style={{ borderRadius: 22, background: 'var(--ink)', color: 'var(--paper)', padding: 22 }}>
-          <div className="row" style={{ flexWrap: 'wrap' }}><Flame size={58} /><div className="grow" style={{ minWidth: 160 }}><div style={{ fontSize: 44, fontWeight: 700, lineHeight: 1 }}>{streak}</div><div style={{ color: '#cbbfaf' }}>ngày liên tục{next ? ` · còn ${next.days - streak} ngày tới ${next.reward}` : ''}</div></div>
+          <div className="row" style={{ flexWrap: 'wrap' }}><Flame size={58} /><div className="grow" style={{ minWidth: 160 }}><div style={{ fontSize: 44, fontWeight: 700, lineHeight: 1 }}><RollingNumber value={streak} /></div><div style={{ color: '#cbbfaf' }}>ngày liên tục{next ? ` · còn ${next.days - streak} ngày tới ${next.reward}` : ''}</div>
+            {next && <TravelBar share={streak / next.days} height={6} interactive={false} colour={(v) => mixColour(HUE.gold, HUE.flame, v)} style={{ marginTop: 10, maxWidth: 320 }} />}</div>
             <button className="btn" style={{ background: '#dceaf2', color: '#1e5a7a' }} onClick={freeze}>Đóng băng ({profile?.streak_freezes ?? 0})</button></div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6, textAlign: 'center' }}>
             {week.map((d) => (
@@ -114,12 +117,12 @@ export default function StreakPage() {
         <section>
           <h2 className="section-title">Mốc thưởng</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
-            {STREAK_MILESTONES.map((m) => {
+            {STREAK_MILESTONES.map((m, i) => {
               const got = streak >= m.days;
               return (
-                <div key={m.days} className="col" style={{ alignItems: 'center', gap: 5, textAlign: 'center' }}>
-                  <span className="han" style={{ width: 52, height: 52, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 22,
-                    background: got ? 'var(--seal)' : 'var(--paper-2)', color: got ? '#fff6ee' : '#b7aa97', border: got ? 0 : '2px dashed #c9bca8' }}>{m.glyph}</span>
+                <div key={m.days} className="col cell" style={{ ['--i' as string]: i * 10, alignItems: 'center', gap: 5, textAlign: 'center' }}>
+                  <span style={{ width: 52, height: 52, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 22,
+                    background: got ? 'var(--seal)' : 'var(--paper-2)', color: got ? '#fff6ee' : '#b7aa97', border: got ? 0 : '2px dashed #c9bca8' }} className="han">{m.glyph}</span>
                   <b style={{ fontSize: 12 }}>{m.days} ngày</b><span className="muted" style={{ fontSize: 11 }}>{m.reward}</span>
                 </div>
               );

@@ -8,6 +8,7 @@ import { groupProgress, nudge, openChest } from '@/lib/more';
 import Animated, { BounceIn } from 'react-native-reanimated';
 import { C } from '@/lib/theme';
 import { Btn, Flame, Seal, styles, T, tap, ScreenHeader } from '@/ui';
+import { TravelBar } from '@/ui/motion';
 
 interface Group { id: string; name: string; weekly_goal: number; invite_code: string }
 interface Member { user_id: string; seal: string; name: string; today: boolean; week: number }
@@ -88,8 +89,8 @@ export default function Groups() {
               </View>
             </View>
             <View style={[styles.box, { gap: 8 }]}>
-              <View style={styles.row}><T style={{ fontWeight: '700', flex: 1 }}>Mục tiêu tuần: {active.weekly_goal} thẻ</T><T style={styles.muted}>{total}</T></View>
-              <View style={{ height: 10, borderRadius: 5, backgroundColor: C.paper2, overflow: 'hidden' }}><View style={{ width: `${Math.min(100, (total / active.weekly_goal) * 100)}%`, height: '100%', backgroundColor: C.teal }} /></View>
+              <TravelBar label={<T style={{ fontWeight: '700' }}>Mục tiêu tuần: {active.weekly_goal.toLocaleString('vi-VN')} thẻ</T>}
+                share={Math.min(1, total / active.weekly_goal)} value={total} format={(n) => Math.round(n).toLocaleString('vi-VN')} />
               <Chest groupId={active.id} />
             </View>
           </>

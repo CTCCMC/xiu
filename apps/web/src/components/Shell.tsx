@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { claimMilestones } from '@/lib/more';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth';
+import { PageReveal } from '@/components/motion';
 
 /** Phone-width bottom bar: the same 5 places as the app's tabs. Everything else is reached from Tôi. */
 const TABS = [
@@ -79,7 +80,7 @@ export function Shell({ children, requireAuth = true }: { children: React.ReactN
         })}
       </nav>
       {session && <Toasts uid={session.user.id} />}
-      <main className="main">{requireAuth && !session ? <p className="muted">Đang tải...</p> : children}</main>
+      <main className="main"><PageReveal />{requireAuth && !session ? <p className="muted">Đang tải...</p> : children}</main>
     </div>
   );
 }

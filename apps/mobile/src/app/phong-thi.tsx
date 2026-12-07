@@ -7,6 +7,8 @@ import { type QuizState, nextLive, quizAnswer, quizClock, quizJoin, quizState } 
 import { WEB_ORIGIN } from '@/lib/supabase';
 import { C } from '@/lib/theme';
 import { Btn, ScreenHeader, Seal, T, tap } from '@/ui';
+import { RollingNumber } from '@/ui/motion';
+import { clockColour } from '@xiu/core';
 
 const fmt = (d: Date) => d.toLocaleString('vi-VN', { weekday: 'long', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
 
@@ -95,10 +97,10 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
           <Animated.View key={s.idx} entering={ZoomIn.springify().damping(14)} style={{ backgroundColor: C.card, borderRadius: 20, padding: 18, gap: 12 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <T style={{ color: C.ink3 }}>Câu {s.idx + 1}/{s.count}</T>
-              <T style={{ fontWeight: '800', color: clock.left < 5 && s.phase === 'question' ? C.seal : C.ink }}>{s.phase === 'question' ? `${Math.ceil(clock.left)}s` : 'Đáp án'}</T>
+              <T style={{ fontWeight: '800', color: s.phase === 'question' ? clockColour(clock.left / 15) : C.ink }}>{s.phase === 'question' ? `${Math.ceil(clock.left)}s` : 'Đáp án'}</T>
             </View>
             <View style={{ height: 6, borderRadius: 3, backgroundColor: C.paper2 }}>
-              <View style={{ height: 6, borderRadius: 3, backgroundColor: C.seal, width: `${s.phase === 'question' ? (clock.left / 15) * 100 : 0}%` }} />
+              <View style={{ height: 6, borderRadius: 3, backgroundColor: clockColour(clock.left / 15), width: `${s.phase === 'question' ? (clock.left / 15) * 100 : 0}%` }} />
             </View>
             <T han style={{ fontSize: 96, textAlign: 'center' }}>{s.question.hanzi}</T>
             <T style={{ fontSize: 20, fontWeight: '700', textAlign: 'center' }}>{s.question.prompt}</T>
@@ -135,7 +137,7 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
               <T style={{ width: 22, textAlign: 'right', color: C.ink3 }}>{i + 1}</T>
               <Seal ch={b.seal_char} size={28} />
               <T numberOfLines={1} style={{ flex: 1, fontWeight: b.user_id === uid ? '800' : '400' }}>{b.display_name}</T>
-              <T style={{ fontWeight: '700' }}>{b.score}</T>
+              <RollingNumber value={b.score} style={{ fontWeight: '700', fontSize: 15, color: C.ink }} />
             </View>
           ))}
         </View>

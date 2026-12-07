@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { Character, Post, Word } from '@xiu/core';
-import { Rating } from '@xiu/core';
+import { Rating, sceneLine } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { StrokeChar } from '@/components/StrokeChar';
 import { useAuth } from '@/lib/auth';
 import { speak } from '@/lib/speech';
 import { charMap, gradeItem, myMnemonic, newAllowance, nextNewChars, wordsFor } from '@/lib/data';
+import { TravelBar } from '@/components/motion';
 
 const STEPS = ['1 · Bộ phận', '2 · Âm', '3 · Câu nhớ', '4 · Từ và câu'];
 
@@ -79,9 +80,7 @@ export default function LessonPage() {
           <Link href="/" className="muted" style={{ textDecoration: 'none' }}>Học</Link><span className="muted">/</span>
           <span style={{ fontWeight: 600 }}>HSK {ch.level} · chữ thứ {ch.ord}</span>
           {ch.status === 'draft' && <span className="chip chip-warn">Nội dung nháp</span>}
-          <div className="grow" style={{ height: 6, borderRadius: 3, background: 'var(--paper-2)', overflow: 'hidden', margin: '0 12px' }}>
-            <div style={{ width: `${step * 25}%`, height: '100%', background: 'var(--seal)', transition: 'width .4s' }} />
-          </div>
+          <div className="grow" style={{ margin: '0 12px' }}><TravelBar share={step / 4} height={6} interactive={false} /></div>
         </div>
         <div className="seg" role="tablist" style={{ alignSelf: 'flex-start' }}>
           {STEPS.map((l, i) => (
@@ -123,7 +122,7 @@ export default function LessonPage() {
                   <Tile label={`Vần ${sc.final}`} value={sc.place ?? ''} />
                   <Tile label={`Thanh ${sc.tone === 5 ? 'nhẹ' : sc.tone}`} value={sc.spot ?? ''} />
                 </div>
-                <p className="muted" style={{ margin: 0 }}>Cảnh để nhớ: <b style={{ color: 'var(--ink)' }}>{sc.person}</b> ở <b style={{ color: 'var(--ink)' }}>{sc.spot?.toLowerCase()}</b> {sc.place?.toLowerCase()}.</p>
+                <p className="muted" style={{ margin: 0 }}>Cảnh để nhớ: <b style={{ color: 'var(--ink)' }}>{sceneLine(sc)}</b>.</p>
               </>
             )}
             {step === 3 && (

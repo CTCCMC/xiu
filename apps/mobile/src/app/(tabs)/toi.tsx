@@ -11,6 +11,7 @@ import { C } from '@/lib/theme';
 import { Btn, Flame, Seal, T, styles, Tiles } from '@/ui';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { sealBg, setExamDate } from '@/lib/more';
+import { RollingNumber } from '@/ui/motion';
 
 
 export default function Me() {
@@ -36,8 +37,8 @@ export default function Me() {
           <View><T style={styles.h1}>{profile.display_name}</T><T style={styles.muted}>@{profile.handle}{isPro ? ' · Pro' : ''} · {creatorTitle(points)} ({points} điểm)</T></View>
         </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <View style={[styles.box, { flex: 1 }]}><T style={{ fontSize: 22, fontWeight: '700' }}>{known}</T><T style={styles.muted}>chữ đã thuộc</T></View>
-          <Pressable onPress={() => router.push('/chuoi')} style={[styles.box, { flex: 1 }]}><View style={styles.row}><Flame size={20} /><T style={{ fontSize: 22, fontWeight: '700' }}>{streak}</T></View><T style={styles.muted}>ngày liên tục</T></Pressable>
+          <View style={[styles.box, { flex: 1 }]}><RollingNumber value={known} style={{ fontSize: 22, fontWeight: '700', color: C.ink }} /><T style={styles.muted}>chữ đã thuộc</T></View>
+          <Pressable onPress={() => router.push('/chuoi')} style={[styles.box, { flex: 1 }]}><View style={styles.row}><Flame size={20} /><RollingNumber value={streak} style={{ fontSize: 22, fontWeight: '700', color: C.ink }} /></View><T style={styles.muted}>ngày liên tục</T></Pressable>
           <View style={[styles.box, { flex: 1 }]}><T style={{ fontSize: 22, fontWeight: '700' }}>{profile.streak_freezes}</T><T style={styles.muted}>đóng băng</T></View>
         </View>
         <View style={[styles.box, { gap: 8 }]}>

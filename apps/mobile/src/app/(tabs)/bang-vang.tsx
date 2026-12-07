@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { C } from '@/lib/theme';
 import { Seal, T, styles, Seg } from '@/ui';
+import { RollingNumber } from '@/ui/motion';
 
 type Tab = 'week' | 'friends' | 'creators';
 interface Row { user_id: string; handle: string; display_name: string; seal_char: string; score: number; sub: string }
@@ -58,7 +59,7 @@ export default function Board() {
             <T style={{ width: 26, fontWeight: '700', color: index < 3 ? C.seal : C.ink3 }}>{index + 1}</T>
             <Seal ch={item.seal_char ?? '学'} size={36} />
             <View style={{ flex: 1 }}><T style={{ fontWeight: '700' }}>{item.display_name}</T><T style={styles.muted}>{item.sub}</T></View>
-            <T style={{ fontWeight: '700' }}>{item.score}</T>
+            <RollingNumber value={item.score.toLocaleString('vi-VN')} style={{ fontWeight: '700', fontSize: 16, color: C.ink }} />
           </View>
         )} />
     </SafeAreaView>

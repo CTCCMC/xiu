@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
+import { RollingNumber } from '@/components/motion';
 
 interface Cls { id: string; slug: string; title: string; price_vnd: number; price_iap_vnd: number | null; status: string; description: string | null; cover_glyph: string }
 interface Lesson { id: string; position: number; title: string; is_trial: boolean; video_url: string | null; status: string; transcript: string | null; cards: { front: string; pinyin?: string; back: string }[] }
@@ -120,7 +121,7 @@ export default function StudioPage() {
 }
 
 function Kpi({ label, value }: { label: string; value: string }) {
-  return <div className="box" style={{ padding: '14px 16px' }}><div className="muted" style={{ fontSize: 13 }}>{label}</div><div style={{ fontSize: 24, fontWeight: 700 }}>{value}</div></div>;
+  return <div className="box" style={{ padding: '14px 16px' }}><div className="muted" style={{ fontSize: 13 }}>{label}</div><div style={{ fontSize: 24, fontWeight: 700 }}><RollingNumber value={value} /></div></div>;
 }
 
 function ClassEditor({ cls, lessons, uid, reload }: { cls: Cls; lessons: Lesson[]; uid: string; reload: () => Promise<void> }) {

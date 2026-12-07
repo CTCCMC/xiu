@@ -4,6 +4,8 @@ import { PageHeader } from '@/components/PageHeader';
 import { Shell, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { type QuizState, nextLive, quizAnswer, quizClock, quizJoin, quizState } from '@/lib/more';
+import { RollingNumber, useFlip } from '@/components/motion';
+import { clockColour } from '@xiu/core';
 
 const fmt = (d: Date) => d.toLocaleString('vi-VN', { weekday: 'long', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
 
@@ -73,6 +75,7 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
     return () => { clearInterval(a); clearInterval(b); };
   }, [load]);
 
+  const boardRef = useFlip<HTMLDivElement>();
   if (!s) return <p className="muted">Đang vào phòng...</p>;
   const clock = quizClock(s, offset);
   const myChoice = s.my_choice ?? (picked?.idx === s.idx ? picked.choice : null);
@@ -104,10 +107,10 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
           <div className="box col rise" key={s.idx} style={{ padding: 28, gap: 16 }}>
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <span className="muted">Câu {s.idx + 1}/{s.count}</span>
-              <span style={{ fontWeight: 700, color: clock.left < 5 && s.phase === 'question' ? 'var(--seal)' : undefined }}>{s.phase === 'question' ? `${Math.ceil(clock.left)}s` : 'Đáp án'}</span>
+              <span className="tabular" style={{ fontWeight: 700, color: s.phase === 'question' ? clockColour(clock.left / 15) : undefined, transition: 'color .5s ease-out' }}>{s.phase === 'question' ? `${Math.ceil(clock.left)}s` : 'Đáp án'}</span>
             </div>
-            <div style={{ height: 6, borderRadius: 3, background: 'var(--paper2, #eee)' }}>
-              <div style={{ height: 6, borderRadius: 3, background: 'var(--seal)', width: `${s.phase === 'question' ? (clock.left / 15) * 100 : 0}%`, transition: 'width .2s linear' }} />
+            <div style={{ height: 6, borderRadius: 3, background: 'var(--paper-2)', overflow: 'hidden' }}>
+              <div style={{ height: 6, borderRadius: 3, background: clockColour(clock.left / 15), width: `${s.phase === 'question' ? (clock.left / 15) * 100 : 0}%`, transition: 'width .2s linear, background-color .5s ease-out' }} />
             </div>
             <div className="han" style={{ fontSize: 120, textAlign: 'center', lineHeight: 1.1 }}>{s.question.hanzi}</div>
             <b style={{ textAlign: 'center', fontSize: 22 }}>{s.question.prompt}</b>
@@ -121,7 +124,7 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
                 );
               })}
             </div>
-            {s.phase === 'reveal' && <span style={{ textAlign: 'center', fontWeight: 700 }}>{s.my_points ? `+${s.my_points} điểm` : myChoice == null ? 'Bạn chưa trả lời câu này' : 'Chưa đúng, câu sau nhé'}</span>}
+            {s.phase === 'reveal' && <span className={s.my_points ? 'stamp' : undefined} style={{ textAlign: 'center', fontWeight: 700, color: s.my_points ? 'var(--teal)' : undefined }}>{s.my_points ? <>+<RollingNumber value={s.my_points} /> điểm</> : myChoice == null ? 'Bạn chưa trả lời câu này' : 'Chưa đúng, câu sau nhé'}</span>}
           </div>
         )}
 
@@ -141,14 +144,14 @@ function Room({ room, uid, onLeave }: { room: string; uid: string; onLeave: () =
         )}
       </div>
 
-      <div className="box col" style={{ padding: 18, gap: 6, position: 'sticky', top: 24 }}>
-        <b>Bảng xếp hạng</b>
+      <div ref={boardRef} className="box col" style={{ padding: 18, gap: 6, position: 'sticky', top: 24 }}>
+        <b>Bảng xếp hạng <span className="live-dot" style={{ marginLeft: 6, display: s.phase === 'done' ? 'none' : 'inline-block' }} /></b>
         {s.board.map((b, i) => (
-          <div key={b.user_id} className="row" style={{ gap: 10, padding: '6px 0', fontWeight: b.user_id === uid ? 700 : 400 }}>
+          <div key={b.user_id} data-flip={b.user_id} className="row" style={{ gap: 10, padding: '6px 0', fontWeight: b.user_id === uid ? 700 : 400 }}>
             <span style={{ width: 22, textAlign: 'right' }} className="muted">{i + 1}</span>
             <Seal ch={b.seal_char} size={28} />
             <span className="grow" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{b.display_name}</span>
-            <span style={{ fontVariantNumeric: 'tabular-nums' }}>{b.score}</span>
+            <RollingNumber value={b.score} />
           </div>
         ))}
         {!s.board.length && <span className="muted">Chưa có ai.</span>}

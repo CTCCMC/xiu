@@ -1,5 +1,5 @@
 import type { CardRow, Character, Grade } from '@xiu/core';
-import { GRADES, meaningMatches, pinyinMatches, previewIntervals } from '@xiu/core';
+import { GRADES, meaningMatches, pinyinMatches, previewIntervals, sceneLine } from '@xiu/core';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
@@ -90,7 +90,7 @@ export default function ReviewScreen() {
                   <T style={{ fontSize: 17, fontWeight: '700', color: res.ok ? C.teal : C.warn, textAlign: 'center' }}>
                     {res.ok ? 'Đúng: ' : res.toneOnly ? 'Đúng âm, sai thanh: ' : 'Chưa đúng: '}{ch.pinyin} · {ch.hanviet} · {ch.meaning?.split(' / ')[0]}
                   </T>
-                  {ch.scene && <T style={{ color: C.ink3 }}>{ch.scene.person} ở {ch.scene.spot?.toLowerCase()} {ch.scene.place?.toLowerCase()}</T>}
+                  {ch.scene && <T style={{ color: C.ink3 }}>{sceneLine(ch.scene)}</T>}
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
                     {GRADES.map((g) => (
                       <Pressable key={g.key} onPress={() => grade(g.rating)} style={{ width: 78, height: 58, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: ['#F2C9BD', '#F7E8C8', '#DCEFEB', C.paper2][g.rating - 1] }}>

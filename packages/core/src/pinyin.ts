@@ -108,3 +108,16 @@ export function toneOf(syllableWithMark: string): number {
   const d = n.match(/([1-5])$/);
   return d ? Number(d[1]) : 5;
 }
+
+/**
+ * The sound scene as a sentence a Vietnamese speaker would actually say. The tone spots are
+ * directions: Trên, Dưới, Ngoài are places ("ở trên"), but Lên and Xuống are movements, so they
+ * take "đi" ("Xoài đi xuống ngã ba đồng"), never "ở xuống".
+ */
+export function sceneLine(s: { person?: string | null; spot?: string | null; place?: string | null } | null | undefined): string {
+  if (!s) return '';
+  const spot = (s.spot ?? '').toLowerCase().trim();
+  const place = (s.place ?? '').toLowerCase().trim();
+  const verb = spot === 'lên' || spot === 'xuống' ? 'đi' : 'ở';
+  return [s.person, verb, spot, place].filter(Boolean).join(' ');
+}

@@ -5,6 +5,8 @@ import { PageHeader } from '@/components/PageHeader';
 import { Shell, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
+import { RollingNumber, TravelBar, useFlip } from '@/components/motion';
+import { HUE, mixColour } from '@xiu/core';
 
 type Tab = 'week' | 'friends' | 'creators';
 interface Row { user_id: string; handle: string; display_name: string; seal_char: string; score: number; sub: string }
@@ -14,6 +16,7 @@ export default function LeaderboardPage() {
   const uid = session?.user.id;
   const [tab, setTab] = useState<Tab>('week');
   const [rows, setRows] = useState<Row[]>([]);
+  const listRef = useFlip<HTMLDivElement>();
 
   useEffect(() => {
     if (!uid) return;
@@ -56,14 +59,15 @@ export default function LeaderboardPage() {
           </div>
         } />
         <div className="muted" style={{ fontSize: 13 }}>{tab === 'creators' ? 'Điểm Sáng tác: +1 mỗi lượt thích, +3 khi có người dùng câu của bạn, +50 khi được chọn làm mặc định.' : 'Đặt lại mỗi thứ Hai.'}</div>
-        <div className="box">
+        <div className="box" ref={listRef}>
           {rows.length === 0 && <p className="muted" style={{ padding: 16 }}>Chưa có ai trên bảng tuần này.</p>}
           {rows.map((r, i) => (
-            <div key={r.user_id} className="row" style={{ padding: '12px 16px', borderBottom: '1px solid var(--paper-2)', background: r.user_id === uid ? '#fbf3ee' : undefined }}>
+            <div key={r.user_id} data-flip={r.user_id} className="row cell" style={{ ['--i' as string]: i * 4, padding: '12px 16px', borderBottom: '1px solid var(--paper-2)', background: r.user_id === uid ? '#fbf3ee' : undefined }}>
               <span style={{ width: 28, fontWeight: 700, color: i < 3 ? 'var(--seal)' : 'var(--ink-3)' }}>{i + 1}</span>
               <Seal ch={r.seal_char ?? '学'} size={36} />
-              <div className="grow"><b>{r.display_name}</b> <span className="muted" style={{ fontSize: 12 }}>@{r.handle}</span><div className="muted" style={{ fontSize: 12 }}>{r.sub}</div></div>
-              <b>{r.score}</b>
+              <div className="grow"><b>{r.display_name}</b> <span className="muted" style={{ fontSize: 12 }}>@{r.handle}</span><div className="muted" style={{ fontSize: 12 }}>{r.sub}</div>
+                <TravelBar share={rows[0]?.score ? r.score / rows[0].score : 0} height={5} delayMs={i * 60} colour={(v) => (i === 0 ? HUE.gold : mixColour(HUE.paleGold, HUE.gold, v))} style={{ marginTop: 6, maxWidth: 260 }} /></div>
+              <b style={{ fontSize: 17 }}><RollingNumber value={r.score.toLocaleString('vi-VN')} /></b>
             </div>
           ))}
         </div>

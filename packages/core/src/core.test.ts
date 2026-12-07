@@ -71,3 +71,26 @@ test('tone classifier reads synthetic tones', async () => {
   assert.equal(scoreTones([3, 3] as any, [2, 3]).score, 100);
   assert.deepEqual(expectedTones('你好!', (h) => ({ 你: 'ni3', 好: 'hao3' } as Record<string, string>)[h]).tones, [3, 3]);
 });
+
+test('motion: tweens, meter, colour ladder', async () => {
+  const m = await import('./motion');
+  assert.equal(m.tweenAt(0, 10, 0, 100), 0);
+  assert.equal(m.tweenAt(0, 10, 200, 100), 10);
+  assert.ok(m.tweenAt(0, 10, 50, 100) > 5, 'ease-out is past half way at half time');
+  assert.deepEqual(m.meterFaces(1299, 4).map((x) => Math.floor(x)), [9, 9, 2, 1]);
+  const f = m.meterFaces(129.5, 3);
+  assert.ok(f[1] > 2 && f[1] < 3, 'tens digit turns while the ones pass 9');
+  assert.equal(m.meterFaces(125, 3)[1], 2, 'tens digit rests while ones are mid-way');
+  const p = m.parseCountable('12.500 ₫')!;
+  assert.equal(p.n, 12500);
+  assert.equal(m.formatCountable(p, 1234567), '1.234.567 ₫');
+  assert.equal(m.parseCountable('3/5'), null);
+  for (const hex of ['#e7b651', '#0f766e', '#f6f1e7']) assert.equal(m.oklchToHex(m.hexToOklch(hex)), hex);
+  assert.equal(m.valueColour(1), m.HUE.jade);
+  assert.equal(m.valueColour(0), m.HUE.paleGold);
+  assert.ok(m.hexToOklch(m.rung(m.HUE.gold)).l < m.hexToOklch(m.HUE.gold).l, 'a rung up is deeper');
+  assert.equal(m.rung(m.HUE.seal), m.HUE.seal, 'seal red stays itself');
+  assert.equal(m.clockColour(0.1), m.HUE.seal);
+  assert.match(m.springCss(m.SPRING.land).easing, /^linear\(0, .*1\)$/);
+  assert.equal(m.flipDelta({ x: 0, y: 40 }, { x: 0, y: 0 })!.dy, 40);
+});

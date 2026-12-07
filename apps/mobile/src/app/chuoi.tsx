@@ -9,6 +9,7 @@ import { supabase, vnToday } from '@/lib/supabase';
 import { nudge } from '@/lib/more';
 import { C } from '@/lib/theme';
 import { Btn, Flame, Seal, styles, T, tap, ScreenHeader } from '@/ui';
+import { RollingNumber } from '@/ui/motion';
 
 interface Pair { id: string; status: string; incoming: boolean; partner: { id: string; handle: string; display_name: string; seal_char: string }; days: number; today: boolean }
 
@@ -48,7 +49,7 @@ export default function Streak() {
       <ScrollView contentContainerStyle={{ padding: 18, gap: 14 }}>
         <ScreenHeader title="Chuỗi ngày" sub="Học mỗi ngày để giữ lửa, một mình hoặc cùng bạn." />
         <View style={{ backgroundColor: C.ink, borderRadius: 22, padding: 20, gap: 14 }}>
-          <View style={styles.row}><Flame size={56} /><View><Text style={{ color: C.paper, fontSize: 44, fontWeight: '700' }}>{streak}</Text><Text style={{ color: '#CBBFAF' }}>ngày liên tục</Text></View></View>
+          <View style={styles.row}><Flame size={56} /><View><RollingNumber value={streak} style={{ color: C.paper, fontSize: 44, fontWeight: '700' }} /><Text style={{ color: '#CBBFAF' }}>ngày liên tục</Text></View></View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             {week.map((d) => (
               <View key={d.day} style={{ alignItems: 'center', gap: 4 }}>
