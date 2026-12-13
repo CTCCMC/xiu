@@ -4,6 +4,7 @@ import { marksToNumbers, numbersToMarks, pinyinMatches, meaningMatches, stripVie
 import { checkLucBat, isLucBat, rhymes } from './lucbat';
 import { review, previewIntervals, autoGrade, usualAnswerMs } from './scheduler';
 import { splitSale } from './money';
+import { mainMeaning, storyMeaning } from './meaning';
 
 test('pinyin conversions', () => {
   assert.equal(marksToNumbers('kǎo shì'), 'kao3 shi4');
@@ -109,4 +110,11 @@ test('autoGrade decides the grade from what the app saw', () => {
   assert.equal(g({ correct: true, attempts: 1, ms: 2000, usualMs: 5000, state: 1 }), 3);
   assert.equal(usualAnswerMs([1000, 2000]), null);
   assert.equal(usualAnswerMs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => x * 1000)), 6000);
+});
+
+test('mainMeaning skips surnames and prefers the story', () => {
+  assert.equal(storyMeaning('Mỵ Nương đi lên đồng cỏ, mặt trời và mặt trăng cùng chiếu: sáng; ngày mai (明天).'), 'sáng; ngày mai (明天)');
+  assert.equal(mainMeaning({ meaning: 'họ [San1] / ba / 3' }), 'ba');
+  assert.equal(mainMeaning({ meaning: 'nhà Thương (khoảng 1600-1046 TCN) / họ [Shang1] / thương mại' }), 'thương mại');
+  assert.equal(mainMeaning({ meaning: 'họ [Dong1] / phía đông', story: 'x: phía đông.' }), 'phía đông');
 });

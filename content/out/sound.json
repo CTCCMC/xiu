@@ -35,148 +35,148 @@
   {
    "house": "Môi",
    "initial": "b",
-   "person": "Bin",
-   "picture": "Cậu bé điềm tĩnh, nói khẽ",
+   "person": "Ông Bụt",
+   "picture": "Ông tiên râu tóc bạc, hiện lên lặng lẽ, nói khẽ",
    "tip": "Không rung như b tiếng Việt; như p trong \"pin\", không thổi hơi"
   },
   {
    "house": "Môi",
    "initial": "p",
-   "person": "Pin",
-   "picture": "Em sinh đôi của Bin, lúc nào cũng thở phì phò",
+   "person": "Bà Tiên",
+   "picture": "Đi cùng ông Bụt, làm phép bằng một hơi thổi phù",
    "tip": "Như b nhưng bật hơi mạnh; thử thổi bay tờ giấy trước miệng"
   },
   {
    "house": "Môi",
    "initial": "m",
-   "person": "Mít",
-   "picture": "Cô bé mũm mĩm",
+   "person": "Mỵ Nương",
+   "picture": "Công chúa con vua Hùng",
    "tip": "Như m tiếng Việt"
   },
   {
    "house": "Môi",
    "initial": "f",
-   "person": "Chú Phở",
-   "picture": "Ông chủ quán phở đầu ngõ",
+   "person": "Phạm Công",
+   "picture": "Chàng học trò nghèo trong truyện Phạm Công Cúc Hoa",
    "tip": "Như ph tiếng Việt"
   },
   {
    "house": "Đầu lưỡi",
    "initial": "d",
-   "person": "Đô",
-   "picture": "Anh đô vật, khoẻ mà điềm tĩnh",
+   "person": "Đam San",
+   "picture": "Tráng sĩ Ê Đê, khoẻ mà điềm tĩnh",
    "tip": "Như t tiếng Việt (tôi), không bật hơi; không phải đ"
   },
   {
    "house": "Đầu lưỡi",
    "initial": "t",
-   "person": "Thơm",
-   "picture": "Chị gái của Đô, lúc nào cũng thở dốc",
+   "person": "Thạch Sanh",
+   "picture": "Chàng tiều phu, thở hồng hộc khi đánh chằn tinh",
    "tip": "Như th tiếng Việt (thơm)"
   },
   {
    "house": "Đầu lưỡi",
    "initial": "n",
-   "person": "Na",
-   "picture": "Cô bé bán na",
+   "person": "Nàng Bân",
+   "picture": "Cô gái vụng may áo rét cho chồng",
    "tip": "Như n; đừng lẫn với l"
   },
   {
    "house": "Đầu lưỡi",
    "initial": "l",
-   "person": "Lu",
-   "picture": "Cậu bé lười, lúc nào cũng ngủ",
+   "person": "Lạc Long Quân",
+   "picture": "Thần rồng dưới biển, cha của trăm con",
    "tip": "Như l"
   },
   {
    "house": "Cuống họng",
    "initial": "g",
-   "person": "Gấu",
-   "picture": "Anh to con, hiền lành",
+   "person": "Thánh Gióng",
+   "picture": "Cậu bé vươn vai thành tráng sĩ, hiền mà mạnh",
    "tip": "Như c tiếng Việt (cá), không bật hơi; không phải g"
   },
   {
    "house": "Cuống họng",
    "initial": "k",
-   "person": "Ken",
-   "picture": "Em sinh đôi của Gấu, thở phì phò",
+   "person": "Chú Cuội",
+   "picture": "Ngồi gốc cây đa trên cung trăng, nói dối thở phì phò",
    "tip": "Như c tiếng Việt nhưng bật hơi"
   },
   {
    "house": "Cuống họng",
    "initial": "h",
-   "person": "Khoai",
-   "picture": "Ông lão cười khà khà",
+   "person": "Chị Hằng",
+   "picture": "Tiên nữ trên cung trăng, cười khà khà khi Cuội nói dối",
    "tip": "Đọc như kh tiếng Việt (khoai), không phải h"
   },
   {
    "house": "Cười",
    "initial": "j",
-   "person": "Chíp",
-   "picture": "Cô bé lúc nào cũng cười tươi",
+   "person": "Chử Đồng Tử",
+   "picture": "Chàng trai nghèo đóng khố, lúc nào cũng tươi cười",
    "tip": "Gần ch tiếng Việt, môi dẹt như đang cười, đầu lưỡi sau răng dưới"
   },
   {
    "house": "Cười",
    "initial": "q",
-   "person": "Quýt",
-   "picture": "Em sinh đôi của Chíp, thở phì phò",
+   "person": "Tiên Dung",
+   "picture": "Công chúa, vợ Chử Đồng Tử, thở phì phò vì vội",
    "tip": "Như j nhưng bật hơi; không đọc như qu tiếng Việt"
   },
   {
    "house": "Cười",
    "initial": "x",
-   "person": "Xoài",
-   "picture": "Chị bán xoài, cười suốt ngày",
+   "person": "Xúy Vân",
+   "picture": "Cô đào chèo giả dại, cười suốt ngày",
    "tip": "Như x tiếng Việt nhưng môi cười dẹt"
   },
   {
    "house": "Uốn lưỡi",
    "initial": "zh",
-   "person": "Trâu",
-   "picture": "Anh nông dân chăn trâu",
+   "person": "Trạng Quỳnh",
+   "picture": "Ông trạng hay chơi khăm vua chúa",
    "tip": "Như tr giọng miền Nam: lưỡi cong, không bật hơi"
   },
   {
    "house": "Uốn lưỡi",
    "initial": "ch",
-   "person": "Chồn",
-   "picture": "Em sinh đôi của Trâu, thở phì phò",
+   "person": "Trạng Lợn",
+   "picture": "Anh hàng thịt đỗ trạng nhờ may, thở phì phò",
    "tip": "Như zh nhưng bật hơi; không đọc như ch tiếng Việt"
   },
   {
    "house": "Uốn lưỡi",
    "initial": "sh",
-   "person": "Sóc",
-   "picture": "Cậu bé nhanh nhẹn",
+   "person": "Sơn Tinh",
+   "picture": "Thần núi Tản Viên, nhanh nhẹn",
    "tip": "Như s giọng miền Nam (uốn lưỡi); khác x"
   },
   {
    "house": "Uốn lưỡi",
    "initial": "r",
-   "person": "Rùa",
-   "picture": "Bà cụ chậm rãi",
+   "person": "Rùa Vàng",
+   "picture": "Thần Kim Quy chậm rãi dưới hồ",
    "tip": "Như sh nhưng rung giọng; gần r miền Nam"
   },
   {
    "house": "Lưỡi phẳng",
    "initial": "z",
-   "person": "Zô",
-   "picture": "Chú hay nâng ly hô \"zô\"",
+   "person": "Dã Tràng",
+   "picture": "Con dã tràng xe cát biển Đông",
    "tip": "Như \"ts\" trong \"cats\", lưỡi phẳng sau răng; không đọc như ch"
   },
   {
    "house": "Lưỡi phẳng",
    "initial": "c",
-   "person": "Cò",
-   "picture": "Em sinh đôi của Zô, thở phì phò",
+   "person": "Cám",
+   "picture": "Em gái của Tấm, lúc nào cũng hổn hển ganh tị",
    "tip": "Như z nhưng bật hơi; tuyệt đối không đọc như c tiếng Việt"
   },
   {
    "house": "Lưỡi phẳng",
    "initial": "s",
-   "person": "Sen",
-   "picture": "Cô gái hái sen",
+   "person": "Sọ Dừa",
+   "picture": "Chàng trai hình quả dừa",
    "tip": "Như s giọng miền Bắc (lưỡi phẳng); khác sh"
   },
   {

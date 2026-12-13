@@ -1,31 +1,31 @@
-Khảo sound system, draft v1 | Every pinyin syllable becomes a scene: a person (the initial) at a spot (the tone) in a place (the final). This draft is for Michael's review; mark each row in its Duyệt column. | How the system works | The cast leans on sounds Vietnamese already has, and puts a warning on the ones it lacks. Three rules: | People are Vietnamese nicknames (tên ở nhà) that start with the pinyin letter where possible: Bín, Pin, Mít, Xoài. Learners read pinyin by letter, so the letter cues the person. | Each person's tip maps the sound to Vietnamese. Several pinyin initials match Vietnamese exactly once you see them right: pinyin t = Việt th, d = Việt t, h = Việt kh, f = Việt ph, and zh, sh, r sit close to Southern tr, s, r. | Hard contrasts are built into the cast. Aspiration pairs are twins, one always out of breath. Curled, flat and smiling tongue sounds live in different houses. Front nasals are small closed rooms, back nasals are big echoing halls. | Tone words: five plain directions | Tone | Spot | Contour | Tip | Duyệt | 
+Khảo sound system, draft v1 | Every pinyin syllable becomes a scene: a person (the initial) at a spot (the tone) in a place (the final). This draft is for Michael's review; mark each row in its Duyệt column. | How the system works | The cast leans on sounds Vietnamese already has, and puts a warning on the ones it lacks. Three rules: | People are Vietnamese folk characters, chosen so the name starts with or sounds like the pinyin letter where possible: Ông Bụt, Bà Tiên, Mỵ Nương, Xúy Vân. Learners read pinyin by letter, so the letter cues the person. | Each person's tip maps the sound to Vietnamese. Several pinyin initials match Vietnamese exactly once you see them right: pinyin t = Việt th, d = Việt t, h = Việt kh, f = Việt ph, and zh, sh, r sit close to Southern tr, s, r. | Hard contrasts are built into the cast. Aspiration pairs are twins, one always out of breath. Curled, flat and smiling tongue sounds live in different houses. Front nasals are small closed rooms, back nasals are big echoing halls. | Tone words: five plain directions | Tone | Spot | Contour | Tip | Duyệt | 
 1 | Trên | High and flat | Cao hơn thanh ngang; giữ thẳng, không rơi xuống | Chưa duyệt | 
 2 | Lên | Rising | Gần giống dấu sắc | Chưa duyệt | 
 3 | Dưới | Low, dips | Đọc thấp, không lên giọng như dấu hỏi. Trước một thanh 3 khác thì đổi thành lên (你好 = ní hǎo) | Chưa duyệt | 
 4 | Xuống | Full fall from the top | Bắt đầu rất cao rồi rơi hẳn; không phải dấu nặng | Chưa duyệt | 
 Neutral | Ngoài | Short and light | Nhẹ, nhanh, không có thanh riêng | Chưa duyệt | 
 Initials: 21 people and the invisible one | Six houses, one per mouth position. Twins share a house; the second twin is always out of breath (aspirated). | House | Initial | Person | Picture | Tip | Duyệt | 
-Môi | b | Bin | Cậu bé điềm tĩnh, nói khẽ | Không rung như b tiếng Việt; như p trong "pin", không thổi hơi | Chưa duyệt | 
-Môi | p | Pin | Em sinh đôi của Bin, lúc nào cũng thở phì phò | Như b nhưng bật hơi mạnh; thử thổi bay tờ giấy trước miệng | Chưa duyệt | 
-Môi | m | Mít | Cô bé mũm mĩm | Như m tiếng Việt | Chưa duyệt | 
-Môi | f | Chú Phở | Ông chủ quán phở đầu ngõ | Như ph tiếng Việt | Chưa duyệt | 
-Đầu lưỡi | d | Đô | Anh đô vật, khoẻ mà điềm tĩnh | Như t tiếng Việt (tôi), không bật hơi; không phải đ | Chưa duyệt | 
-Đầu lưỡi | t | Thơm | Chị gái của Đô, lúc nào cũng thở dốc | Như th tiếng Việt (thơm) | Chưa duyệt | 
-Đầu lưỡi | n | Na | Cô bé bán na | Như n; đừng lẫn với l | Chưa duyệt | 
-Đầu lưỡi | l | Lu | Cậu bé lười, lúc nào cũng ngủ | Như l | Chưa duyệt | 
-Cuống họng | g | Gấu | Anh to con, hiền lành | Như c tiếng Việt (cá), không bật hơi; không phải g | Chưa duyệt | 
-Cuống họng | k | Ken | Em sinh đôi của Gấu, thở phì phò | Như c tiếng Việt nhưng bật hơi | Chưa duyệt | 
-Cuống họng | h | Khoai | Ông lão cười khà khà | Đọc như kh tiếng Việt (khoai), không phải h | Chưa duyệt | 
-Cười | j | Chíp | Cô bé lúc nào cũng cười tươi | Gần ch tiếng Việt, môi dẹt như đang cười, đầu lưỡi sau răng dưới | Chưa duyệt | 
-Cười | q | Quýt | Em sinh đôi của Chíp, thở phì phò | Như j nhưng bật hơi; không đọc như qu tiếng Việt | Chưa duyệt | 
-Cười | x | Xoài | Chị bán xoài, cười suốt ngày | Như x tiếng Việt nhưng môi cười dẹt | Chưa duyệt | 
-Uốn lưỡi | zh | Trâu | Anh nông dân chăn trâu | Như tr giọng miền Nam: lưỡi cong, không bật hơi | Chưa duyệt | 
-Uốn lưỡi | ch | Chồn | Em sinh đôi của Trâu, thở phì phò | Như zh nhưng bật hơi; không đọc như ch tiếng Việt | Chưa duyệt | 
-Uốn lưỡi | sh | Sóc | Cậu bé nhanh nhẹn | Như s giọng miền Nam (uốn lưỡi); khác x | Chưa duyệt | 
-Uốn lưỡi | r | Rùa | Bà cụ chậm rãi | Như sh nhưng rung giọng; gần r miền Nam | Chưa duyệt | 
-Lưỡi phẳng | z | Zô | Chú hay nâng ly hô "zô" | Như "ts" trong "cats", lưỡi phẳng sau răng; không đọc như ch | Chưa duyệt | 
-Lưỡi phẳng | c | Cò | Em sinh đôi của Zô, thở phì phò | Như z nhưng bật hơi; tuyệt đối không đọc như c tiếng Việt | Chưa duyệt | 
-Lưỡi phẳng | s | Sen | Cô gái hái sen | Như s giọng miền Bắc (lưỡi phẳng); khác sh | Chưa duyệt | 
+Môi | b | Ông Bụt | Ông tiên râu tóc bạc, hiện lên lặng lẽ, nói khẽ | Không rung như b tiếng Việt; như p trong "pin", không thổi hơi | Chưa duyệt | 
+Môi | p | Bà Tiên | Đi cùng ông Bụt, làm phép bằng một hơi thổi phù | Như b nhưng bật hơi mạnh; thử thổi bay tờ giấy trước miệng | Chưa duyệt | 
+Môi | m | Mỵ Nương | Công chúa con vua Hùng | Như m tiếng Việt | Chưa duyệt | 
+Môi | f | Phạm Công | Chàng học trò nghèo trong truyện Phạm Công Cúc Hoa | Như ph tiếng Việt | Chưa duyệt | 
+Đầu lưỡi | d | Đam San | Tráng sĩ Ê Đê, khoẻ mà điềm tĩnh | Như t tiếng Việt (tôi), không bật hơi; không phải đ | Chưa duyệt | 
+Đầu lưỡi | t | Thạch Sanh | Chàng tiều phu, thở hồng hộc khi đánh chằn tinh | Như th tiếng Việt (thơm) | Chưa duyệt | 
+Đầu lưỡi | n | Nàng Bân | Cô gái vụng may áo rét cho chồng | Như n; đừng lẫn với l | Chưa duyệt | 
+Đầu lưỡi | l | Lạc Long Quân | Thần rồng dưới biển, cha của trăm con | Như l | Chưa duyệt | 
+Cuống họng | g | Thánh Gióng | Cậu bé vươn vai thành tráng sĩ, hiền mà mạnh | Như c tiếng Việt (cá), không bật hơi; không phải g | Chưa duyệt | 
+Cuống họng | k | Chú Cuội | Ngồi gốc cây đa trên cung trăng, nói dối thở phì phò | Như c tiếng Việt nhưng bật hơi | Chưa duyệt | 
+Cuống họng | h | Chị Hằng | Tiên nữ trên cung trăng, cười khà khà khi Cuội nói dối | Đọc như kh tiếng Việt (khoai), không phải h | Chưa duyệt | 
+Cười | j | Chử Đồng Tử | Chàng trai nghèo đóng khố, lúc nào cũng tươi cười | Gần ch tiếng Việt, môi dẹt như đang cười, đầu lưỡi sau răng dưới | Chưa duyệt | 
+Cười | q | Tiên Dung | Công chúa, vợ Chử Đồng Tử, thở phì phò vì vội | Như j nhưng bật hơi; không đọc như qu tiếng Việt | Chưa duyệt | 
+Cười | x | Xúy Vân | Cô đào chèo giả dại, cười suốt ngày | Như x tiếng Việt nhưng môi cười dẹt | Chưa duyệt | 
+Uốn lưỡi | zh | Trạng Quỳnh | Ông trạng hay chơi khăm vua chúa | Như tr giọng miền Nam: lưỡi cong, không bật hơi | Chưa duyệt | 
+Uốn lưỡi | ch | Trạng Lợn | Anh hàng thịt đỗ trạng nhờ may, thở phì phò | Như zh nhưng bật hơi; không đọc như ch tiếng Việt | Chưa duyệt | 
+Uốn lưỡi | sh | Sơn Tinh | Thần núi Tản Viên, nhanh nhẹn | Như s giọng miền Nam (uốn lưỡi); khác x | Chưa duyệt | 
+Uốn lưỡi | r | Rùa Vàng | Thần Kim Quy chậm rãi dưới hồ | Như sh nhưng rung giọng; gần r miền Nam | Chưa duyệt | 
+Lưỡi phẳng | z | Dã Tràng | Con dã tràng xe cát biển Đông | Như "ts" trong "cats", lưỡi phẳng sau răng; không đọc như ch | Chưa duyệt | 
+Lưỡi phẳng | c | Cám | Em gái của Tấm, lúc nào cũng hổn hển ganh tị | Như z nhưng bật hơi; tuyệt đối không đọc như c tiếng Việt | Chưa duyệt | 
+Lưỡi phẳng | s | Sọ Dừa | Chàng trai hình quả dừa | Như s giọng miền Bắc (lưỡi phẳng); khác sh | Chưa duyệt | 
 Không | none | Người tàng hình | Xuất hiện từ hư không | Âm tiết bắt đầu bằng nguyên âm (ài, yī, wǔ); y và w chỉ là cách viết | Chưa duyệt | 
 Flagged for your judgement: Cò (c) and Chíp (j) are named by the letter, but the Vietnamese way of saying those names is close to the wrong sound. Keep them for the letter cue, or swap for names that don't pull toward the error. | Finals: 38 places in four regions | The region tells you the medial: no medial in the village, i- out in the fields, u- on the river, ü- up the mountain. Front nasals (-n) are small closed rooms; back nasals (-ng) are big halls that echo. Most tips map to a Vietnamese rhyme learners already say. | Region | Final | Place | Tip | Duyệt | 
 Trong làng | a | Nhà ga | Mở to miệng như a | Chưa duyệt | 

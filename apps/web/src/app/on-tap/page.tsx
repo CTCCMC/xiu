@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CardRow, Character, Grade } from '@xiu/core';
-import { GRADES, autoGrade, meaningMatches, pinyinMatches, previewIntervals, sceneLine } from '@xiu/core';
+import { GRADES, autoGrade, mainMeaning, meaningMatches, pinyinMatches, previewIntervals, sceneLine } from '@xiu/core';
 import type { AutoGrade } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
@@ -57,7 +57,7 @@ export default function ReviewPage() {
 
   const showHint = useCallback(() => {
     if (!ch || !uid || result) return;
-    myMnemonic(uid, ch.hanzi).then((p) => setHint(p?.lines?.join(' / ') ?? p?.body ?? (ch.scene ? sceneLine(ch.scene) : 'Chưa có câu nhớ')));
+    myMnemonic(uid, ch.hanzi).then((p) => setHint(p?.lines?.join(' / ') ?? p?.body ?? ch.story?.replace(/:[^:]*$/, '') ?? (ch.scene ? sceneLine(ch.scene) : 'Chưa có câu nhớ')));
   }, [ch, uid, result]);
 
   const finishAnswer = useCallback((ok: boolean, revealed: boolean, slip: boolean) => {
@@ -76,7 +76,7 @@ export default function ReviewPage() {
     let r = { ok: false, toneOnly: false };
     if (mode === 'py') r = pinyinMatches(val, ch.pinyin);
     else if (mode === 'hv') r = { ok: meaningMatches(val, ch.hanviet ?? ''), toneOnly: false };
-    else r = { ok: meaningMatches(val, ch.meaning ?? ''), toneOnly: false };
+    else r = { ok: meaningMatches(val, [ch.meaning, mainMeaning(ch)].filter(Boolean).join(' / ')), toneOnly: false };
     const slip = toneSlip || r.toneOnly;
     if (r.toneOnly) setToneSlip(true);
     // One more try before the answer is shown: retrieving it yourself is what strengthens the memory.
@@ -169,7 +169,7 @@ export default function ReviewPage() {
                 {result && (
                   <>
                     <div style={{ fontSize: 18, fontWeight: 700, color: result.ok ? 'var(--teal)' : 'var(--warn)' }}>
-                      {result.ok ? 'Đúng: ' : result.toneOnly ? 'Đúng âm, sai thanh: ' : 'Chưa đúng: '}{ch.pinyin} · {ch.hanviet} · {ch.meaning?.split(' / ')[0]}
+                      {result.ok ? 'Đúng: ' : result.toneOnly ? 'Đúng âm, sai thanh: ' : 'Chưa đúng: '}{ch.pinyin} · {ch.hanviet} · {mainMeaning(ch)}
                     </div>
                     {ch.scene && <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>{sceneLine(ch.scene)}</div>}
                   </>

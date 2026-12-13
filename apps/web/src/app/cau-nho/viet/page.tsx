@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { Character, PostKind } from '@xiu/core';
-import { checkLucBat, isLucBat } from '@xiu/core';
+import { checkLucBat, isLucBat, mainMeaning } from '@xiu/core';
 import { PageHeader } from '@/components/PageHeader';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
@@ -127,7 +127,7 @@ function ComposeInner() {
           <input className="input han" style={{ width: 80, fontSize: 36, height: 64, textAlign: 'center' }} maxLength={2} value={hanzi} onChange={(e) => setHanzi(e.target.value.trim())} aria-label="Chữ" placeholder="字" />
           {ch ? (
             <div className="col" style={{ gap: 6 }}>
-              <div><b>{ch.pinyin}</b> · {ch.hanviet} · {ch.meaning?.split(' / ')[0]}</div>
+              <div><b>{ch.pinyin}</b> · {ch.hanviet} · {mainMeaning(ch)}</div>
               <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
                 {soundCues.map((s) => <span key={s} className="chip chip-seal">{s}</span>)}
                 {ch.components.map((c) => <span key={c.glyph} className="chip">{c.glyph} {c.name}</span>)}

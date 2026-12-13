@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { Character, Post, Word } from '@xiu/core';
-import { Rating, sceneLine, transferChip } from '@xiu/core';
+import { Rating, mainMeaning, sceneLine, transferChip } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { StrokeChar } from '@/components/StrokeChar';
 import { useAuth } from '@/lib/auth';
@@ -99,7 +99,7 @@ export default function LessonPage() {
           <section className="box col" style={{ alignItems: 'center', justifyContent: 'center', padding: 24 }}>
             <StrokeChar hanzi={ch.hanzi} size={300} replayKey={replay} />
             <div style={{ fontSize: 34, fontWeight: 700 }}>{ch.pinyin}</div>
-            <div style={{ fontSize: 16, color: 'var(--ink-2)' }}>{ch.hanviet} · {ch.meaning?.split(' / ').slice(0, 3).join(', ')}</div>
+            <div style={{ fontSize: 16, color: 'var(--ink-2)' }}>{ch.hanviet} · {mainMeaning(ch)}</div>
             <div className="row">
               <button className="btn btn-soft" onClick={() => setReplay((r) => r + 1)}>Vẽ lại nét</button>
               <button className="btn btn-soft" onClick={() => speak(ch.hanzi)}>Nghe ▶</button>
@@ -140,6 +140,13 @@ export default function LessonPage() {
                     {mn.lines?.length ? <p className="poem" style={{ fontSize: 28, lineHeight: 1.35, margin: 0 }}>{mn.lines[0]}<br />{mn.lines[1]}</p>
                       : <p style={{ fontSize: 18, lineHeight: 1.5, margin: 0 }}>{mn.body}</p>}
                     <div className="muted" style={{ fontSize: 13 }}>của @{mn.author?.handle} · {mn.like_count} thích</div>
+                  </>
+                ) : ch.story ? (
+                  <>
+                    <p style={{ fontSize: 20, lineHeight: 1.5, margin: 0 }}>{ch.story}</p>
+                    <div className="muted" style={{ fontSize: 13 }}>
+                      Câu của Xiu{ch.story_status !== 'approved' ? ' · bản nháp' : ''}. Câu bạn tự viết sẽ nhớ lâu hơn.
+                    </div>
                   </>
                 ) : <p className="muted">Chưa có câu nhớ cho {ch.hanzi}. Bạn viết câu đầu tiên nhé.</p>}
                 <div className="row">

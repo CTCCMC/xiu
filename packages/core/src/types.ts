@@ -24,6 +24,9 @@ export interface Character {
   examples: string[];
   default_post_id: string | null;
   status: 'draft' | 'reviewed';
+  /** Xiu's memory story: the scene plus the parts, ending in ": <meaning>." */
+  story?: string | null;
+  story_status?: 'draft' | 'approved' | null;
 }
 
 export interface Word {

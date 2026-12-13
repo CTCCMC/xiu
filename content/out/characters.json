@@ -54,7 +54,7 @@
    "initial": "q",
    "final": "i",
    "tone": 1,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -87,7 +87,7 @@
    "initial": "s",
    "final": "an",
    "tone": 1,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -120,7 +120,7 @@
    "initial": "sh",
    "final": "ang",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Hang động (vang)",
    "spot": "Xuống"
   },
@@ -158,7 +158,7 @@
    "initial": "x",
    "final": "ia",
    "tone": 4,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Ngã ba đồng",
    "spot": "Xuống"
   },
@@ -192,7 +192,7 @@
    "initial": "b",
    "final": "u",
    "tone": 4,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Bến sông",
    "spot": "Xuống"
   },
@@ -230,7 +230,7 @@
    "initial": "d",
    "final": "ong",
    "tone": 1,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Nhà rông (vang)",
    "spot": "Trên"
   },
@@ -269,7 +269,7 @@
    "initial": "l",
    "final": "iang",
    "tone": 3,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Cánh đồng lúa (vang)",
    "spot": "Dưới"
   },
@@ -302,7 +302,7 @@
    "initial": "g",
    "final": "e",
    "tone": 4,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Chợ",
    "spot": "Xuống"
   },
@@ -340,7 +340,7 @@
    "initial": "zh",
    "final": "ong",
    "tone": 1,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Nhà rông (vang)",
    "spot": "Trên"
   },
@@ -378,7 +378,7 @@
    "initial": "m",
    "final": "e",
    "tone": 5,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Chợ",
    "spot": "Ngoài"
   },
@@ -416,7 +416,7 @@
    "initial": "j",
    "final": "iu",
    "tone": 3,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Vườn bưởi",
    "spot": "Dưới"
   },
@@ -474,7 +474,7 @@
    "initial": "x",
    "final": "i",
    "tone": 2,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bờ đê",
    "spot": "Lên"
   },
@@ -505,7 +505,7 @@
    "initial": "sh",
    "final": "u",
    "tone": 1,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Bến sông",
    "spot": "Trên"
   },
@@ -542,7 +542,7 @@
    "initial": "m",
    "final": "ai",
    "tone": 3,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Nhà ngoại",
    "spot": "Dưới"
   },
@@ -575,7 +575,7 @@
    "initial": "l",
    "final": "e",
    "tone": 5,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Chợ",
    "spot": "Ngoài"
   },
@@ -616,7 +616,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Xuống"
   },
@@ -714,7 +714,7 @@
    "initial": "x",
    "final": "ie",
    "tone": 1,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bãi biển",
    "spot": "Trên"
   },
@@ -760,7 +760,7 @@
    "initial": "l",
    "final": "iang",
    "tone": 4,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Cánh đồng lúa (vang)",
    "spot": "Xuống"
   },
@@ -786,7 +786,7 @@
    "initial": "r",
    "final": "en",
    "tone": 2,
-   "person": "Rùa",
+   "person": "Rùa Vàng",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -821,7 +821,7 @@
    "initial": "sh",
    "final": "en",
    "tone": 2,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -853,7 +853,7 @@
    "initial": "j",
    "final": "in",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Lều nhỏ (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -889,7 +889,7 @@
    "initial": "t",
    "final": "a",
    "tone": 1,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Nhà ga",
    "spot": "Trên"
   },
@@ -956,7 +956,7 @@
    "initial": "m",
    "final": "en",
    "tone": 5,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Ngoài"
   },
@@ -994,7 +994,7 @@
    "initial": "j",
    "final": "ian",
    "tone": 4,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -1027,7 +1027,7 @@
    "initial": "x",
    "final": "iu",
    "tone": 1,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Vườn bưởi",
    "spot": "Trên"
   },
@@ -1062,7 +1062,7 @@
    "initial": "h",
    "final": "ui",
    "tone": 4,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Thác nước",
    "spot": "Xuống"
   },
@@ -1097,7 +1097,7 @@
    "initial": "zh",
    "final": "u",
    "tone": 4,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Bến sông",
    "spot": "Xuống"
   },
@@ -1130,7 +1130,7 @@
    "initial": "z",
    "final": "uo",
    "tone": 4,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Con thuyền",
    "spot": "Xuống"
   },
@@ -1165,7 +1165,7 @@
    "initial": "n",
    "final": "i",
    "tone": 3,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -1201,7 +1201,7 @@
    "initial": "b",
    "final": "ian",
    "tone": 4,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -1236,7 +1236,7 @@
    "initial": "h",
    "final": "ou",
    "tone": 4,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Cây cầu",
    "spot": "Xuống"
   },
@@ -1272,7 +1272,7 @@
    "initial": "z",
    "final": "uo",
    "tone": 4,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Con thuyền",
    "spot": "Xuống"
   },
@@ -1378,7 +1378,7 @@
    "initial": "x",
    "final": "ian",
    "tone": 1,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -1404,7 +1404,7 @@
    "initial": "b",
    "final": "a",
    "tone": 1,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Nhà ga",
    "spot": "Trên"
   },
@@ -1437,7 +1437,7 @@
    "initial": "g",
    "final": "ong",
    "tone": 1,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Nhà rông (vang)",
    "spot": "Trên"
   },
@@ -1473,7 +1473,7 @@
    "initial": "l",
    "final": "iu",
    "tone": 4,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Vườn bưởi",
    "spot": "Xuống"
   },
@@ -1506,7 +1506,7 @@
    "initial": "g",
    "final": "uan",
    "tone": 1,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Khoang thuyền (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -1545,7 +1545,7 @@
    "initial": "x",
    "final": "ing",
    "tone": 4,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Đồng cỏ (vang)",
    "spot": "Xuống"
   },
@@ -1580,7 +1580,7 @@
    "initial": "z",
    "final": "ai",
    "tone": 4,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Nhà ngoại",
    "spot": "Xuống"
   },
@@ -1615,7 +1615,7 @@
    "initial": "x",
    "final": "ie",
    "tone": 3,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bãi biển",
    "spot": "Dưới"
   },
@@ -1648,7 +1648,7 @@
    "initial": "l",
    "final": "eng",
    "tone": 3,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Đình làng (vang)",
    "spot": "Dưới"
   },
@@ -1681,7 +1681,7 @@
    "initial": "j",
    "final": "i",
    "tone": 3,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -1714,7 +1714,7 @@
    "initial": "ch",
    "final": "u",
    "tone": 1,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Bến sông",
    "spot": "Trên"
   },
@@ -1752,7 +1752,7 @@
    "initial": "f",
    "final": "en",
    "tone": 1,
-   "person": "Chú Phở",
+   "person": "Phạm Công",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -1787,7 +1787,7 @@
    "initial": "d",
    "final": "ao",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Cái ao",
    "spot": "Xuống"
   },
@@ -1824,7 +1824,7 @@
    "initial": "q",
    "final": "ian",
    "tone": 2,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -1859,7 +1859,7 @@
    "initial": "b",
    "final": "ao",
    "tone": 1,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Cái ao",
    "spot": "Trên"
   },
@@ -1932,7 +1932,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 2,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Lên"
   },
@@ -1965,7 +1965,7 @@
    "initial": "q",
    "final": "ian",
    "tone": 1,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -2036,7 +2036,7 @@
    "initial": "b",
    "final": "an",
    "tone": 4,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -2071,7 +2071,7 @@
    "initial": "m",
    "final": "ai",
    "tone": 4,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Nhà ngoại",
    "spot": "Xuống"
   },
@@ -2104,7 +2104,7 @@
    "initial": "q",
    "final": "ü",
    "tone": 4,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Đỉnh núi",
    "spot": "Xuống"
   },
@@ -2176,7 +2176,7 @@
    "initial": "k",
    "final": "ou",
    "tone": 3,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Cây cầu",
    "spot": "Dưới"
   },
@@ -2211,7 +2211,7 @@
    "initial": "zh",
    "final": "-i sau zh ch sh r",
    "tone": 1,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Phố",
    "spot": "Trên"
   },
@@ -2244,7 +2244,7 @@
    "initial": "j",
    "final": "iao",
    "tone": 4,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bãi thả diều",
    "spot": "Xuống"
   },
@@ -2277,7 +2277,7 @@
    "initial": "k",
    "final": "e",
    "tone": 3,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Chợ",
    "spot": "Dưới"
   },
@@ -2313,7 +2313,7 @@
    "initial": "h",
    "final": "ao",
    "tone": 4,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Cái ao",
    "spot": "Xuống"
   },
@@ -2342,7 +2342,7 @@
    "initial": "s",
    "final": "-i sau z c s",
    "tone": 1,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Phòng nha sĩ",
    "spot": "Trên"
   },
@@ -2377,7 +2377,7 @@
    "initial": "ch",
    "final": "-i sau zh ch sh r",
    "tone": 1,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Phố",
    "spot": "Trên"
   },
@@ -2412,7 +2412,7 @@
    "initial": "t",
    "final": "ong",
    "tone": 2,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Nhà rông (vang)",
    "spot": "Lên"
   },
@@ -2447,7 +2447,7 @@
    "initial": "m",
    "final": "ing",
    "tone": 2,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Đồng cỏ (vang)",
    "spot": "Lên"
   },
@@ -2479,7 +2479,7 @@
    "initial": "h",
    "final": "ou",
    "tone": 4,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Cây cầu",
    "spot": "Xuống"
   },
@@ -2514,7 +2514,7 @@
    "initial": "m",
    "final": "a",
    "tone": 5,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Nhà ga",
    "spot": "Ngoài"
   },
@@ -2547,7 +2547,7 @@
    "initial": "b",
    "final": "a",
    "tone": 5,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Nhà ga",
    "spot": "Ngoài"
   },
@@ -2580,7 +2580,7 @@
    "initial": "t",
    "final": "ing",
    "tone": 1,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Đồng cỏ (vang)",
    "spot": "Trên"
   },
@@ -2616,7 +2616,7 @@
    "initial": "n",
    "final": "e",
    "tone": 5,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Chợ",
    "spot": "Ngoài"
   },
@@ -2649,7 +2649,7 @@
    "initial": "h",
    "final": "e",
    "tone": 2,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Chợ",
    "spot": "Lên"
   },
@@ -2682,7 +2682,7 @@
    "initial": "g",
    "final": "e",
    "tone": 1,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Chợ",
    "spot": "Trên"
   },
@@ -2717,7 +2717,7 @@
    "initial": "n",
    "final": "a",
    "tone": 3,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Nhà ga",
    "spot": "Dưới"
   },
@@ -2755,7 +2755,7 @@
    "initial": "ch",
    "final": "ang",
    "tone": 4,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Hang động (vang)",
    "spot": "Xuống"
   },
@@ -2792,7 +2792,7 @@
    "initial": "sh",
    "final": "ang",
    "tone": 1,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Hang động (vang)",
    "spot": "Trên"
   },
@@ -2861,7 +2861,7 @@
    "initial": "x",
    "final": "i",
    "tone": 3,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -2896,7 +2896,7 @@
    "initial": "h",
    "final": "e",
    "tone": 1,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Chợ",
    "spot": "Trên"
   },
@@ -2929,7 +2929,7 @@
    "initial": "s",
    "final": "-i sau z c s",
    "tone": 4,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Phòng nha sĩ",
    "spot": "Xuống"
   },
@@ -2962,7 +2962,7 @@
    "initial": "h",
    "final": "ui",
    "tone": 2,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Thác nước",
    "spot": "Lên"
   },
@@ -2998,7 +2998,7 @@
    "initial": "g",
    "final": "uo",
    "tone": 2,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Con thuyền",
    "spot": "Lên"
   },
@@ -3035,7 +3035,7 @@
    "initial": "z",
    "final": "ai",
    "tone": 4,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Nhà ngoại",
    "spot": "Xuống"
   },
@@ -3071,7 +3071,7 @@
    "initial": "z",
    "final": "uo",
    "tone": 4,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Con thuyền",
    "spot": "Xuống"
   },
@@ -3104,7 +3104,7 @@
    "initial": "k",
    "final": "uai",
    "tone": 4,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Cầu khỉ",
    "spot": "Xuống"
   },
@@ -3128,7 +3128,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Xuống"
   },
@@ -3200,7 +3200,7 @@
    "initial": "d",
    "final": "uo",
    "tone": 1,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Con thuyền",
    "spot": "Trên"
   },
@@ -3235,7 +3235,7 @@
    "initial": "d",
    "final": "a",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Nhà ga",
    "spot": "Xuống"
   },
@@ -3272,7 +3272,7 @@
    "initial": "t",
    "final": "ian",
    "tone": 1,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -3310,7 +3310,7 @@
    "initial": "t",
    "final": "ai",
    "tone": 4,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Nhà ngoại",
    "spot": "Xuống"
   },
@@ -3334,7 +3334,7 @@
    "initial": "n",
    "final": "ü",
    "tone": 3,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Đỉnh núi",
    "spot": "Dưới"
   },
@@ -3372,7 +3372,7 @@
    "initial": "n",
    "final": "ai",
    "tone": 3,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Nhà ngoại",
    "spot": "Dưới"
   },
@@ -3409,7 +3409,7 @@
    "initial": "t",
    "final": "a",
    "tone": 1,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Nhà ga",
    "spot": "Trên"
   },
@@ -3444,7 +3444,7 @@
    "initial": "h",
    "final": "ao",
    "tone": 3,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Cái ao",
    "spot": "Dưới"
   },
@@ -3482,7 +3482,7 @@
    "initial": "m",
    "final": "a",
    "tone": 1,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Nhà ga",
    "spot": "Trên"
   },
@@ -3517,7 +3517,7 @@
    "initial": "m",
    "final": "ei",
    "tone": 4,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Gốc cây đa",
    "spot": "Xuống"
   },
@@ -3552,7 +3552,7 @@
    "initial": "j",
    "final": "ie",
    "tone": 3,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bãi biển",
    "spot": "Dưới"
   },
@@ -3587,7 +3587,7 @@
    "initial": "z",
    "final": "-i sau z c s",
    "tone": 5,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Phòng nha sĩ",
    "spot": "Ngoài"
   },
@@ -3625,7 +3625,7 @@
    "initial": "z",
    "final": "-i sau z c s",
    "tone": 4,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Phòng nha sĩ",
    "spot": "Xuống"
   },
@@ -3665,7 +3665,7 @@
    "initial": "x",
    "final": "üe",
    "tone": 2,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Đỉnh tuyết",
    "spot": "Lên"
   },
@@ -3703,7 +3703,7 @@
    "initial": "h",
    "final": "ai",
    "tone": 2,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Nhà ngoại",
    "spot": "Lên"
   },
@@ -3741,7 +3741,7 @@
    "initial": "t",
    "final": "a",
    "tone": 1,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Nhà ga",
    "spot": "Trên"
   },
@@ -3811,7 +3811,7 @@
    "initial": "k",
    "final": "e",
    "tone": 4,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Chợ",
    "spot": "Xuống"
   },
@@ -3846,7 +3846,7 @@
    "initial": "j",
    "final": "ia",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Ngã ba đồng",
    "spot": "Trên"
   },
@@ -3882,7 +3882,7 @@
    "initial": "d",
    "final": "ui",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Thác nước",
    "spot": "Xuống"
   },
@@ -3917,7 +3917,7 @@
    "initial": "x",
    "final": "iao",
    "tone": 3,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bãi thả diều",
    "spot": "Dưới"
   },
@@ -3955,7 +3955,7 @@
    "initial": "sh",
    "final": "ao",
    "tone": 3,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Cái ao",
    "spot": "Dưới"
   },
@@ -3990,7 +3990,7 @@
    "initial": "s",
    "final": "ui",
    "tone": 4,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Thác nước",
    "spot": "Xuống"
   },
@@ -4023,7 +4023,7 @@
    "initial": "g",
    "final": "ong",
    "tone": 1,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Nhà rông (vang)",
    "spot": "Trên"
   },
@@ -4058,7 +4058,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Xuống"
   },
@@ -4093,7 +4093,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 1,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Trên"
   },
@@ -4128,7 +4128,7 @@
    "initial": "ch",
    "final": "ang",
    "tone": 2,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Hang động (vang)",
    "spot": "Lên"
   },
@@ -4160,7 +4160,7 @@
    "initial": "n",
    "final": "ian",
    "tone": 2,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -4198,7 +4198,7 @@
    "initial": "ch",
    "final": "uang",
    "tone": 2,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Bến cảng (vang)",
    "spot": "Lên"
   },
@@ -4233,7 +4233,7 @@
    "initial": "k",
    "final": "ai",
    "tone": 1,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Nhà ngoại",
    "spot": "Trên"
   },
@@ -4271,7 +4271,7 @@
    "initial": "d",
    "final": "i",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Bờ đê",
    "spot": "Xuống"
   },
@@ -4342,7 +4342,7 @@
    "initial": "h",
    "final": "en",
    "tone": 3,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Dưới"
   },
@@ -4379,7 +4379,7 @@
    "initial": "d",
    "final": "e",
    "tone": 5,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Chợ",
    "spot": "Ngoài"
   },
@@ -4415,7 +4415,7 @@
    "initial": "m",
    "final": "ang",
    "tone": 2,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Hang động (vang)",
    "spot": "Lên"
   },
@@ -4450,7 +4450,7 @@
    "initial": "z",
    "final": "en",
    "tone": 3,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Dưới"
   },
@@ -4486,7 +4486,7 @@
    "initial": "x",
    "final": "i",
    "tone": 1,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -4521,7 +4521,7 @@
    "initial": "n",
    "final": "in",
    "tone": 2,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Lều nhỏ (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -4554,7 +4554,7 @@
    "initial": "x",
    "final": "iang",
    "tone": 3,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Cánh đồng lúa (vang)",
    "spot": "Dưới"
   },
@@ -4622,7 +4622,7 @@
    "initial": "f",
    "final": "ang",
    "tone": 2,
-   "person": "Chú Phở",
+   "person": "Phạm Công",
    "place": "Hang động (vang)",
    "spot": "Lên"
   },
@@ -4648,7 +4648,7 @@
    "initial": "sh",
    "final": "ou",
    "tone": 3,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Cây cầu",
    "spot": "Dưới"
   },
@@ -4685,7 +4685,7 @@
    "initial": "d",
    "final": "a",
    "tone": 3,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Nhà ga",
    "spot": "Dưới"
   },
@@ -4722,7 +4722,7 @@
    "initial": "zh",
    "final": "ao",
    "tone": 3,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Cái ao",
    "spot": "Dưới"
   },
@@ -4790,7 +4790,7 @@
    "initial": "x",
    "final": "in",
    "tone": 1,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Lều nhỏ (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -4823,7 +4823,7 @@
    "initial": "r",
    "final": "-i sau zh ch sh r",
    "tone": 4,
-   "person": "Rùa",
+   "person": "Rùa Vàng",
    "place": "Phố",
    "spot": "Xuống"
   },
@@ -4859,7 +4859,7 @@
    "initial": "z",
    "final": "ao",
    "tone": 3,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Cái ao",
    "spot": "Dưới"
   },
@@ -4895,7 +4895,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 2,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Lên"
   },
@@ -4933,7 +4933,7 @@
    "initial": "m",
    "final": "ing",
    "tone": 2,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Đồng cỏ (vang)",
    "spot": "Lên"
   },
@@ -4969,7 +4969,7 @@
    "initial": "x",
    "final": "ing",
    "tone": 1,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Đồng cỏ (vang)",
    "spot": "Trên"
   },
@@ -5006,7 +5006,7 @@
    "initial": "z",
    "final": "uo",
    "tone": 2,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Con thuyền",
    "spot": "Lên"
   },
@@ -5041,7 +5041,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Xuống"
   },
@@ -5180,7 +5180,7 @@
    "initial": "p",
    "final": "eng",
    "tone": 2,
-   "person": "Pin",
+   "person": "Bà Tiên",
    "place": "Đình làng (vang)",
    "spot": "Lên"
   },
@@ -5222,7 +5222,7 @@
    "initial": "f",
    "final": "u",
    "tone": 2,
-   "person": "Chú Phở",
+   "person": "Phạm Công",
    "place": "Bến sông",
    "spot": "Lên"
   },
@@ -5258,7 +5258,7 @@
    "initial": "q",
    "final": "i",
    "tone": 1,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -5295,7 +5295,7 @@
    "initial": "b",
    "final": "en",
    "tone": 3,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Dưới"
   },
@@ -5330,7 +5330,7 @@
    "initial": "j",
    "final": "i",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -5368,7 +5368,7 @@
    "initial": "t",
    "final": "iao",
    "tone": 2,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Bãi thả diều",
    "spot": "Lên"
   },
@@ -5403,7 +5403,7 @@
    "initial": "l",
    "final": "ai",
    "tone": 2,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Nhà ngoại",
    "spot": "Lên"
   },
@@ -5441,7 +5441,7 @@
    "initial": "b",
    "final": "ei",
    "tone": 1,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Gốc cây đa",
    "spot": "Trên"
   },
@@ -5476,7 +5476,7 @@
    "initial": "g",
    "final": "uo",
    "tone": 3,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Con thuyền",
    "spot": "Dưới"
   },
@@ -5512,7 +5512,7 @@
    "initial": "x",
    "final": "iao",
    "tone": 4,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bãi thả diều",
    "spot": "Xuống"
   },
@@ -5584,7 +5584,7 @@
    "initial": "zh",
    "final": "uo",
    "tone": 1,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Con thuyền",
    "spot": "Trên"
   },
@@ -5654,7 +5654,7 @@
    "initial": "h",
    "final": "uan",
    "tone": 1,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Khoang thuyền (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -5689,7 +5689,7 @@
    "initial": "g",
    "final": "e",
    "tone": 1,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Chợ",
    "spot": "Trên"
   },
@@ -5722,7 +5722,7 @@
    "initial": "zh",
    "final": "eng",
    "tone": 4,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Đình làng (vang)",
    "spot": "Xuống"
   },
@@ -5753,7 +5753,7 @@
    "initial": "q",
    "final": "i",
    "tone": 4,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Bờ đê",
    "spot": "Xuống"
   },
@@ -5785,7 +5785,7 @@
    "initial": "sh",
    "final": "ui",
    "tone": 3,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Thác nước",
    "spot": "Dưới"
   },
@@ -5820,7 +5820,7 @@
    "initial": "h",
    "final": "an",
    "tone": 4,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -5856,7 +5856,7 @@
    "initial": "m",
    "final": "ei",
    "tone": 2,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Gốc cây đa",
    "spot": "Lên"
   },
@@ -5894,7 +5894,7 @@
    "initial": "p",
    "final": "iao",
    "tone": 1,
-   "person": "Pin",
+   "person": "Bà Tiên",
    "place": "Bãi thả diều",
    "spot": "Trên"
   },
@@ -5929,7 +5929,7 @@
    "initial": "h",
    "final": "uo",
    "tone": 3,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Con thuyền",
    "spot": "Dưới"
   },
@@ -5964,7 +5964,7 @@
    "initial": "d",
    "final": "ian",
    "tone": 3,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Dưới"
   },
@@ -6000,7 +6000,7 @@
    "initial": "r",
    "final": "e",
    "tone": 4,
-   "person": "Rùa",
+   "person": "Rùa Vàng",
    "place": "Chợ",
    "spot": "Xuống"
   },
@@ -6072,7 +6072,7 @@
    "initial": "b",
    "final": "a",
    "tone": 4,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Nhà ga",
    "spot": "Xuống"
   },
@@ -6098,7 +6098,7 @@
    "initial": "n",
    "final": "iu",
    "tone": 2,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Vườn bưởi",
    "spot": "Lên"
   },
@@ -6133,7 +6133,7 @@
    "initial": "g",
    "final": "ou",
    "tone": 3,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Cây cầu",
    "spot": "Dưới"
   },
@@ -6166,7 +6166,7 @@
    "initial": "m",
    "final": "ao",
    "tone": 1,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Cái ao",
    "spot": "Trên"
   },
@@ -6234,7 +6234,7 @@
    "initial": "x",
    "final": "ian",
    "tone": 4,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -6273,7 +6273,7 @@
    "initial": "b",
    "final": "an",
    "tone": 1,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -6309,7 +6309,7 @@
    "initial": "sh",
    "final": "eng",
    "tone": 1,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Đình làng (vang)",
    "spot": "Trên"
   },
@@ -6347,7 +6347,7 @@
    "initial": "d",
    "final": "ian",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -6385,7 +6385,7 @@
    "initial": "n",
    "final": "an",
    "tone": 2,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -6421,7 +6421,7 @@
    "initial": "b",
    "final": "ing",
    "tone": 4,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Đồng cỏ (vang)",
    "spot": "Xuống"
   },
@@ -6453,7 +6453,7 @@
    "initial": "b",
    "final": "ai",
    "tone": 2,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Nhà ngoại",
    "spot": "Lên"
   },
@@ -6489,7 +6489,7 @@
    "initial": "b",
    "final": "ai",
    "tone": 3,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Nhà ngoại",
    "spot": "Dưới"
   },
@@ -6522,7 +6522,7 @@
    "initial": "d",
    "final": "e",
    "tone": 5,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Chợ",
    "spot": "Ngoài"
   },
@@ -6557,7 +6557,7 @@
    "initial": "k",
    "final": "an",
    "tone": 4,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -6594,7 +6594,7 @@
    "initial": "zh",
    "final": "en",
    "tone": 1,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -6627,7 +6627,7 @@
    "initial": "sh",
    "final": "ui",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Thác nước",
    "spot": "Xuống"
   },
@@ -6662,7 +6662,7 @@
    "initial": "zh",
    "final": "-i sau zh ch sh r",
    "tone": 1,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Phố",
    "spot": "Trên"
   },
@@ -6697,7 +6697,7 @@
    "initial": "z",
    "final": "u",
    "tone": 1,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Bến sông",
    "spot": "Trên"
   },
@@ -6732,7 +6732,7 @@
    "initial": "ch",
    "final": "uan",
    "tone": 1,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Khoang thuyền (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -6765,7 +6765,7 @@
    "initial": "d",
    "final": "i",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Bờ đê",
    "spot": "Xuống"
   },
@@ -6798,7 +6798,7 @@
    "initial": "m",
    "final": "i",
    "tone": 3,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -6833,7 +6833,7 @@
    "initial": "x",
    "final": "i",
    "tone": 4,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bờ đê",
    "spot": "Xuống"
   },
@@ -6868,7 +6868,7 @@
    "initial": "g",
    "final": "ei",
    "tone": 3,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Gốc cây đa",
    "spot": "Dưới"
   },
@@ -6901,7 +6901,7 @@
    "initial": "l",
    "final": "ao",
    "tone": 3,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Cái ao",
    "spot": "Dưới"
   },
@@ -6944,7 +6944,7 @@
    "initial": "n",
    "final": "eng",
    "tone": 2,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Đình làng (vang)",
    "spot": "Lên"
   },
@@ -6983,7 +6983,7 @@
    "initial": "n",
    "final": "ao",
    "tone": 3,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Cái ao",
    "spot": "Dưới"
   },
@@ -7018,7 +7018,7 @@
    "initial": "p",
    "final": "ing",
    "tone": 2,
-   "person": "Pin",
+   "person": "Bà Tiên",
    "place": "Đồng cỏ (vang)",
    "spot": "Lên"
   },
@@ -7057,7 +7057,7 @@
    "initial": "ch",
    "final": "a",
    "tone": 2,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Nhà ga",
    "spot": "Lên"
   },
@@ -7094,7 +7094,7 @@
    "initial": "c",
    "final": "ai",
    "tone": 4,
-   "person": "Cò",
+   "person": "Cám",
    "place": "Nhà ngoại",
    "spot": "Xuống"
   },
@@ -7127,7 +7127,7 @@
    "initial": "d",
    "final": "an",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -7193,7 +7193,7 @@
    "initial": "x",
    "final": "i",
    "tone": 1,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -7264,7 +7264,7 @@
    "initial": "j",
    "final": "ian",
    "tone": 4,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -7301,7 +7301,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Xuống"
   },
@@ -7340,7 +7340,7 @@
    "initial": "j",
    "final": "üe",
    "tone": 2,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Đỉnh tuyết",
    "spot": "Lên"
   },
@@ -7376,7 +7376,7 @@
    "initial": "r",
    "final": "en",
    "tone": 4,
-   "person": "Rùa",
+   "person": "Rùa Vàng",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -7411,7 +7411,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 2,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Lên"
   },
@@ -7446,7 +7446,7 @@
    "initial": "h",
    "final": "ua",
    "tone": 4,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Bến đò",
    "spot": "Xuống"
   },
@@ -7518,7 +7518,7 @@
    "initial": "sh",
    "final": "uo",
    "tone": 1,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Con thuyền",
    "spot": "Trên"
   },
@@ -7553,7 +7553,7 @@
    "initial": "q",
    "final": "ing",
    "tone": 3,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Đồng cỏ (vang)",
    "spot": "Dưới"
   },
@@ -7588,7 +7588,7 @@
    "initial": "d",
    "final": "u",
    "tone": 2,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Bến sông",
    "spot": "Lên"
   },
@@ -7623,7 +7623,7 @@
    "initial": "k",
    "final": "e",
    "tone": 4,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Chợ",
    "spot": "Xuống"
   },
@@ -7659,7 +7659,7 @@
    "initial": "sh",
    "final": "ei",
    "tone": 2,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Gốc cây đa",
    "spot": "Lên"
   },
@@ -7692,7 +7692,7 @@
    "initial": "x",
    "final": "ie",
    "tone": 4,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bãi biển",
    "spot": "Xuống"
   },
@@ -7731,7 +7731,7 @@
    "initial": "g",
    "final": "ui",
    "tone": 4,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Thác nước",
    "spot": "Xuống"
   },
@@ -7764,7 +7764,7 @@
    "initial": "q",
    "final": "i",
    "tone": 3,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -7802,7 +7802,7 @@
    "initial": "ch",
    "final": "ao",
    "tone": 1,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Cái ao",
    "spot": "Trên"
   },
@@ -7837,7 +7837,7 @@
    "initial": "ch",
    "final": "e",
    "tone": 1,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Chợ",
    "spot": "Trên"
   },
@@ -7875,7 +7875,7 @@
    "initial": "b",
    "final": "ian",
    "tone": 1,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -7913,7 +7913,7 @@
    "initial": "h",
    "final": "ai",
    "tone": 2,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Nhà ngoại",
    "spot": "Lên"
   },
@@ -7948,7 +7948,7 @@
    "initial": "zh",
    "final": "e",
    "tone": 4,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Chợ",
    "spot": "Xuống"
   },
@@ -7986,7 +7986,7 @@
    "initial": "d",
    "final": "ao",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Cái ao",
    "spot": "Xuống"
   },
@@ -8017,7 +8017,7 @@
    "initial": "n",
    "final": "a",
    "tone": 4,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Nhà ga",
    "spot": "Xuống"
   },
@@ -8055,7 +8055,7 @@
    "initial": "d",
    "final": "ou",
    "tone": 1,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Cây cầu",
    "spot": "Trên"
   },
@@ -8088,7 +8088,7 @@
    "initial": "l",
    "final": "i",
    "tone": 3,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -8126,7 +8126,7 @@
    "initial": "zh",
    "final": "ong",
    "tone": 1,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Nhà rông (vang)",
    "spot": "Trên"
   },
@@ -8161,7 +8161,7 @@
    "initial": "q",
    "final": "ian",
    "tone": 2,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -8230,7 +8230,7 @@
    "initial": "j",
    "final": "ian",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -8334,7 +8334,7 @@
    "initial": "x",
    "final": "üe",
    "tone": 3,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Đỉnh tuyết",
    "spot": "Dưới"
   },
@@ -8367,7 +8367,7 @@
    "initial": "l",
    "final": "ing",
    "tone": 2,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Đồng cỏ (vang)",
    "spot": "Lên"
   },
@@ -8391,7 +8391,7 @@
    "initial": "f",
    "final": "ei",
    "tone": 1,
-   "person": "Chú Phở",
+   "person": "Phạm Công",
    "place": "Gốc cây đa",
    "spot": "Trên"
   },
@@ -8417,7 +8417,7 @@
    "initial": "m",
    "final": "ian",
    "tone": 4,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -8455,7 +8455,7 @@
    "initial": "t",
    "final": "i",
    "tone": 2,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Bờ đê",
    "spot": "Lên"
   },
@@ -8481,7 +8481,7 @@
    "initial": "f",
    "final": "ei",
    "tone": 1,
-   "person": "Chú Phở",
+   "person": "Phạm Công",
    "place": "Gốc cây đa",
    "spot": "Trên"
   },
@@ -8516,7 +8516,7 @@
    "initial": "f",
    "final": "an",
    "tone": 4,
-   "person": "Chú Phở",
+   "person": "Phạm Công",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -8558,7 +8558,7 @@
    "initial": "g",
    "final": "ao",
    "tone": 1,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Cái ao",
    "spot": "Trên"
   },
@@ -8594,7 +8594,7 @@
    "initial": "j",
    "final": "i",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -8658,7 +8658,7 @@
    "initial": "zh",
    "final": "ang",
    "tone": 4,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Hang động (vang)",
    "spot": "Xuống"
   },
@@ -8733,7 +8733,7 @@
    "initial": "l",
    "final": "e",
    "tone": 4,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Chợ",
    "spot": "Xuống"
   },
@@ -8768,7 +8768,7 @@
    "initial": "j",
    "final": "iao",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bãi thả diều",
    "spot": "Trên"
   },
@@ -8799,7 +8799,7 @@
    "initial": "j",
    "final": "ie",
    "tone": 4,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bãi biển",
    "spot": "Xuống"
   },
@@ -8834,7 +8834,7 @@
    "initial": "c",
    "final": "ong",
    "tone": 2,
-   "person": "Cò",
+   "person": "Cám",
    "place": "Nhà rông (vang)",
    "spot": "Lên"
   },
@@ -8869,7 +8869,7 @@
    "initial": "d",
    "final": "an",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -8937,7 +8937,7 @@
    "initial": "t",
    "final": "i",
    "tone": 3,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -8972,7 +8972,7 @@
    "initial": "zh",
    "final": "un",
    "tone": 3,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Chòi vó (phòng nhỏ)",
    "spot": "Dưới"
   },
@@ -9007,7 +9007,7 @@
    "initial": "b",
    "final": "ie",
    "tone": 2,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Bãi biển",
    "spot": "Lên"
   },
@@ -9040,7 +9040,7 @@
    "initial": "d",
    "final": "ong",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Nhà rông (vang)",
    "spot": "Xuống"
   },
@@ -9106,7 +9106,7 @@
    "initial": "g",
    "final": "ao",
    "tone": 4,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Cái ao",
    "spot": "Xuống"
   },
@@ -9145,7 +9145,7 @@
    "initial": "zh",
    "final": "ou",
    "tone": 1,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Cây cầu",
    "spot": "Trên"
   },
@@ -9178,7 +9178,7 @@
    "initial": "k",
    "final": "a",
    "tone": 1,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Nhà ga",
    "spot": "Trên"
   },
@@ -9246,7 +9246,7 @@
    "initial": "f",
    "final": "ei",
    "tone": 1,
-   "person": "Chú Phở",
+   "person": "Phạm Công",
    "place": "Gốc cây đa",
    "spot": "Trên"
   },
@@ -9316,7 +9316,7 @@
    "initial": "d",
    "final": "e",
    "tone": 5,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Chợ",
    "spot": "Ngoài"
   },
@@ -9351,7 +9351,7 @@
    "initial": "ch",
    "final": "ang",
    "tone": 3,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Hang động (vang)",
    "spot": "Dưới"
   },
@@ -9387,7 +9387,7 @@
    "initial": "h",
    "final": "uai",
    "tone": 4,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Cầu khỉ",
    "spot": "Xuống"
   },
@@ -9420,7 +9420,7 @@
    "initial": "b",
    "final": "ei",
    "tone": 4,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Gốc cây đa",
    "spot": "Xuống"
   },
@@ -9455,7 +9455,7 @@
    "initial": "f",
    "final": "u",
    "tone": 1,
-   "person": "Chú Phở",
+   "person": "Phạm Công",
    "place": "Bến sông",
    "spot": "Trên"
   },
@@ -9490,7 +9490,7 @@
    "initial": "t",
    "final": "ou",
    "tone": 2,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Cây cầu",
    "spot": "Lên"
   },
@@ -9527,7 +9527,7 @@
    "initial": "q",
    "final": "i",
    "tone": 1,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -9562,7 +9562,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 3,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Dưới"
   },
@@ -9597,7 +9597,7 @@
    "initial": "x",
    "final": "ing",
    "tone": 4,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Đồng cỏ (vang)",
    "spot": "Xuống"
   },
@@ -9665,7 +9665,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Xuống"
   },
@@ -9700,7 +9700,7 @@
    "initial": "j",
    "final": "iu",
    "tone": 4,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Vườn bưởi",
    "spot": "Xuống"
   },
@@ -9729,7 +9729,7 @@
    "initial": "z",
    "final": "uo",
    "tone": 3,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Con thuyền",
    "spot": "Dưới"
   },
@@ -9760,7 +9760,7 @@
    "initial": "j",
    "final": "i",
    "tone": 3,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -9821,7 +9821,7 @@
    "initial": "x",
    "final": "i",
    "tone": 1,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -9856,7 +9856,7 @@
    "initial": "b",
    "final": "ang",
    "tone": 1,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Hang động (vang)",
    "spot": "Trên"
   },
@@ -9891,7 +9891,7 @@
    "initial": "d",
    "final": "ian",
    "tone": 4,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Chòi canh (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -9995,7 +9995,7 @@
    "initial": "k",
    "final": "uai",
    "tone": 4,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Cầu khỉ",
    "spot": "Xuống"
   },
@@ -10031,7 +10031,7 @@
    "initial": "s",
    "final": "-i sau z c s",
    "tone": 1,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Phòng nha sĩ",
    "spot": "Trên"
   },
@@ -10069,7 +10069,7 @@
    "initial": "q",
    "final": "ing",
    "tone": 2,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Đồng cỏ (vang)",
    "spot": "Lên"
   },
@@ -10142,7 +10142,7 @@
    "initial": "m",
    "final": "an",
    "tone": 4,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -10175,7 +10175,7 @@
    "initial": "d",
    "final": "ong",
    "tone": 3,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Nhà rông (vang)",
    "spot": "Dưới"
   },
@@ -10208,7 +10208,7 @@
    "initial": "s",
    "final": "uo",
    "tone": 3,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Con thuyền",
    "spot": "Dưới"
   },
@@ -10243,7 +10243,7 @@
    "initial": "n",
    "final": "a",
    "tone": 2,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Nhà ga",
    "spot": "Lên"
   },
@@ -10276,7 +10276,7 @@
    "initial": "j",
    "final": "iao",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bãi thả diều",
    "spot": "Trên"
   },
@@ -10311,7 +10311,7 @@
    "initial": "p",
    "final": "ang",
    "tone": 2,
-   "person": "Pin",
+   "person": "Bà Tiên",
    "place": "Hang động (vang)",
    "spot": "Lên"
   },
@@ -10346,7 +10346,7 @@
    "initial": "l",
    "final": "ü",
    "tone": 3,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Đỉnh núi",
    "spot": "Dưới"
   },
@@ -10381,7 +10381,7 @@
    "initial": "q",
    "final": "ing",
    "tone": 2,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Đồng cỏ (vang)",
    "spot": "Lên"
   },
@@ -10414,7 +10414,7 @@
    "initial": "z",
    "final": "ui",
    "tone": 4,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Thác nước",
    "spot": "Xuống"
   },
@@ -10486,7 +10486,7 @@
    "initial": "l",
    "final": "ou",
    "tone": 2,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Cây cầu",
    "spot": "Lên"
   },
@@ -10519,7 +10519,7 @@
    "initial": "c",
    "final": "-i sau z c s",
    "tone": 4,
-   "person": "Cò",
+   "person": "Cám",
    "place": "Phòng nha sĩ",
    "spot": "Xuống"
   },
@@ -10548,7 +10548,7 @@
    "initial": "b",
    "final": "u",
    "tone": 4,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Bến sông",
    "spot": "Xuống"
   },
@@ -10579,7 +10579,7 @@
    "initial": "m",
    "final": "ei",
    "tone": 3,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Gốc cây đa",
    "spot": "Dưới"
   },
@@ -10612,7 +10612,7 @@
    "initial": "b",
    "final": "i",
    "tone": 3,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -10680,7 +10680,7 @@
    "initial": "x",
    "final": "i",
    "tone": 3,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -10751,7 +10751,7 @@
    "initial": "r",
    "final": "an",
    "tone": 2,
-   "person": "Rùa",
+   "person": "Rùa Vàng",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -10821,7 +10821,7 @@
    "initial": "q",
    "final": "iu",
    "tone": 2,
-   "person": "Quýt",
+   "person": "Tiên Dung",
    "place": "Vườn bưởi",
    "spot": "Lên"
   },
@@ -10861,7 +10861,7 @@
    "initial": "h",
    "final": "ua",
    "tone": 4,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Bến đò",
    "spot": "Xuống"
   },
@@ -10894,7 +10894,7 @@
    "initial": "l",
    "final": "iu",
    "tone": 2,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Vườn bưởi",
    "spot": "Lên"
   },
@@ -10927,7 +10927,7 @@
    "initial": "t",
    "final": "eng",
    "tone": 2,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Đình làng (vang)",
    "spot": "Lên"
   },
@@ -10995,7 +10995,7 @@
    "initial": "zh",
    "final": "e",
    "tone": 5,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Chợ",
    "spot": "Ngoài"
   },
@@ -11028,7 +11028,7 @@
    "initial": "j",
    "final": "ing",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Đồng cỏ (vang)",
    "spot": "Trên"
   },
@@ -11063,7 +11063,7 @@
    "initial": "p",
    "final": "iao",
    "tone": 4,
-   "person": "Pin",
+   "person": "Bà Tiên",
    "place": "Bãi thả diều",
    "spot": "Xuống"
   },
@@ -11103,7 +11103,7 @@
    "initial": "l",
    "final": "i",
    "tone": 2,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Bờ đê",
    "spot": "Lên"
   },
@@ -11136,7 +11136,7 @@
    "initial": "zh",
    "final": "an",
    "tone": 4,
-   "person": "Trâu",
+   "person": "Trạng Quỳnh",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -11171,7 +11171,7 @@
    "initial": "x",
    "final": "iao",
    "tone": 4,
-   "person": "Xoài",
+   "person": "Xúy Vân",
    "place": "Bãi thả diều",
    "spot": "Xuống"
   },
@@ -11204,7 +11204,7 @@
    "initial": "b",
    "final": "i",
    "tone": 3,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Bờ đê",
    "spot": "Dưới"
   },
@@ -11237,7 +11237,7 @@
    "initial": "d",
    "final": "eng",
    "tone": 3,
-   "person": "Đô",
+   "person": "Đam San",
    "place": "Đình làng (vang)",
    "spot": "Dưới"
   },
@@ -11270,7 +11270,7 @@
    "initial": "l",
    "final": "an",
    "tone": 2,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Quán nước (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -11305,7 +11305,7 @@
    "initial": "l",
    "final": "ei",
    "tone": 4,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Gốc cây đa",
    "spot": "Xuống"
   },
@@ -11338,7 +11338,7 @@
    "initial": "h",
    "final": "ong",
    "tone": 2,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Nhà rông (vang)",
    "spot": "Lên"
   },
@@ -11374,7 +11374,7 @@
    "initial": "sh",
    "final": "ao",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Cái ao",
    "spot": "Xuống"
   },
@@ -11409,7 +11409,7 @@
    "initial": "j",
    "final": "ing",
    "tone": 1,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Đồng cỏ (vang)",
    "spot": "Trên"
   },
@@ -11445,7 +11445,7 @@
    "initial": "l",
    "final": "ü",
    "tone": 4,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Đỉnh núi",
    "spot": "Xuống"
   },
@@ -11521,7 +11521,7 @@
    "initial": "k",
    "final": "ao",
    "tone": 3,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Cái ao",
    "spot": "Dưới"
   },
@@ -11556,7 +11556,7 @@
    "initial": "r",
    "final": "ou",
    "tone": 4,
-   "person": "Rùa",
+   "person": "Rùa Vàng",
    "place": "Cây cầu",
    "spot": "Xuống"
   },
@@ -11585,7 +11585,7 @@
    "initial": "z",
    "final": "-i sau z c s",
    "tone": 4,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Phòng nha sĩ",
    "spot": "Xuống"
   },
@@ -11620,7 +11620,7 @@
    "initial": "sh",
    "final": "u",
    "tone": 1,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Bến sông",
    "spot": "Trên"
   },
@@ -11690,7 +11690,7 @@
    "initial": "s",
    "final": "e",
    "tone": 4,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Chợ",
    "spot": "Xuống"
   },
@@ -11728,7 +11728,7 @@
    "initial": "h",
    "final": "ua",
    "tone": 1,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Bến đò",
    "spot": "Trên"
   },
@@ -11796,7 +11796,7 @@
    "initial": "s",
    "final": "ui",
    "tone": 1,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Thác nước",
    "spot": "Trên"
   },
@@ -11831,7 +11831,7 @@
    "initial": "b",
    "final": "iao",
    "tone": 3,
-   "person": "Bin",
+   "person": "Ông Bụt",
    "place": "Bãi thả diều",
    "spot": "Dưới"
   },
@@ -11866,7 +11866,7 @@
    "initial": "k",
    "final": "u",
    "tone": 4,
-   "person": "Ken",
+   "person": "Chú Cuội",
    "place": "Bến sông",
    "spot": "Xuống"
   },
@@ -11901,7 +11901,7 @@
    "initial": "r",
    "final": "ang",
    "tone": 4,
-   "person": "Rùa",
+   "person": "Rùa Vàng",
    "place": "Hang động (vang)",
    "spot": "Xuống"
   },
@@ -11934,7 +11934,7 @@
    "initial": "j",
    "final": "i",
    "tone": 4,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Bờ đê",
    "spot": "Xuống"
   },
@@ -11969,7 +11969,7 @@
    "initial": "s",
    "final": "u",
    "tone": 4,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Bến sông",
    "spot": "Xuống"
   },
@@ -12004,7 +12004,7 @@
    "initial": "c",
    "final": "-i sau z c s",
    "tone": 2,
-   "person": "Cò",
+   "person": "Cám",
    "place": "Phòng nha sĩ",
    "spot": "Lên"
   },
@@ -12037,7 +12037,7 @@
    "initial": "sh",
    "final": "-i sau zh ch sh r",
    "tone": 4,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Phố",
    "spot": "Xuống"
   },
@@ -12072,7 +12072,7 @@
    "initial": "z",
    "final": "ou",
    "tone": 3,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Cây cầu",
    "spot": "Dưới"
   },
@@ -12103,7 +12103,7 @@
    "initial": "z",
    "final": "u",
    "tone": 2,
-   "person": "Zô",
+   "person": "Dã Tràng",
    "place": "Bến sông",
    "spot": "Lên"
   },
@@ -12138,7 +12138,7 @@
    "initial": "p",
    "final": "ao",
    "tone": 3,
-   "person": "Pin",
+   "person": "Bà Tiên",
    "place": "Cái ao",
    "spot": "Dưới"
   },
@@ -12173,7 +12173,7 @@
    "initial": "g",
    "final": "en",
    "tone": 1,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -12206,7 +12206,7 @@
    "initial": "l",
    "final": "u",
    "tone": 4,
-   "person": "Lu",
+   "person": "Lạc Long Quân",
    "place": "Bến sông",
    "spot": "Xuống"
   },
@@ -12242,7 +12242,7 @@
    "initial": "t",
    "final": "iao",
    "tone": 4,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Bãi thả diều",
    "spot": "Xuống"
   },
@@ -12277,7 +12277,7 @@
    "initial": "t",
    "final": "i",
    "tone": 1,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Bờ đê",
    "spot": "Trên"
   },
@@ -12301,7 +12301,7 @@
    "initial": "sh",
    "final": "en",
    "tone": 1,
-   "person": "Sóc",
+   "person": "Sơn Tinh",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Trên"
   },
@@ -12336,7 +12336,7 @@
    "initial": "g",
    "final": "uo",
    "tone": 5,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Con thuyền",
    "spot": "Ngoài"
   },
@@ -12408,7 +12408,7 @@
    "initial": "j",
    "final": "in",
    "tone": 4,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Lều nhỏ (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -12441,7 +12441,7 @@
    "initial": "j",
    "final": "in",
    "tone": 4,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Lều nhỏ (phòng nhỏ)",
    "spot": "Xuống"
   },
@@ -12510,7 +12510,7 @@
    "initial": "s",
    "final": "ong",
    "tone": 4,
-   "person": "Sen",
+   "person": "Sọ Dừa",
    "place": "Nhà rông (vang)",
    "spot": "Xuống"
   },
@@ -12543,7 +12543,7 @@
    "initial": "j",
    "final": "iu",
    "tone": 3,
-   "person": "Chíp",
+   "person": "Chử Đồng Tử",
    "place": "Vườn bưởi",
    "spot": "Dưới"
   },
@@ -12578,7 +12578,7 @@
    "initial": "t",
    "final": "ie",
    "tone": 3,
-   "person": "Thơm",
+   "person": "Thạch Sanh",
    "place": "Bãi biển",
    "spot": "Dưới"
   },
@@ -12613,7 +12613,7 @@
    "initial": "c",
    "final": "uo",
    "tone": 4,
-   "person": "Cò",
+   "person": "Cám",
    "place": "Con thuyền",
    "spot": "Xuống"
   },
@@ -12644,7 +12644,7 @@
    "initial": "ch",
    "final": "ang",
    "tone": 2,
-   "person": "Chồn",
+   "person": "Trạng Lợn",
    "place": "Hang động (vang)",
    "spot": "Lên"
   },
@@ -12677,7 +12677,7 @@
    "initial": "m",
    "final": "en",
    "tone": 2,
-   "person": "Mít",
+   "person": "Mỵ Nương",
    "place": "Miếu nhỏ (phòng nhỏ)",
    "spot": "Lên"
   },
@@ -12782,7 +12782,7 @@
    "initial": "g",
    "final": "uan",
    "tone": 3,
-   "person": "Gấu",
+   "person": "Thánh Gióng",
    "place": "Khoang thuyền (phòng nhỏ)",
    "spot": "Dưới"
   },
@@ -12845,7 +12845,7 @@
    "initial": "n",
    "final": "iao",
    "tone": 3,
-   "person": "Na",
+   "person": "Nàng Bân",
    "place": "Bãi thả diều",
    "spot": "Dưới"
   },
@@ -12874,7 +12874,7 @@
    "initial": "h",
    "final": "ei",
    "tone": 1,
-   "person": "Khoai",
+   "person": "Chị Hằng",
    "place": "Gốc cây đa",
    "spot": "Trên"
   },
