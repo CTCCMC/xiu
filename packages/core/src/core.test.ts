@@ -5,6 +5,8 @@ import { checkLucBat, isLucBat, rhymes } from './lucbat';
 import { review, previewIntervals, autoGrade, usualAnswerMs } from './scheduler';
 import { splitSale } from './money';
 import { mainMeaning, storyMeaning } from './meaning';
+import { ownScene, ownStory } from './ownCast';
+import { CAST_INITIALS, CAST_TONES } from './cast';
 
 test('pinyin conversions', () => {
   assert.equal(marksToNumbers('kǎo shì'), 'kao3 shi4');
@@ -117,4 +119,13 @@ test('mainMeaning skips surnames and prefers the story', () => {
   assert.equal(mainMeaning({ meaning: 'họ [San1] / ba / 3' }), 'ba');
   assert.equal(mainMeaning({ meaning: 'nhà Thương (khoảng 1600-1046 TCN) / họ [Shang1] / thương mại' }), 'thương mại');
   assert.equal(mainMeaning({ meaning: 'họ [Dong1] / phía đông', story: 'x: phía đông.' }), 'phía đông');
+});
+
+test('own cast swaps the folk person in scenes and stories', () => {
+  const sc = { initial: 'h', final: 'ao', tone: 3, person: 'Chị Hằng', place: 'Cái ao', spot: 'Dưới' };
+  assert.equal(ownScene(sc, { h: 'Chị Hoa' })?.person, 'Chị Hoa');
+  assert.equal(ownScene(sc, { b: 'Bố' })?.person, 'Chị Hằng');
+  assert.equal(ownStory('Chị Hằng ở dưới cái ao: tốt.', sc, { h: 'Chị Hoa' }), 'Chị Hoa ở dưới cái ao: tốt.');
+  assert.equal(CAST_INITIALS.length, 22);
+  assert.equal(CAST_TONES.length, 5);
 });

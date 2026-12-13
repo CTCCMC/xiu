@@ -8,3 +8,6 @@ export * from './ranks';
 export * from './pitch';
 export * from './motion';
 export * from './meaning';
+export * from './castTypes';
+export * from './cast';
+export * from './ownCast';

@@ -19,6 +19,7 @@ const TABS = [
 export const NAV = [
   { href: '/', label: 'Học', g: '学' },
   { href: '/on-tap', label: 'Ôn tập', g: '温' },
+  { href: '/nhap-mon', label: 'Hệ thống âm', g: '音' },
   { href: '/lop', label: 'Lớp học', g: '班' },
   { href: '/luot', label: 'Lướt', g: '滑' },
   { href: '/bang-vang', label: 'Bảng vàng', g: '榜' },

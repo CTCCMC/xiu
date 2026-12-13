@@ -104,6 +104,8 @@ export interface Profile {
   frame?: string | null;
   exam_date?: string | null;
   birth_year?: number | null;
+  /** When the learner finished the intro course; null = the home page still offers it. */
+  intro_done_at?: string | null;
 }
 
 /** One question card inside a Bài mini (creator mini lesson). */

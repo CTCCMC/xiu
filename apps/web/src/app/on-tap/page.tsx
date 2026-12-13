@@ -2,11 +2,11 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CardRow, Character, Grade } from '@xiu/core';
-import { GRADES, autoGrade, mainMeaning, meaningMatches, pinyinMatches, previewIntervals, sceneLine } from '@xiu/core';
+import { GRADES, autoGrade, mainMeaning, meaningMatches, ownScene, ownStory, pinyinMatches, previewIntervals, sceneLine } from '@xiu/core';
 import type { AutoGrade } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
-import { charMap, dueCards, gradeItem, myMnemonic, usualMs } from '@/lib/data';
+import { charMap, dueCards, gradeItem, myCast, myMnemonic, usualMs } from '@/lib/data';
 import { speak } from '@/lib/speech';
 import { RollingNumber, TravelBar } from '@/components/motion';
 
@@ -32,6 +32,7 @@ export default function ReviewPage() {
   const [retry, setRetry] = useState(false);
   const [auto, setAuto] = useState<AutoGrade | null>(null);
   const [usual, setUsual] = useState<Record<string, number | null>>({});
+  const [mine, setMine] = useState<Record<string, string>>({});
   const firstMs = useRef<number | null>(null);
   const [stats, setStats] = useState({ right: 0, done: 0, toneMix: 0 });
   const [anim, setAnim] = useState(0);
@@ -42,6 +43,7 @@ export default function ReviewPage() {
     if (!uid) return;
     (async () => {
       setChars(await charMap());
+      setMine(await myCast(uid));
       setQueue((await dueCards(uid, 100)).filter((c) => c.item_type === 'char'));
     })();
   }, [uid]);
@@ -57,8 +59,8 @@ export default function ReviewPage() {
 
   const showHint = useCallback(() => {
     if (!ch || !uid || result) return;
-    myMnemonic(uid, ch.hanzi).then((p) => setHint(p?.lines?.join(' / ') ?? p?.body ?? ch.story?.replace(/:[^:]*$/, '') ?? (ch.scene ? sceneLine(ch.scene) : 'Chưa có câu nhớ')));
-  }, [ch, uid, result]);
+    myMnemonic(uid, ch.hanzi).then((p) => setHint(p?.lines?.join(' / ') ?? p?.body ?? ownStory(ch.story, ch.scene, mine)?.replace(/:[^:]*$/, '') ?? (ch.scene ? sceneLine(ownScene(ch.scene, mine)) : 'Chưa có câu nhớ')));
+  }, [ch, uid, result, mine]);
 
   const finishAnswer = useCallback((ok: boolean, revealed: boolean, slip: boolean) => {
     if (!ch || !card) return;
@@ -171,7 +173,7 @@ export default function ReviewPage() {
                     <div style={{ fontSize: 18, fontWeight: 700, color: result.ok ? 'var(--teal)' : 'var(--warn)' }}>
                       {result.ok ? 'Đúng: ' : result.toneOnly ? 'Đúng âm, sai thanh: ' : 'Chưa đúng: '}{ch.pinyin} · {ch.hanviet} · {mainMeaning(ch)}
                     </div>
-                    {ch.scene && <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>{sceneLine(ch.scene)}</div>}
+                    {ch.scene && <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>{sceneLine(ownScene(ch.scene, mine))}</div>}
                   </>
                 )}
               </div>

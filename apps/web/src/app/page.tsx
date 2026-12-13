@@ -18,12 +18,12 @@ export default function Home() {
   if (!loading && !session) return <Landing />;
   return (
     <Shell>
-      <Dashboard name={profile?.display_name ?? ''} isPro={isPro} streak={streak} uid={session?.user.id} />
+      <Dashboard name={profile?.display_name ?? ''} isPro={isPro} streak={streak} uid={session?.user.id} introDone={!!profile?.intro_done_at} />
     </Shell>
   );
 }
 
-function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean; streak: number; uid?: string }) {
+function Dashboard({ name, isPro, streak, uid, introDone }: { name: string; isPro: boolean; streak: number; uid?: string; introDone: boolean }) {
   const [due, setDue] = useState<number | null>(null);
   const [news, setNews] = useState<Character[]>([]);
   const [allow, setAllow] = useState(0);
@@ -73,6 +73,16 @@ function Dashboard({ name, isPro, streak, uid }: { name: string; isPro: boolean;
           <div className="muted" style={{ fontSize: 14 }}>{scholarTitle(level)} · HSK {level}{isPro ? ' · Pro' : ''}</div>
           <h1 style={{ margin: '2px 0 0', fontSize: 26 }}>Chào {name}, hôm nay học khoảng {Math.max(mins, 3)} phút</h1>
         </div>
+        {!introDone && (
+          <Link href="/nhap-mon" className="box row lift" style={{ padding: 18, gap: 16, textDecoration: 'none', color: 'var(--ink)', background: 'var(--gold-soft, var(--paper-2))' }}>
+            <span className="seal" style={{ width: 48, height: 48, fontSize: 26 }} aria-hidden>音</span>
+            <span className="col grow" style={{ gap: 2 }}>
+              <b style={{ fontSize: 17 }}>Học hệ thống trước: 6 bài, khoảng 10 phút</b>
+              <span className="muted" style={{ fontSize: 14 }}>22 người, 38 nơi chốn, 5 vị trí. Biết rồi thì mọi chữ mới đều thành một cảnh dễ nhớ.</span>
+            </span>
+            <span className="btn btn-primary">Bắt đầu</span>
+          </Link>
+        )}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
           <Link href="/on-tap" style={{ borderRadius: 18, background: 'var(--ink)', color: 'var(--paper)', padding: 20, textDecoration: 'none' }} className="col">
             <span style={{ fontSize: 13, color: 'var(--gold)', fontWeight: 700 }}>1 · ÔN TẬP</span>

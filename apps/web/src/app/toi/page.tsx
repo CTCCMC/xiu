@@ -66,6 +66,14 @@ export default function ProfilePage() {
             ))}
           </div>
         </section>
+        <section id="nguoi-cua-ban" className="box row" style={{ padding: 18, gap: 12, flexWrap: 'wrap' }}>
+          <div className="col grow" style={{ gap: 2 }}>
+            <h2 className="section-title">Người của bạn</h2>
+            <span className="muted" style={{ fontSize: 14 }}>Đổi nhân vật cổ tích của Xiu sang người bạn quen. Mọi cảnh và câu nhớ dùng người của bạn.</span>
+          </div>
+          <Link className="btn btn-soft" href="/nhap-mon?buoc=6">Đổi người</Link>
+          <Link className="btn btn-soft" href="/nhap-mon?buoc=1">Xem lại hệ thống</Link>
+        </section>
         <section id="chu-moi" className="box col" style={{ padding: 18, gap: 10 }}>
           <h2 className="section-title">Mỗi ngày học bao nhiêu chữ mới?</h2>
           <div className="seg" role="radiogroup" aria-label="Số chữ mới mỗi ngày">

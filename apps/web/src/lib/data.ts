@@ -213,3 +213,26 @@ export async function requestModeration(postId: string, origin = '') {
     await fetch(`${origin}/api/moderate`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ postId }) });
   } catch { /* moderation retried by the admin queue */ }
 }
+
+/** The learner's own people, by initial. Empty when they kept Xiu's folk characters. */
+export async function myCast(uid: string): Promise<Record<string, string>> {
+  const { data } = await supabase().from('user_cast').select('initial, person').eq('user_id', uid);
+  return Object.fromEntries((data ?? []).map((r: { initial: string; person: string }) => [r.initial, r.person]));
+}
+
+/** Put the learner's own person on an initial, or give it back to the folk character (person = null). */
+export async function setOwnPerson(uid: string, initial: string, person: string | null) {
+  const p = person?.trim();
+  if (!p) {
+    const { error } = await supabase().from('user_cast').delete().eq('user_id', uid).eq('initial', initial);
+    if (error) throw error;
+    return;
+  }
+  const { error } = await supabase().from('user_cast')
+    .upsert({ user_id: uid, initial, person: p.slice(0, 40), updated_at: new Date().toISOString() });
+  if (error) throw error;
+}
+
+export async function markIntroDone(uid: string) {
+  await supabase().from('profiles').update({ intro_done_at: new Date().toISOString() }).eq('id', uid);
+}

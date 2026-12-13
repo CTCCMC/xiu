@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { Character, Post, Word } from '@xiu/core';
-import { Rating, mainMeaning, sceneLine, transferChip } from '@xiu/core';
+import { Rating, mainMeaning, ownScene, ownStory, sceneLine, transferChip } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { StrokeChar } from '@/components/StrokeChar';
 import { useAuth } from '@/lib/auth';
 import { speak } from '@/lib/speech';
-import { charMap, gradeItem, myMnemonic, newAllowance, nextNewChars, wordsFor } from '@/lib/data';
+import { charMap, gradeItem, myCast, myMnemonic, newAllowance, nextNewChars, wordsFor } from '@/lib/data';
 import { TravelBar } from '@/components/motion';
 
 const STEPS = ['1 · Bộ phận', '2 · Âm', '3 · Câu nhớ', '4 · Từ và câu'];
@@ -23,6 +23,7 @@ export default function LessonPage() {
   const [ch, setCh] = useState<Character | null>(null);
   const [words, setWords] = useState<Word[]>([]);
   const [mn, setMn] = useState<Post | null>(null);
+  const [mine, setMine] = useState<Record<string, string>>({});
   const [step, setStep] = useState(1);
   const [replay, setReplay] = useState(0);
   const [done, setDone] = useState(false);
@@ -34,7 +35,7 @@ export default function LessonPage() {
       const c = m.get(hanzi) ?? null;
       setCh(c);
       setWords(await wordsFor(hanzi));
-      if (uid) setMn(await myMnemonic(uid, hanzi));
+      if (uid) { setMn(await myMnemonic(uid, hanzi)); setMine(await myCast(uid)); }
       if (c && !isPro && c.level > 1) setLocked(true);
     })();
   }, [hanzi, uid, isPro]);
@@ -79,7 +80,8 @@ export default function LessonPage() {
     </Shell>
   );
 
-  const sc = ch.scene;
+  const sc = ownScene(ch.scene, mine);
+  const story = ownStory(ch.story, ch.scene, mine);
   return (
     <Shell>
       <div className="page page-wide">
@@ -141,9 +143,9 @@ export default function LessonPage() {
                       : <p style={{ fontSize: 18, lineHeight: 1.5, margin: 0 }}>{mn.body}</p>}
                     <div className="muted" style={{ fontSize: 13 }}>của @{mn.author?.handle} · {mn.like_count} thích</div>
                   </>
-                ) : ch.story ? (
+                ) : story ? (
                   <>
-                    <p style={{ fontSize: 20, lineHeight: 1.5, margin: 0 }}>{ch.story}</p>
+                    <p style={{ fontSize: 20, lineHeight: 1.5, margin: 0 }}>{story}</p>
                     <div className="muted" style={{ fontSize: 13 }}>
                       Câu của Xiu{ch.story_status !== 'approved' ? ' · bản nháp' : ''}. Câu bạn tự viết sẽ nhớ lâu hơn.
                     </div>
