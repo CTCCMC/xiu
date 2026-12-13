@@ -67,8 +67,8 @@ function Dashboard({ name, isPro, streak, uid, introDone }: { name: string; isPr
   const mins = Math.round(((due ?? 0) * 15 + Math.min(allow, 5) * 100) / 60);
 
   return (
-    <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', maxWidth: 1200 }}>
-      <div className="col grow" style={{ gap: 18, minWidth: 320 }}>
+    <div className="home">
+      <div className="col" style={{ gap: 18, minWidth: 0 }}>
         <div>
           <div className="muted" style={{ fontSize: 14 }}>{scholarTitle(level)} · HSK {level}{isPro ? ' · Pro' : ''}</div>
           <h1 style={{ margin: '2px 0 0', fontSize: 26 }}>Chào {name}, hôm nay học khoảng {Math.max(mins, 3)} phút</h1>
@@ -137,7 +137,7 @@ function Dashboard({ name, isPro, streak, uid, introDone }: { name: string; isPr
           </div>
         </section>
       </div>
-      <aside className="col" style={{ width: 320, flex: 'none', gap: 14 }}>
+      <aside className="home-aside">
         <Link href="/chuoi" className="box row" style={{ padding: 16, textDecoration: 'none' }}>
           <Flame size={40} />
           <div className="grow"><div style={{ fontSize: 22, fontWeight: 700 }}><RollingNumber value={streak} /> ngày</div><div className="muted" style={{ fontSize: 13 }}>Xong ôn tập hoặc lướt 5 thẻ là giữ chuỗi</div></div>

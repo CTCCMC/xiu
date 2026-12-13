@@ -351,3 +351,11 @@ form.col > .btn, form.col > button.btn { align-self: stretch; width: 100%; }
 .legal th, .legal td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 
 @media (prefers-reduced-motion: reduce) { .lp-swap { animation: none; } .lp .tile:hover { translate: none; } }
+
+/* Home: main column + a 320px side column; once stacked, the side cards take the full width and pair up where there is room. */
+.home { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; max-width: 1200px; align-items: start; }
+.home-aside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+@media (max-width: 1100px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+  .home-aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: stretch; }
+}
