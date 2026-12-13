@@ -1,6 +1,6 @@
 'use client';
 import type { CardRow, Character, Grade, ItemType, Post, Word } from '@xiu/core';
-import { FREE_NEW_PER_DAY, review as fsrsReview } from '@xiu/core';
+import { DAILY_NEW_DEFAULT, FREE_NEW_PER_DAY, review as fsrsReview, usualAnswerMs } from '@xiu/core';
 import { supabase, vnToday } from './supabase';
 
 let charCache: Character[] | null = null;
@@ -55,11 +55,34 @@ export async function adUnlocksToday(uid: string): Promise<number> {
 }
 
 /** How many new characters the learner may still start today. Free: 5 + 5 per rewarded ad. Pro: 30. */
+/** The learner's own daily goal for new characters (profiles.daily_new); 10 when not set. */
+export async function dailyNewGoal(uid: string): Promise<number> {
+  const { data } = await supabase().from('profiles').select('daily_new').eq('id', uid).maybeSingle();
+  const n = (data as { daily_new?: number } | null)?.daily_new;
+  return typeof n === 'number' && n > 0 ? n : DAILY_NEW_DEFAULT;
+}
+
+export async function setDailyNew(uid: string, n: number) {
+  const { error } = await supabase().from('profiles').update({ daily_new: n }).eq('id', uid);
+  if (error) throw error;
+}
+
+/**
+ * New characters left today. Pro: the learner's own goal. Free: the goal, never above the free cap
+ * (plus ad unlocks).
+ */
 export async function newAllowance(uid: string, isPro: boolean): Promise<number> {
-  const learned = await newLearnedToday(uid);
-  if (isPro) return Math.max(0, 30 - learned);
+  const [learned, goal] = await Promise.all([newLearnedToday(uid), dailyNewGoal(uid)]);
+  if (isPro) return Math.max(0, goal - learned);
   const ads = await adUnlocksToday(uid);
-  return Math.max(0, FREE_NEW_PER_DAY + ads * 5 - learned);
+  return Math.max(0, Math.min(goal, FREE_NEW_PER_DAY) + ads * 5 - learned);
+}
+
+/** The learner's median time for a correct answer in one review mode, from their last 200 of them. */
+export async function usualMs(uid: string, mode: string): Promise<number | null> {
+  const { data } = await supabase().from('review_logs').select('duration_ms').eq('user_id', uid).eq('mode', mode).eq('correct', true)
+    .not('duration_ms', 'is', null).order('reviewed_at', { ascending: false }).limit(200);
+  return usualAnswerMs(((data ?? []) as { duration_ms: number }[]).map((r) => r.duration_ms));
 }
 
 /** Next characters in syllabus order the learner has not started. Free users stay in HSK 1. */

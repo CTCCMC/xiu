@@ -2,10 +2,11 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CardRow, Character, Grade } from '@xiu/core';
-import { GRADES, gradeFromAnswer, meaningMatches, pinyinMatches, previewIntervals, sceneLine } from '@xiu/core';
+import { GRADES, autoGrade, meaningMatches, pinyinMatches, previewIntervals, sceneLine } from '@xiu/core';
+import type { AutoGrade } from '@xiu/core';
 import { Shell } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
-import { charMap, dueCards, gradeItem, myMnemonic } from '@/lib/data';
+import { charMap, dueCards, gradeItem, myMnemonic, usualMs } from '@/lib/data';
 import { speak } from '@/lib/speech';
 import { RollingNumber, TravelBar } from '@/components/motion';
 
@@ -26,6 +27,12 @@ export default function ReviewPage() {
   const [val, setVal] = useState('');
   const [result, setResult] = useState<null | { ok: boolean; toneOnly: boolean }>(null);
   const [hint, setHint] = useState<string | null>(null);
+  const [attempts, setAttempts] = useState(1);
+  const [toneSlip, setToneSlip] = useState(false);
+  const [retry, setRetry] = useState(false);
+  const [auto, setAuto] = useState<AutoGrade | null>(null);
+  const [usual, setUsual] = useState<Record<string, number | null>>({});
+  const firstMs = useRef<number | null>(null);
   const [stats, setStats] = useState({ right: 0, done: 0, toneMix: 0 });
   const [anim, setAnim] = useState(0);
   const started = useRef(Date.now());
@@ -39,43 +46,78 @@ export default function ReviewPage() {
     })();
   }, [uid]);
 
+  useEffect(() => {
+    if (!uid || mode in usual) return;
+    usualMs(uid, mode).then((m) => setUsual((u) => ({ ...u, [mode]: m })));
+  }, [uid, mode, usual]);
+
   const card = queue?.[idx];
   const ch = card ? chars.get(card.item_id) : undefined;
   const intervals = card ? previewIntervals(card) : {};
 
+  const showHint = useCallback(() => {
+    if (!ch || !uid || result) return;
+    myMnemonic(uid, ch.hanzi).then((p) => setHint(p?.lines?.join(' / ') ?? p?.body ?? (ch.scene ? sceneLine(ch.scene) : 'Chưa có câu nhớ')));
+  }, [ch, uid, result]);
+
+  const finishAnswer = useCallback((ok: boolean, revealed: boolean, slip: boolean) => {
+    if (!ch || !card) return;
+    const ms = firstMs.current ?? Date.now() - started.current;
+    setResult({ ok, toneOnly: slip && !ok });
+    setAuto(autoGrade({ correct: ok, attempts, hint: !!hint, toneSlip: slip, revealed, ms, usualMs: usual[mode] ?? null, state: card.state }));
+    setRetry(false);
+    setAnim((a) => a + 1);
+    speak(ch.hanzi);
+  }, [ch, card, attempts, hint, usual, mode]);
+
   const check = useCallback(() => {
-    if (!ch || result) return;
+    if (!ch || result || !val.trim()) return;
+    if (firstMs.current === null) firstMs.current = Date.now() - started.current;
     let r = { ok: false, toneOnly: false };
     if (mode === 'py') r = pinyinMatches(val, ch.pinyin);
     else if (mode === 'hv') r = { ok: meaningMatches(val, ch.hanviet ?? ''), toneOnly: false };
     else r = { ok: meaningMatches(val, ch.meaning ?? ''), toneOnly: false };
-    setResult(r);
-    setAnim((a) => a + 1);
-    speak(ch.hanzi);
-  }, [ch, mode, val, result]);
+    const slip = toneSlip || r.toneOnly;
+    if (r.toneOnly) setToneSlip(true);
+    // One more try before the answer is shown: retrieving it yourself is what strengthens the memory.
+    if (!r.ok && attempts === 1) {
+      setAttempts(2);
+      setRetry(true);
+      setAnim((a) => a + 1);
+      setVal('');
+      setTimeout(() => input.current?.focus(), 0);
+      return;
+    }
+    finishAnswer(r.ok, false, slip);
+  }, [ch, mode, val, result, attempts, toneSlip, finishAnswer]);
 
   const grade = useCallback(async (g: Grade) => {
     if (!uid || !card || !ch) return;
-    const ms = Date.now() - started.current;
-    await gradeItem(uid, 'char', card.item_id, g, { mode, answer: val, correct: result?.ok, ms });
-    setStats((s) => ({ right: s.right + (result?.ok ? 1 : 0), done: s.done + 1, toneMix: s.toneMix + (result?.toneOnly ? 1 : 0) }));
+    const ms = firstMs.current ?? Date.now() - started.current;
+    await gradeItem(uid, 'char', card.item_id, g, { mode, answer: val, correct: result?.ok && attempts === 1, ms });
+    setStats((s) => ({ right: s.right + (result?.ok ? 1 : 0), done: s.done + 1, toneMix: s.toneMix + (toneSlip ? 1 : 0) }));
     setVal('');
     setResult(null);
     setHint(null);
+    setAttempts(1);
+    setToneSlip(false);
+    setRetry(false);
+    setAuto(null);
+    firstMs.current = null;
     started.current = Date.now();
     setIdx((i) => i + 1);
     setTimeout(() => input.current?.focus(), 0);
-  }, [uid, card, ch, mode, val, result]);
+  }, [uid, card, ch, mode, val, result, attempts, toneSlip]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (result && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); grade(Number(e.key) as Grade); }
-      if (e.key === 'Enter' && result) grade(gradeFromAnswer(result.ok, result.toneOnly, Date.now() - started.current));
-      if (!result && e.key.toLowerCase() === 'h' && e.altKey && ch && uid) myMnemonic(uid, ch.hanzi).then((p) => setHint(p?.lines?.join(' / ') ?? p?.body ?? 'Chưa có câu nhớ'));
+      if (e.key === 'Enter' && result && auto) { e.preventDefault(); grade(auto.grade); }
+      if (!result && e.key.toLowerCase() === 'h' && e.altKey) showHint();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [result, grade, ch, uid]);
+  }, [result, auto, grade, showHint]);
 
   const m = MODES.find((x) => x.id === mode)!;
   const total = queue?.length ?? 0;
@@ -89,7 +131,7 @@ export default function ReviewPage() {
           <b className="tabular"><RollingNumber value={Math.min(idx + 1, total)} /> / {total}</b>
           <div className="seg" role="tablist">
             {MODES.map((x) => (
-              <button key={x.id} role="tab" aria-selected={mode === x.id} onClick={() => { setMode(x.id); setVal(''); setResult(null); }}>{x.label}</button>
+              <button key={x.id} role="tab" aria-selected={mode === x.id} onClick={() => { setMode(x.id); setVal(''); setResult(null); setAuto(null); setAttempts(1); setToneSlip(false); setRetry(false); firstMs.current = null; }}>{x.label}</button>
             ))}
           </div>
         </div>
@@ -102,11 +144,11 @@ export default function ReviewPage() {
             <Link className="btn btn-primary" href="/">Về trang Học</Link>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 24 }}>
             <section className="box col" style={{ alignItems: 'center', justifyContent: 'center', padding: 30, gap: 18, position: 'relative' }}>
               {result?.ok && <span key={anim} className="seal stamp" style={{ position: 'absolute', right: 28, top: 24, width: 72, height: 72, fontSize: 30 }}>對</span>}
               <div className="muted" style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.08em' }}>{m.prompt}</div>
-              <div className="han" style={{ fontSize: 170, lineHeight: 1 }}>{ch.hanzi}</div>
+              <div className="han" style={{ fontSize: 'min(170px, 38vw)', lineHeight: 1 }}>{ch.hanzi}</div>
               {hint && <div className="poem" style={{ fontSize: 18 }}>{hint}</div>}
               <form className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', width: '100%' }} onSubmit={(e) => { e.preventDefault(); if (!result) check(); }}>
                 <label style={{ flex: '1 1 220px', maxWidth: 340 }}><span style={{ position: 'absolute', left: -9999 }}>Câu trả lời</span>
@@ -116,6 +158,13 @@ export default function ReviewPage() {
                 </label>
                 {!result && <button className="btn btn-dark btn-lg">Kiểm tra ↵</button>}
               </form>
+              {!result && (
+                <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
+                  {retry && <span style={{ color: 'var(--warn)', fontWeight: 700 }}>{toneSlip ? 'Đúng âm, sai thanh. Thử lại một lần.' : 'Chưa đúng. Thử lại một lần.'}</span>}
+                  {!hint && <button type="button" className="btn btn-soft" onClick={showHint}>Gợi ý</button>}
+                  <button type="button" className="btn btn-soft" onClick={() => finishAnswer(false, true, toneSlip)}>Xem đáp án</button>
+                </div>
+              )}
               <div style={{ minHeight: 56, textAlign: 'center' }}>
                 {result && (
                   <>
@@ -126,23 +175,31 @@ export default function ReviewPage() {
                   </>
                 )}
               </div>
-              {result && (
-                <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-                  {GRADES.map((g) => (
-                    <button key={g.key} onClick={() => grade(g.rating)} className="btn" style={{ width: 120, height: 60, flexDirection: 'column', gap: 2,
-                      background: ['#f2c9bd', '#f7e8c8', '#dcefeb', 'var(--paper-2)'][g.rating - 1], color: ['#8a2a1a', '#6b4600', '#0f766e', 'var(--ink)'][g.rating - 1] }}>
-                      <span>{g.label}</span><span style={{ fontSize: 11, fontWeight: 500 }}><kbd>{g.key}</kbd> · {intervals[g.rating]}</span>
-                    </button>
-                  ))}
+              {result && auto && (
+                <div className="col" style={{ alignItems: 'center', gap: 10, width: '100%' }}>
+                  <div className="row" style={{ gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+                    <span className="muted">Xiu chấm</span>
+                    <b style={{ fontSize: 18 }}>{GRADES[auto.grade - 1].label}</b>
+                    <span className="muted">· {auto.why} · ôn lại sau {intervals[auto.grade]}</span>
+                  </div>
+                  <button className="btn btn-primary btn-lg" onClick={() => grade(auto.grade)} autoFocus>Tiếp ↵</button>
+                  <div className="row" style={{ gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+                    <span className="muted" style={{ fontSize: 13 }}>Thấy chưa đúng? Chấm lại:</span>
+                    {GRADES.filter((g) => g.rating !== auto.grade).map((g) => (
+                      <button key={g.key} onClick={() => grade(g.rating)} className="btn btn-soft" style={{ height: 34, fontSize: 13 }}>
+                        {g.label} <span className="muted" style={{ fontWeight: 500 }}>{intervals[g.rating]}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </section>
-            <aside className="col" style={{ gap: 14 }}>
+            <aside className="col desk-only" style={{ gap: 14 }}>
               <div className="box" style={{ padding: 16 }}>
                 <div style={{ fontWeight: 700, marginBottom: 8 }}>Phím tắt</div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 12px', fontSize: 13, color: 'var(--ink-2)' }}>
-                  <kbd>↵</kbd><span>Kiểm tra, rồi chấm theo gợi ý</span>
-                  <kbd>1 đến 4</kbd><span>Quên, Khó, Được, Dễ</span>
+                  <kbd>↵</kbd><span>Kiểm tra, rồi nhận điểm Xiu chấm</span>
+                  <kbd>1 đến 4</kbd><span>Chấm lại: Quên, Khó, Được, Dễ</span>
                   <kbd>Alt H</kbd><span>Gợi ý câu nhớ</span>
                 </div>
                 <div className="muted" style={{ fontSize: 12, marginTop: 10 }}>Pinyin gõ số thanh (ti2) hoặc có dấu (tí). Hán Việt và nghĩa không cần dấu.</div>

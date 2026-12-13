@@ -20,11 +20,11 @@ export function StrokeChar({ hanzi, size = 300, speed = 0.42, replayKey = 0 }: {
   }, [hanzi]);
 
   if (!data) {
-    return <span className="han" style={{ fontSize: size * 0.82, lineHeight: 1 }} aria-label={hanzi}>{hanzi}</span>;
+    return <span className="han" style={{ fontSize: `min(${size * 0.82}px, 60vw)`, lineHeight: 1 }} aria-label={hanzi}>{hanzi}</span>;
   }
   const id = hanzi.codePointAt(0)!.toString(16) + '-' + replayKey;
   return (
-    <svg key={id} viewBox="0 0 1024 1024" width={size} height={size} role="img" aria-label={`${hanzi} viết theo thứ tự nét`}>
+    <svg key={id} viewBox="0 0 1024 1024" width={size} height={size} role="img" aria-label={`${hanzi} viết theo thứ tự nét`} style={{ maxWidth: '100%', height: 'auto' }}>
       <defs>
         {data.strokes.map((s, i) => (
           <clipPath id={`c${id}-${i}`} key={i}><path d={s} /></clipPath>

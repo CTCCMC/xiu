@@ -75,12 +75,68 @@ export function intervalLabel(ms: number): string {
   return `${(d / 365).toFixed(1)} năm`;
 }
 
-/** Map an answer outcome to a suggested grade when the learner types an answer. */
-export function gradeFromAnswer(correct: boolean, toneOnly: boolean, ms: number): Grade {
-  if (!correct) return (toneOnly ? Rating.Hard : Rating.Again) as Grade;
-  if (ms < 4000) return Rating.Easy as Grade;
-  return Rating.Good as Grade;
+/**
+ * The grade Xiu gives an answer, so the learner never has to judge themselves (docs/METHOD.md, "Grading").
+ * FSRS already weighs how long it has been since the last review; this only decides HOW the recall went,
+ * from what the app saw: right on the first try or not, a hint, a tone slip, and speed against the
+ * learner's OWN usual time for that kind of answer (response time tracks memory strength; Mettler,
+ * Massey & Kellman 2016). Easy is held back for a fast answer on a card already in review, because a
+ * fast answer in the first days is still short-term memory.
+ */
+export interface AnswerFacts {
+  correct: boolean;
+  /** 1 = right the first time; 2 = right after one retry. */
+  attempts: number;
+  hint?: boolean;
+  /** The syllable was right and only the tone was wrong at some point. */
+  toneSlip?: boolean;
+  /** Gave up and looked at the answer. */
+  revealed?: boolean;
+  ms: number;
+  /** The learner's median time for a correct answer in this mode; null until there are 10 of them. */
+  usualMs?: number | null;
+  /** FSRS state of the card before this answer: 0 new, 1 learning, 2 review, 3 relearning. */
+  state?: number;
 }
+
+export interface AutoGrade { grade: Grade; why: string }
+
+export const USUAL_MS_DEFAULT = 6000;
+
+export function autoGrade(f: AnswerFacts): AutoGrade {
+  if (!f.correct || f.revealed) return { grade: Rating.Again as Grade, why: f.revealed ? 'Bạn đã xem đáp án' : 'Chưa nhớ ra' };
+  if (f.attempts > 1) return { grade: Rating.Hard as Grade, why: 'Đúng ở lần thử thứ hai' };
+  if (f.hint) return { grade: Rating.Hard as Grade, why: 'Đúng nhờ gợi ý' };
+  if (f.toneSlip) return { grade: Rating.Hard as Grade, why: 'Nhớ âm, nhầm thanh' };
+  const usual = f.usualMs && f.usualMs > 0 ? f.usualMs : USUAL_MS_DEFAULT;
+  if (f.ms > Math.max(usual * 1.8, usual + 6000)) return { grade: Rating.Hard as Grade, why: 'Đúng nhưng nghĩ lâu' };
+  if (f.ms < usual * 0.7 && (f.state ?? 0) === 2) return { grade: Rating.Easy as Grade, why: 'Đúng và nhanh hơn thường lệ' };
+  return { grade: Rating.Good as Grade, why: 'Đúng ngay lần đầu' };
+}
+
+/** Kept for old callers: the grade for a single try with no history. */
+export function gradeFromAnswer(correct: boolean, toneOnly: boolean, ms: number): Grade {
+  return autoGrade({ correct, attempts: 1, toneSlip: toneOnly && !correct, ms }).grade;
+}
+
+/** Median of a learner's recent correct answer times; null with fewer than 10. */
+export function usualAnswerMs(times: number[]): number | null {
+  const t = times.filter((x) => x > 300 && x < 120000).sort((a, b) => a - b);
+  if (t.length < 10) return null;
+  return t[Math.floor(t.length / 2)];
+}
+
+/**
+ * Rough daily review load after a month at a steady number of new characters a day. At 90% retention a
+ * character is seen about five times in its first 30 days (FSRS default parameters), so the load settles
+ * near 5x the new count. Shown as "about", never as a promise.
+ */
+export function reviewLoadEstimate(newPerDay: number): number {
+  return Math.round(newPerDay * 5);
+}
+
+export const DAILY_NEW_CHOICES = [5, 10, 15, 20] as const;
+export const DAILY_NEW_DEFAULT = 10;
 
 export { Rating };
 export type { Grade };

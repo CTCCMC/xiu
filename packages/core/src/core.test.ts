@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { marksToNumbers, numbersToMarks, pinyinMatches, meaningMatches, stripVietnamese } from './pinyin';
 import { checkLucBat, isLucBat, rhymes } from './lucbat';
-import { review, previewIntervals } from './scheduler';
+import { review, previewIntervals, autoGrade, usualAnswerMs } from './scheduler';
 import { splitSale } from './money';
 
 test('pinyin conversions', () => {
@@ -93,4 +93,20 @@ test('motion: tweens, meter, colour ladder', async () => {
   assert.equal(m.clockColour(0.1), m.HUE.seal);
   assert.match(m.springCss(m.SPRING.land).easing, /^linear\(0, .*1\)$/);
   assert.equal(m.flipDelta({ x: 0, y: 40 }, { x: 0, y: 0 })!.dy, 40);
+});
+
+test('autoGrade decides the grade from what the app saw', () => {
+  const g = (f: Parameters<typeof autoGrade>[0]) => autoGrade(f).grade;
+  assert.equal(g({ correct: false, attempts: 2, ms: 3000 }), 1);
+  assert.equal(g({ correct: true, attempts: 1, revealed: true, ms: 3000 }), 1);
+  assert.equal(g({ correct: true, attempts: 2, ms: 3000 }), 2);
+  assert.equal(g({ correct: true, attempts: 1, hint: true, ms: 3000 }), 2);
+  assert.equal(g({ correct: true, attempts: 1, toneSlip: true, ms: 3000 }), 2);
+  assert.equal(g({ correct: true, attempts: 1, ms: 20000, usualMs: 5000 }), 2);
+  assert.equal(g({ correct: true, attempts: 1, ms: 5000, usualMs: 5000, state: 2 }), 3);
+  // Fast earns Easy only on a card already in review.
+  assert.equal(g({ correct: true, attempts: 1, ms: 2000, usualMs: 5000, state: 2 }), 4);
+  assert.equal(g({ correct: true, attempts: 1, ms: 2000, usualMs: 5000, state: 1 }), 3);
+  assert.equal(usualAnswerMs([1000, 2000]), null);
+  assert.equal(usualAnswerMs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => x * 1000)), 6000);
 });

@@ -39,16 +39,24 @@ export default function LessonPage() {
     })();
   }, [hanzi, uid, isPro]);
 
+  // The sound plays the moment the Âm step opens. It is called from the click or key that opened the
+  // step, because phone browsers only let a page speak in answer to the learner's own action.
+  function goStep(n: number) {
+    const next = Math.max(1, Math.min(4, n));
+    setStep(next);
+    if (next === 2 && ch) speak(ch.hanzi);
+  }
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
-      if (e.key === 'ArrowRight') setStep((s) => Math.min(4, s + 1));
-      if (e.key === 'ArrowLeft') setStep((s) => Math.max(1, s - 1));
+      if (e.key === 'ArrowRight') goStep(step + 1);
+      if (e.key === 'ArrowLeft') goStep(step - 1);
       if (e.key.toLowerCase() === 'p') speak(hanzi);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [hanzi]);
+  });
 
   async function finish() {
     if (!uid || !ch) return;
@@ -83,11 +91,11 @@ export default function LessonPage() {
         </div>
         <div className="seg" role="tablist" style={{ alignSelf: 'flex-start' }}>
           {STEPS.map((l, i) => (
-            <button key={l} role="tab" aria-selected={step === i + 1} onClick={() => setStep(i + 1)}
+            <button key={l} role="tab" aria-selected={step === i + 1} onClick={() => goStep(i + 1)}
               style={i + 1 < step && step !== i + 1 ? { color: 'var(--seal)' } : undefined}>{i + 1 < step ? '✓ ' : ''}{l}</button>
           ))}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 24 }}>
           <section className="box col" style={{ alignItems: 'center', justifyContent: 'center', padding: 24 }}>
             <StrokeChar hanzi={ch.hanzi} size={300} replayKey={replay} />
             <div style={{ fontSize: 34, fontWeight: 700 }}>{ch.pinyin}</div>
@@ -153,8 +161,8 @@ export default function LessonPage() {
               </>
             )}
             <div className="actions" style={{ marginTop: 'auto' }}>
-              <span className="muted grow" style={{ fontSize: 12 }}><kbd>←</kbd> <kbd>→</kbd> chuyển bước · <kbd>P</kbd> nghe</span>
-              {step < 4 ? <button className="btn btn-primary btn-lg" onClick={() => setStep(step + 1)}>Tiếp →</button>
+              <span className="muted grow desk-only" style={{ fontSize: 12 }}><kbd>←</kbd> <kbd>→</kbd> chuyển bước · <kbd>P</kbd> nghe</span>
+              {step < 4 ? <button className="btn btn-primary btn-lg" onClick={() => goStep(step + 1)}>Tiếp →</button>
                 : <button className={'btn btn-primary btn-lg' + (done ? ' stamp' : '')} onClick={finish} disabled={done}>{done ? '已 Đã thêm vào ôn tập' : 'Xong, thêm vào ôn tập'}</button>}
             </div>
           </section>

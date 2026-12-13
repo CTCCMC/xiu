@@ -1,10 +1,10 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { creatorTitle, scholarTitle } from '@xiu/core';
+import { DAILY_NEW_CHOICES, FREE_NEW_PER_DAY, creatorTitle, reviewLoadEstimate, scholarTitle } from '@xiu/core';
 import { Shell, Flame, Seal } from '@/components/Shell';
 import { useAuth } from '@/lib/auth';
-import { myCards } from '@/lib/data';
+import { dailyNewGoal, myCards, setDailyNew } from '@/lib/data';
 import { supabase } from '@/lib/supabase';
 import { sealBg, setExamDate } from '@/lib/more';
 
@@ -16,11 +16,13 @@ export default function ProfilePage() {
   const [name, setName] = useState('');
   const [seal, setSeal] = useState('');
   const [copied, setCopied] = useState(false);
+  const [goal, setGoal] = useState<number | null>(null);
 
   useEffect(() => {
     if (!uid) return;
     myCards(uid).then((cs) => setKnown(cs.filter((c) => c.item_type === 'char' && c.stability >= 21).length));
     supabase().from('points').select('amount').eq('user_id', uid).then(({ data }) => setPoints((data ?? []).reduce((s: number, r: { amount: number }) => s + r.amount, 0)));
+    dailyNewGoal(uid).then(setGoal);
   }, [uid]);
   useEffect(() => { if (profile) { setName(profile.display_name); setSeal(profile.seal_char); } }, [profile]);
 
@@ -63,6 +65,25 @@ export default function ProfilePage() {
               </Link>
             ))}
           </div>
+        </section>
+        <section id="chu-moi" className="box col" style={{ padding: 18, gap: 10 }}>
+          <h2 className="section-title">Mỗi ngày học bao nhiêu chữ mới?</h2>
+          <div className="seg" role="radiogroup" aria-label="Số chữ mới mỗi ngày">
+            {DAILY_NEW_CHOICES.map((n) => {
+              const locked = !isPro && n > FREE_NEW_PER_DAY;
+              return (
+                <button key={n} role="radio" aria-checked={goal === n} disabled={locked}
+                  onClick={async () => { setGoal(n); await setDailyNew(profile.id, n); }}
+                  title={locked ? 'Cần Pro' : undefined}>{n}{locked ? ' · Pro' : ''}</button>
+              );
+            })}
+          </div>
+          {goal !== null && (
+            <span className="muted" style={{ fontSize: 13 }}>
+              Sau khoảng một tháng, mỗi ngày bạn sẽ có chừng {reviewLoadEstimate(isPro ? goal : Math.min(goal, FREE_NEW_PER_DAY))} lượt ôn.
+              Học đều mỗi ngày quan trọng hơn học nhiều. Nếu thấy ôn không kịp, giảm số chữ mới trước.
+            </span>
+          )}
         </section>
         <section id="ngay-thi" className="box col" style={{ padding: 18, gap: 8 }}>
           <h2 className="section-title">Ngày thi HSK của bạn</h2>

@@ -76,6 +76,12 @@ kbd { font-family: var(--sans); font-size: 11px; padding: 2px 6px; border-radius
   .tabbar a .g { font-family: var(--han); font-size: 20px; font-weight: 700; line-height: 1; color: var(--ink-3); }
   .tabbar a.on, .tabbar a.on .g { color: var(--seal); }
   .main { padding: 16px 16px calc(88px + env(safe-area-inset-bottom)); }
+  /* Nothing may widen the page sideways: on iPhone Safari a page wider than the screen lets the
+     fixed tab bar drift into the content while scrolling. The bar also gets its own layer. */
+  html, body { overflow-x: clip; }
+  .main, .page, .page-wide { min-width: 0; max-width: 100%; }
+  .tabbar { transform: translateZ(0); }
+  .desk-only { display: none !important; }
 }
 
 /* motion */
